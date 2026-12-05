@@ -1,0 +1,51 @@
+name: Catch windows
+
+# The board is comprehensive and slow. This is narrow and fast: only the
+# leagues and venues you would actually bet, so it can run often without
+# burning the API plan.
+#
+# GitHub schedules are best-effort. A :00/:30 cron commonly lands 10-30
+# minutes late under load. Treat this as "a few times an hour", not a clock.
+
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: windows
+  cancel-in-progress: true      # a late run is worthless; drop it for the next
+
+jobs:
+  windows:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Scan for lagging books
+        env:
+          SGO_KEY: ${{ secrets.SGO_KEY }}
+        run: |
+          python3 move.py scan \
+            --leagues NFL,NBA,NHL,NCAAF \
+            --max-events 10 \
+            --stake 10
+
+      - name: Commit what it found
+        run: |
+          git config user.name  "scanner"
+          git config user.email "scanner@users.noreply.github.com"
+          git add data/state.csv data/moves.csv 2>/dev/null || true
+          if git diff --staged --quiet; then
+            echo "nothing new"
+          else
+            git pull --rebase -q || true
+            git commit -m "windows $(date -u '+%H:%M UTC')"
+            git push
+          fi
