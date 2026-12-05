@@ -36,14 +36,22 @@ jobs:
             --top 250
           echo "" > docs/.nojekyll
 
+      - name: Paper-trade the board
+        env:
+          SGO_KEY: ${{ secrets.SGO_KEY }}
+        run: |
+          python3 log.py scan   --stake 10 || true
+          python3 log.py settle || true
+          python3 log.py report || true
+
       - name: Commit if anything changed
         run: |
           git config user.name  "scanner"
           git config user.email "scanner@users.noreply.github.com"
-          git add docs/index.html docs/.nojekyll
+          git add docs/index.html docs/.nojekyll data/ 2>/dev/null || true
           if git diff --staged --quiet; then
             echo "no change"
           else
-            git commit -m "plays $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git commit -m "plays + paper log $(date -u '+%Y-%m-%d %H:%M UTC')"
             git push
           fi
