@@ -50,17 +50,12 @@ TRIM_ODDS = "points-all-game-ou-over"
 NOT_A_STAT = {"playerID", "teamID", "name", "firstName", "lastName", "alias",
               "position", "started", "statEntityID"}
 
-# The statID in an oddID ("assists-JAYSON_TATUM_1_NBA-game-ou-over") is almost
-# always spelled the same as the box-score key, which is why this map is short.
-# Anything not listed falls through unchanged.
+# The statID in an oddID ("assists-JAYSON_TATUM_1_NBA-game-ou-over") is spelled
+# exactly like the box-score key -- combos included, which the API reports
+# ready-made as "points+rebounds+assists". So this map is only for the
+# exceptions: a value here of None means "we cannot verify it, show nothing".
 STAT_ALIASES = {
-    "threePointersMade": "threePointersMade",
-    "points_rebounds_assists": ("points", "rebounds", "assists"),
-    "points_rebounds": ("points", "rebounds"),
-    "points_assists": ("points", "assists"),
-    "rebounds_assists": ("rebounds", "assists"),
-    "steals_blocks": ("steals", "blocks"),
-    "fantasyScore": None,          # derived differently per book; skip
+    "fantasyScore": None,    # every book scores it differently
 }
 
 
@@ -369,6 +364,13 @@ def defensive_ranks(league, stat, since=None):
         (ta, ra), (tb, rb) = list(sides.items())
         for me, theirs in ((ta, rb), (tb, ra)):
             v = theirs.get(stat)
+            if v in (None, "") and "+" in stat:
+                parts = [theirs.get(x.strip()) for x in stat.split("+")]
+                if all(x not in (None, "") for x in parts):
+                    try:
+                        v = sum(float(x) for x in parts)
+                    except ValueError:
+                        v = None
             if v not in (None, ""):
                 try:
                     allowed[me].append(float(v))
@@ -394,17 +396,35 @@ def context(league, player_id, market, line=None, opp=None, home=None,
     if not rows:
         return None
 
-    # A combo market (PRA and friends) is the sum of its parts, per game.
+    # A combo market reads straight off the box score when the feed carries
+    # it, but it only does so sometimes -- so fall back to adding the parts.
+    def one(r, key):
+        v = r.get(key)
+        if v not in (None, ""):
+            try:
+                return float(v)
+            except ValueError:
+                pass
+        if "+" not in key:
+            return None
+        total = 0.0
+        for part in key.split("+"):
+            pv = r.get(part.strip())
+            if pv in (None, ""):
+                return None
+            try:
+                total += float(pv)
+            except ValueError:
+                return None
+        return total
+
     def value_of(r):
         total = 0.0
         for s in combo:
-            v = r.get(s)
-            if v in (None, ""):
+            v = one(r, s)
+            if v is None:
                 return None
-            try:
-                total += float(v)
-            except ValueError:
-                return None
+            total += v
         return total
 
     series = [(r, value_of(r)) for r in rows]
@@ -446,11 +466,13 @@ def context(league, player_id, market, line=None, opp=None, home=None,
         out["h2h_avg"] = _mean(vs)
         out["h2h_hit"] = _hit(vs, line, side)
 
-    # Workload. Basketball carries secondsPlayed; football carries `played`.
-    mins = _vals(played, "secondsPlayed")
+    # Workload. Basketball reports minutesPlayed; fall back to the seconds.
+    mins, scale = _vals(played, "minutesPlayed"), 1.0
+    if not mins:
+        mins, scale = _vals(played, "secondsPlayed"), 1 / 60
     if mins:
-        out["min_season"] = round(statistics.fmean(mins) / 60, 1)
-        out["min_l5"] = round(statistics.fmean(mins[-5:]) / 60, 1)
+        out["min_season"] = round(statistics.fmean(mins) * scale, 1)
+        out["min_l5"] = round(statistics.fmean(mins[-5:]) * scale, 1)
 
     if opp:
         for s in combo:
