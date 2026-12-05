@@ -44,6 +44,12 @@ jobs:
           python3 log.py settle || true
           python3 log.py report || true
 
+      - name: Catch windows (sharp moved, soft book hasn't)
+        env:
+          SGO_KEY: ${{ secrets.SGO_KEY }}
+        run: |
+          python3 move.py scan --stake 10 || true
+
       - name: Commit if anything changed
         run: |
           git config user.name  "scanner"
