@@ -29,332 +29,496 @@ def load_edge():
 
 
 FONTS = ("https://fonts.googleapis.com/css2?"
-         "family=Barlow+Condensed:wght@400;500;600;700&"
-         "family=Barlow:wght@400;500;600&display=swap")
+         "family=Barlow+Condensed:wght@500;600;700&"
+         "family=Barlow:wght@400;500;600;700&display=swap")
+
+BRAND = os.environ.get("BOARD_NAME", "BeatTheBooks")
 
 CSS = """
 :root{
-  --ground:#0e1620; --panel:#14202c; --rule:#223040;
-  --bone:#eaf0f6; --slate:#8696a8; --dim:#5d6d7e;
-  --sodium:#ffb42e;        /* live price, the lit numeral on a tote board */
-  --cold:#4fc3e8;          /* the fair line: cool, fixed, not yours */
-  --green:#5fd39b;
+  --ink:#080c12; --panel:#111823; --panel2:#0d141e; --rule:#1e2a38;
+  --bone:#f0f5fa; --slate:#8a99ab; --dim:#5a6878;
+  --gold:#ffc145; --lime:#44e08a; --ice:#56cdf2; --rose:#ff7a7a;
 }
 *{box-sizing:border-box;margin:0;padding:0}
-html{-webkit-text-size-adjust:100%}
-body{background:var(--ground);color:var(--bone);
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{background:var(--ink);color:var(--bone);
   font:400 15px/1.5 Barlow,-apple-system,system-ui,sans-serif;
-  padding:22px 15px 48px;max-width:680px;margin:0 auto}
+  padding:0 0 56px;margin:0}
+.wrap{max-width:700px;margin:0 auto;padding:0 15px}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
-:focus-visible{outline:2px solid var(--sodium);outline-offset:2px}
-.cond{font-family:Barlow Condensed,Barlow,sans-serif}
+:focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .num{font-variant-numeric:tabular-nums}
 """
 
 JS = """
+var SLIP=[];
+var PP={2:3,3:6,4:10,5:20,6:37.5};   // PrizePicks Power Play payouts
+function amer(p){ // fair probability -> american odds you would need
+  if(p<=0||p>=1) return "-";
+  var d=1/p;
+  return d>=2 ? "+"+Math.round((d-1)*100) : "-"+Math.round(100/(d-1));
+}
+function addLeg(btn){
+  var f=parseFloat(btn.dataset.fair), n=btn.dataset.nm;
+  if(SLIP.some(function(l){return l.n===n})) return;
+  SLIP.push({f:f,n:n}); drawSlip();
+}
+function delLeg(i){ SLIP.splice(i,1); drawSlip(); }
+function clrSlip(){ SLIP=[]; drawSlip(); }
+function drawSlip(){
+  var el=document.getElementById('slip');
+  if(!SLIP.length){ el.hidden=true; document.body.classList.remove('hasslip'); return; }
+  el.hidden=false; document.body.classList.add('hasslip');
+  var legs=SLIP.map(function(l,i){
+    return '<div class="leg"><b>'+l.n+'</b><span>'+(l.f*100).toFixed(1)+
+      '% <button onclick="delLeg('+i+')" aria-label="remove">&times;</button></span></div>';
+  }).join('');
+  var comb=SLIP.reduce(function(a,l){return a*l.f;},1);
+  var need=amer(comb);
+  var html='<div class="ln"><span>combined chance all '+SLIP.length+' land</span><b>'+
+    (comb*100).toFixed(1)+'%</b></div>'+
+    '<div class="ln"><span>payout you need just to break even</span><b>'+need+'</b></div>';
+  var v='';
+  var n=SLIP.length;
+  if(PP[n]){
+    var mult=PP[n], ev=comb*mult-1;
+    html+='<div class="ln"><span>PrizePicks '+n+'-pick pays</span><b>'+mult+'x</b></div>';
+    v='<div class="verdict '+(ev>0?'good':'bad')+'">'+
+      (ev>0
+        ? 'This slip is <b>+'+(ev*100).toFixed(1)+'%</b>. Rare. Check the prices are still live.'
+        : 'This slip is <b>'+(ev*100).toFixed(1)+'%</b>. Every leg is +EV on its own and the parlay still loses &mdash; the payout does not cover stacking them. Bet them separately.')
+      +'</div>';
+  } else {
+    v='<div class="verdict bad">Each leg is +EV alone. Combining them multiplies your'+
+      ' edge but multiplies the house margin faster. Singles pay better.</div>';
+  }
+  document.querySelector('#slip .legs').innerHTML=legs;
+  document.querySelector('#slip .calc').innerHTML=html+v;
+}
+
 function filt(v,el){
-  document.querySelectorAll('.filters button').forEach(b=>{
-    b.classList.remove('on'); b.setAttribute('aria-pressed','false');});
-  el.classList.add('on'); el.setAttribute('aria-pressed','true');
-  document.querySelectorAll('.bet').forEach(p=>{
-    var show = v==='all'
-             ? true
-             : v==='mine' ? p.dataset.mine==='1'
-             : v.slice(0,3)==='lg:' ? p.dataset.lg===v.slice(3)
-             : p.dataset.books.indexOf('|'+v+'|')>=0;
-    p.hidden = !show;
+  document.querySelectorAll('.chips button').forEach(b=>{
+    b.classList.remove('on');b.setAttribute('aria-pressed','false')});
+  el.classList.add('on');el.setAttribute('aria-pressed','true');
+  document.querySelectorAll('.row,.hero').forEach(p=>{
+    p.hidden = !(v==='all' || (v==='mine' ? p.dataset.mine==='1'
+               : v.slice(0,3)==='lg:' ? p.dataset.lg===v.slice(3)
+               : p.dataset.books.indexOf('|'+v+'|')>=0));
   });
+  document.querySelectorAll('.grp').forEach(g=>{
+    g.hidden = !g.querySelector('.row:not([hidden])');
+  });
+}
+function pop(id){
+  var d=document.getElementById(id);
+  if(d) d.hidden=!d.hidden;
 }
 """
 
 PRETTY = {
-    "receiving_receptions":"receptions","receiving_yards":"receiving yards",
-    "rushing_yards":"rushing yards","rushing_attempts":"carries",
-    "passing_yards":"passing yards","passing_attempts":"pass attempts",
-    "passing_completions":"completions","passing_touchdowns":"passing TD",
-    "passing_interceptions":"interception","touchdowns":"anytime TD",
-    "firstTouchdown":"first TD","lastTouchdown":"last TD",
-    "shots_onGoal":"shots on goal","goals+assists":"a point",
-    "goalie_saves":"saves","threePointersMade":"threes","assists":"an assist",
-    "points":"a point","rebounds":"rebounds",
-    "points+rebounds+assists":"pts + reb + ast",
+  "receiving_receptions":"receptions","receiving_yards":"receiving yards",
+  "rushing_yards":"rushing yards","rushing_attempts":"carries",
+  "passing_yards":"passing yards","passing_attempts":"pass attempts",
+  "passing_completions":"completions","passing_touchdowns":"passing TD",
+  "passing_interceptions":"interception","touchdowns":"anytime TD",
+  "firstTouchdown":"first TD","lastTouchdown":"last TD",
+  "shots_onGoal":"shots on goal","goals+assists":"a point","goals":"a goal",
+  "goalie_saves":"saves","threePointersMade":"threes","assists":"an assist",
+  "points":"a point","rebounds":"rebounds","blocks":"blocks","steals":"steals",
+  "points+rebounds+assists":"pts + reb + ast","points+assists":"pts + ast",
+  "points+rebounds":"pts + reb","rebounds+assists":"reb + ast",
 }
 
-
-LEAGUES_URL = "https://api.sportsgameodds.com/v2/leagues/"
-
-# Sports worth scanning. NON_SPORTS (politics, TV, weather) is excluded by
-# default: Pinnacle doesn't price them, so there is no sharp reference and
-# the EV number would be meaningless.
-SCAN_SPORTS = {"FOOTBALL","BASKETBALL","HOCKEY","SOCCER","BASEBALL",
-               "TENNIS","GOLF","MMA","HANDBALL"}
-
-
-def discover(key, sports=None):
-    """Ask the API which leagues this key actually has. No guessing at IDs."""
-    import urllib.request as _u
-    req = _u.Request(f"{LEAGUES_URL}?apiKey={key}",
-                     headers={"Accept":"application/json","User-Agent":"board/1.0"})
-    with _u.urlopen(req, timeout=40) as r:
-        data = json.load(r)
-    want = sports or SCAN_SPORTS
-    out = []
-    for row in (data.get("data") or []):
-        if row.get("enabled") is False:
-            continue
-        if row.get("sportID") in want and row.get("leagueID"):
-            out.append(row["leagueID"])
-    return sorted(set(out))
+SPORT = {"NFL":"NFL","NCAAF":"College FB","NBA":"NBA","NCAAB":"College BB",
+         "NHL":"NHL","AHL":"AHL","SHL":"SHL","KHL":"KHL","EPL":"Premier League",
+         "BUNDESLIGA":"Bundesliga","LA_LIGA":"La Liga","IT_SERIE_A":"Serie A",
+         "FR_LIGUE_1":"Ligue 1","MLS":"MLS","EREDIVISIE":"Eredivisie",
+         "UEFA_CHAMPIONS_LEAGUE":"Champions League",
+         "UEFA_EUROPA_LEAGUE":"Europa League","UFC":"UFC","WNBA":"WNBA"}
 
 
 def implied(odds):
-    o = float(str(odds).replace("+",""))
-    return abs(o)/(abs(o)+100.0) if o < 0 else 100.0/(o+100.0)
+    o=float(str(odds).replace("+",""))
+    return abs(o)/(abs(o)+100.0) if o<0 else 100.0/(o+100.0)
 
 
-def phrase(player, side, line, market):
-    """Say the bet the way a person would say it out loud."""
-    mk = PRETTY.get(market, market.replace("_"," "))
-    s = str(side).lower()
-    if line is None or abs(line-0.5) < 1e-9:
-        if s in ("yes","over"):  return player, f"scores {mk}" if "TD" in mk else f"records {mk}"
-        return player, f"no {mk}"
-    word = "over" if s in ("over","yes") else "under"
-    return player, f"{word} {line:g} {mk}"
+def say(player, side, line, market):
+    mk=PRETTY.get(market, market.replace("_"," "))
+    s=str(side).lower()
+    if line is None or abs(line-0.5)<1e-9:
+        if s in ("yes","over"):
+            return f"to record {mk}" if not mk.startswith(("a ","an ")) else f"to record {mk}"
+        return f"no {mk}"
+    return f"{'over' if s in ('over','yes') else 'under'} {line:g} {mk}"
+
+
+def tier(ev):
+    return "hi" if ev>=0.08 else ("mid" if ev>=0.04 else "lo")
+
+
+def grade(top, offers):
+    """A letter you can read at a glance. EV is most of it; the rest is how
+    much we trust the fair price it was measured against."""
+    pts = top["ev"] * 100
+    ref = str(top.get("ref",""))
+    n   = len(offers)
+    fair = top["fair_p"]
+
+    # confidence adjustments -- a big EV against a shaky fair price is not an A
+    if "2-sided" not in ref:        pts -= 2.5     # one-sided still carries vig
+    if "circa" in ref:              pts -= 0.5     # sharp, but thinner than Pinnacle
+    if n == 1:                      pts -= 1.5     # nobody to cross-check against
+    elif n >= 5:                    pts += 0.7
+    if fair < 0.33 or fair > 0.67:  pts -= 1.5     # longshots: small errors, big swings
+
+    if pts >= 9:   return "A+", "Big edge, well corroborated"
+    if pts >= 6.5: return "A",  "Strong edge"
+    if pts >= 4.5: return "B",  "Solid, ordinary edge"
+    if pts >= 2.5: return "C",  "Thin. Fine in volume, skip if choosing"
+    return "D", "Marginal. Only worth it at scale"
 
 
 def group(rows):
-    g = {}
+    g={}
     for r in rows:
-        side, ln = str(r["side"]).lower(), r["line"]
-        if side in ("yes","over") and (ln is None or abs(ln-0.5) < 1e-9): side, ln = "over", 0.5
-        elif side in ("no","under") and (ln is None or abs(ln-0.5) < 1e-9): side, ln = "under", 0.5
-        g.setdefault((r["player"], r["market"], side, ln), []).append(r)
-    out = [(k, sorted(v, key=lambda r: -r["ev"])) for k, v in g.items()]
-    out.sort(key=lambda kv: -kv[1][0]["ev"])
+        side,ln=str(r["side"]).lower(),r["line"]
+        if side in ("yes","over") and (ln is None or abs(ln-0.5)<1e-9): side,ln="over",0.5
+        elif side in ("no","under") and (ln is None or abs(ln-0.5)<1e-9): side,ln="under",0.5
+        g.setdefault((r["player"],r["market"],side,ln),[]).append(r)
+    out=[(k,sorted(v,key=lambda r:-r["ev"])) for k,v in g.items()]
+    out.sort(key=lambda kv:-kv[1][0]["ev"])
     return out
 
 
-def ladder(offers, fair_p):
-    """Books plotted by implied probability. Left of the fair mark = your edge."""
-    probs = [implied(o["price"]) for o in offers]
-    lo, hi = min(probs), fair_p
-    pad = max((hi-lo)*0.22, 0.004)
-    a, b = lo-pad, hi+pad*0.6
-    span = max(b-a, 1e-6)
-    def x(p): return max(1.5, min(98.5, (p-a)/span*100))
-
-    fx = x(fair_p)
-    pieces = [f'<div class="track" role="img" aria-label="prices against a fair mark '
-              f'at {fair_p*100:.1f} percent">',
-              f'<i class="edgezone" style="width:{fx:.2f}%"></i>',
-              f'<i class="fairmark" style="left:{fx:.2f}%"></i>']
-    seen = set()
-    for o, p in sorted(zip(offers, probs), key=lambda t:-t[1]):
-        px = round(x(p), 2)
-        k = round(px, 0)
-        cls = "tick best" if o is offers[0] else "tick"
-        pieces.append(f'<i class="{cls}" style="left:{px:.2f}%" title="{html.escape(o["venue"])} '
-                      f'{html.escape(str(o["price"]))}"></i>')
-        seen.add(k)
-    pieces.append("</div>")
-    pieces.append(f'<div class="scale cond num"><span>{lo*100:.1f}%</span>'
-                  f'<span class="fairlbl">fair {fair_p*100:.1f}%</span></div>')
-    return "".join(pieces)
+def ladder(offers, fair):
+    probs=[implied(o["price"]) for o in offers]
+    lo,hi=min(probs),fair
+    pad=max((hi-lo)*0.22,0.004); a,b=lo-pad,hi+pad*0.6; span=max(b-a,1e-6)
+    x=lambda p: max(2,min(98,(p-a)/span*100))
+    fx=x(fair)
+    out=[f'<div class="trk" role="img" aria-label="book prices against a fair mark of '
+         f'{fair*100:.1f} percent"><i class="zone" style="width:{fx:.1f}%"></i>'
+         f'<i class="fair" style="left:{fx:.1f}%"></i>']
+    for o,p in sorted(zip(offers,probs),key=lambda t:-t[1]):
+        out.append(f'<i class="{"dot best" if o is offers[0] else "dot"}" '
+                   f'style="left:{x(p):.1f}%" title="{html.escape(o["venue"])} '
+                   f'{html.escape(str(o["price"]))}"></i>')
+    out.append(f'</div><div class="trkl num"><span>{lo*100:.1f}%</span>'
+               f'<span class="fl">fair {fair*100:.1f}%</span></div>')
+    return "".join(out)
 
 
 def render(rows, unit, leagues):
-    now = datetime.now()
-    groups = group(rows)
-    n_books = len({r["venue"] for r in rows})
-    best = max((r["ev"] for r in rows), default=0)*100
-    allbooks = sorted({r["venue"] for r in rows})
-    n_mine = sum(1 for _, o in groups if any(x.get("mine") for x in o))
-    lgs = sorted({r.get("league") for r in rows if r.get("league")})
-    mast = lgs[0] if len(lgs) == 1 else ("all sports" if len(lgs) > 3 else " / ".join(lgs))
-    mast = mast or leagues
+    now=datetime.now()
+    groups=group(rows)
+    allbooks=sorted({r["venue"] for r in rows})
+    best=max((r["ev"] for r in rows),default=0)*100
+    n_mine=sum(1 for _,o in groups if any(x.get("mine") for x in o))
+    lgs=sorted({r.get("league") for r in rows if r.get("league")})
 
-    p = [f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+    p=[f"""<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="color-scheme" content="dark">
-<title>{html.escape(leagues)} board</title>
+<meta name="color-scheme" content="dark"><title>{html.escape(BRAND)}</title>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="{FONTS}">
-<style>{CSS}</style></head><body>"""]
+<link rel="stylesheet" href="{FONTS}"><style>{CSS}</style></head><body>"""]
 
-    # ---- masthead: the board's own identity, stated once
+    # ---------- masthead
     p.append(f"""<style>
-.mast{{border-bottom:2px solid var(--sodium);padding-bottom:13px;margin-bottom:6px}}
-.mast h1{{font-family:Barlow Condensed,sans-serif;font-weight:700;font-size:40px;
- line-height:.95;letter-spacing:-.015em;text-transform:uppercase}}
-.mast h1 em{{font-style:normal;color:var(--sodium)}}
-.mast .line{{display:flex;justify-content:space-between;align-items:baseline;
- margin-top:9px;color:var(--slate);font-size:12.5px}}
-.tally{{display:flex;gap:0;margin:18px 0 4px;border:1px solid var(--rule);
- border-radius:3px;overflow:hidden}}
-.tally div{{flex:1;padding:10px 12px;border-right:1px solid var(--rule)}}
-.tally div:last-child{{border-right:0}}
-.tally .v{{font-family:Barlow Condensed,sans-serif;font-weight:600;font-size:25px;
- line-height:1}}
-.tally .k{{color:var(--dim);font-size:11.5px;margin-top:3px}}
-.tally .hi .v{{color:var(--sodium)}}
+.top{{background:linear-gradient(170deg,#16212f 0%,#0b1019 70%);
+ border-bottom:1px solid var(--rule);padding:24px 0 18px;margin-bottom:4px}}
+.brand{{font:700 32px/.94 Barlow Condensed,sans-serif;letter-spacing:-.02em;
+ text-transform:uppercase}}
+.brand .b{{color:var(--gold)}}
+.tag{{color:var(--slate);font-size:13px;margin-top:7px;max-width:46ch}}
+.when{{color:var(--dim);font-size:12px;margin-top:10px}}
+.when b{{color:var(--lime)}}
+.strip{{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);
+ border:1px solid var(--rule);border-radius:4px;margin-top:16px;overflow:hidden}}
+.strip div{{background:var(--panel);padding:11px 12px}}
+.strip .v{{font:600 23px/1 Barlow Condensed,sans-serif}}
+.strip .k{{color:var(--dim);font-size:11px;margin-top:4px}}
+.strip .g .v{{color:var(--gold)}} .strip .l .v{{color:var(--lime)}}
 </style>
-<div class="mast">
-  <h1>{html.escape(mast)}<br><em>price board</em></h1>
-  <div class="line"><span>{now.strftime('%A %-d %B, %-I:%M %p')}</span>
-    <span>flat ${unit:,.0f}</span></div>
-</div>
-<div class="tally num">
-  <div><div class="v">{len(groups)}</div><div class="k">bets</div></div>
-  <div><div class="v">{len(rows)}</div><div class="k">prices</div></div>
-  <div><div class="v">{n_books}</div><div class="k">books</div></div>
-  <div class="hi"><div class="v">{best:.1f}%</div><div class="k">best edge</div></div>
-</div>""")
+<div class="top"><div class="wrap">
+  <div class="brand">Beat<span class="b">The</span>Books</div>
+  <div class="tag">Where the books disagree with Pinnacle. Fair prices devigged
+   two-sided from the sharpest line in the world.</div>
+  <div class="when"><b>&#9679;</b> {now.strftime('%A %-d %B, %-I:%M %p')}</div>
+  <div class="strip num">
+    <div><div class="v">{len(groups)}</div><div class="k">bets</div></div>
+    <div><div class="v">{len(rows)}</div><div class="k">prices</div></div>
+    <div class="l"><div class="v">{n_mine}</div><div class="k">Texas</div></div>
+    <div class="g"><div class="v">{best:.1f}%</div><div class="k">best edge</div></div>
+  </div>
+</div></div>""")
 
-    # ---- how to read it
+    # ---------- how it reads
     p.append("""<style>
-.read{color:var(--slate);font-size:13.5px;line-height:1.6;margin:20px 0 4px;
- max-width:60ch}
-.read strong{color:var(--bone);font-weight:600}
-.read .key{display:flex;gap:16px;margin-top:11px;flex-wrap:wrap;font-size:12.5px}
-.read .key span{display:flex;align-items:center;gap:6px}
-.swatch{width:11px;height:11px;border-radius:2px;display:inline-block}
-</style>
-<p class="read">Each bar below is one bet. The <strong>blue mark</strong> is what
-Pinnacle says it's really worth, with the juice stripped out. Every
-<strong>amber dot</strong> is a book — and the further left of the mark a dot sits,
-the more that book is overpaying you. Take the leftmost one.
-<span class="key">
-  <span><i class="swatch" style="background:var(--cold)"></i>fair price</span>
-  <span><i class="swatch" style="background:var(--sodium)"></i>best book</span>
-  <span><i class="swatch" style="background:var(--slate)"></i>other books</span>
-  <span>&#9733; available in Texas</span>
-</span></p>""")
+.key{display:flex;gap:7px;flex-wrap:wrap;margin:16px 0 4px;font-size:11.5px;
+ color:var(--dim)}
+.key span{display:flex;align-items:center;gap:5px;border:1px solid var(--rule);
+ border-radius:3px;padding:4px 8px}
+.key i{width:9px;height:9px;border-radius:50%;display:inline-block}
+</style><div class="wrap"><div class="key">
+<span><i style="background:var(--ice)"></i>Pinnacle's fair price</span>
+<span><i style="background:var(--gold)"></i>best book</span>
+<span>&#9733; bettable in Texas</span>
+<span>left of the mark = you're being overpaid</span>
+</div></div>""")
 
-    # ---- filters
-    if groups:
-        p.append("""<style>
-.filters{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 2px}
-.filters button{background:transparent;color:var(--slate);border:1px solid var(--rule);
- border-radius:2px;padding:5px 11px;font:500 12.5px Barlow Condensed,sans-serif;
- letter-spacing:.03em;cursor:pointer}
-.filters button.on{background:var(--sodium);border-color:var(--sodium);color:#15202c;
- font-weight:600}
+    # ---------- filters
+    p.append("""<style>
+.chips{display:flex;gap:6px;flex-wrap:wrap;margin:14px 0 20px}
+.chips button{background:var(--panel);color:var(--slate);border:1px solid var(--rule);
+ border-radius:3px;padding:6px 12px;font:600 12px Barlow Condensed,sans-serif;
+ letter-spacing:.05em;text-transform:uppercase;cursor:pointer}
+.chips button.on{background:var(--gold);border-color:var(--gold);color:#101722}
+.chips .sep{width:1px;background:var(--rule);margin:2px 4px}
 </style>""")
-        p.append('<div class="filters">'
-                 f'<button class="on" aria-pressed="true" onclick="filt(\'all\',this)">'
-                 f'All {len(groups)}</button>'
-                 f'<button aria-pressed="false" onclick="filt(\'mine\',this)">'
-                 f'&#9733; Texas {n_mine}</button>')
-        for lg in sorted({r.get("league") for r in rows if r.get("league")}):
-            n = sum(1 for _, o in groups if o[0].get("league") == lg)
-            p.append(f'<button aria-pressed="false" onclick="filt(\'lg:{lg}\',this)">'
-                     f'{html.escape(lg)} {n}</button>')
-        for b in allbooks[:8]:
-            p.append(f'<button aria-pressed="false" onclick="filt(\'{b}\',this)">'
-                     f'{html.escape(b)}</button>')
-        p.append("</div>")
-    else:
-        p.append("""<style>.empty{border:1px solid var(--rule);border-radius:3px;
- padding:46px 22px;text-align:center;color:var(--slate);line-height:1.8;margin-top:22px}
- .empty b{color:var(--bone);display:block;margin-bottom:6px;
- font:600 19px Barlow Condensed,sans-serif}</style>
-<div class="empty"><b>No mispriced bets right now</b>
-That is the normal result most of the time.<br>Nothing here is a reason to lower the bar.</div>""")
+    p.append('<div class="wrap"><div class="chips">'
+             f'<button class="on" aria-pressed="true" onclick="filt(\'all\',this)">All {len(groups)}</button>'
+             f'<button aria-pressed="false" onclick="filt(\'mine\',this)">&#9733; Texas {n_mine}</button>'
+             '<i class="sep"></i>')
+    for lg in lgs:
+        n=sum(1 for _,o in groups if o[0].get("league")==lg)
+        p.append(f'<button aria-pressed="false" onclick="filt(\'lg:{lg}\',this)">'
+                 f'{html.escape(SPORT.get(lg,lg))} {n}</button>')
+    p.append('<i class="sep"></i>')
+    for b in allbooks[:7]:
+        p.append(f'<button aria-pressed="false" onclick="filt(\'{b}\',this)">{html.escape(b)}</button>')
+    p.append("</div></div>")
 
-    # ---- the bets
+    if not groups:
+        p.append("""<div class="wrap"><div style="border:1px solid var(--rule);
+        border-radius:5px;padding:50px 24px;text-align:center;color:var(--slate);
+        line-height:1.8"><b style="display:block;color:var(--bone);
+        font:600 20px Barlow Condensed,sans-serif;margin-bottom:8px">
+        No mispriced bets right now</b>That is the normal result most of the time.<br>
+        Nothing here is a reason to lower the bar.</div></div>""")
+
+    # ---------- hero: the best few, in full
     p.append("""<style>
-.bet{border-bottom:1px solid var(--rule);padding:19px 0 17px}
-.bet:last-of-type{border-bottom:0}
-.who{font:600 19px/1.2 Barlow Condensed,sans-serif;letter-spacing:.005em}
-.what{color:var(--slate);font-size:14px;margin-top:1px}
-.where{color:var(--dim);font-size:12px;margin-top:5px}
-.lg{color:var(--sodium);font-weight:600;letter-spacing:.04em;margin-right:7px}
-.track{position:relative;height:30px;margin:15px 0 0;border-bottom:1px solid var(--rule)}
-.edgezone{position:absolute;left:0;top:9px;height:12px;
- background:linear-gradient(90deg,rgba(255,180,46,.16),rgba(255,180,46,.03));
- border-radius:1px}
-.fairmark{position:absolute;top:2px;bottom:0;width:2px;background:var(--cold);
+.sect{font:600 13px Barlow Condensed,sans-serif;letter-spacing:.12em;
+ text-transform:uppercase;color:var(--dim);margin:26px 0 10px;
+ display:flex;align-items:center;gap:10px}
+.sect::after{content:"";flex:1;height:1px;background:var(--rule)}
+.hero{background:var(--panel);border:1px solid var(--rule);border-radius:6px;
+ padding:15px 16px;margin-bottom:10px;border-left:3px solid var(--lime)}
+.hero .nm{font:600 20px/1.15 Barlow Condensed,sans-serif}
+.hero .bet{color:var(--bone);font-size:15px;margin-top:2px}
+.hero .gm{color:var(--dim);font-size:11.5px;margin-top:5px;letter-spacing:.04em;
+ text-transform:uppercase}
+.trk{position:relative;height:28px;margin-top:14px;border-bottom:1px solid var(--rule)}
+.zone{position:absolute;left:0;top:9px;height:11px;border-radius:1px;
+ background:linear-gradient(90deg,rgba(68,224,138,.22),rgba(68,224,138,.03))}
+.fair{position:absolute;top:1px;bottom:0;width:2px;background:var(--ice);
  transform:translateX(-1px)}
-.fairmark::after{content:"";position:absolute;top:-3px;left:-3px;width:8px;height:8px;
- background:var(--cold);transform:rotate(45deg)}
-.tick{position:absolute;top:11px;width:8px;height:8px;border-radius:50%;
+.fair::after{content:"";position:absolute;top:-3px;left:-3px;width:8px;height:8px;
+ background:var(--ice);transform:rotate(45deg)}
+.dot{position:absolute;top:11px;width:8px;height:8px;border-radius:50%;
  background:var(--slate);transform:translateX(-4px)}
-.tick.best{width:13px;height:13px;top:8px;background:var(--sodium);
- transform:translateX(-6.5px);box-shadow:0 0 0 3px rgba(255,180,46,.18)}
-.scale{display:flex;justify-content:space-between;color:var(--dim);font-size:11.5px;
- margin-top:5px}
-.scale .fairlbl{color:var(--cold)}
-.take{display:flex;align-items:baseline;gap:10px;margin-top:13px;flex-wrap:wrap}
-.take .edge{font:700 27px/1 Barlow Condensed,sans-serif;color:var(--sodium)}
-.take .price{font:600 18px/1 Barlow Condensed,sans-serif}
-.take .book{color:var(--slate);font-size:13.5px}
-.take .book b{color:var(--bone);font-weight:600}
-.others{margin-top:11px;display:grid;grid-template-columns:1fr auto;gap:2px 14px;
- font-size:13px;color:var(--slate)}
-.others .p{text-align:right;color:var(--bone)}
-.others .hdr{grid-column:1/-1;color:var(--dim);font-size:11.5px;margin-bottom:3px}
-.gap{margin-top:9px;font-size:12.5px;color:var(--sodium)}
+.dot.best{width:13px;height:13px;top:8px;background:var(--gold);
+ transform:translateX(-6.5px);box-shadow:0 0 0 3px rgba(255,193,69,.2)}
+.trkl{display:flex;justify-content:space-between;color:var(--dim);font-size:11px;
+ margin-top:5px}.trkl .fl{color:var(--ice)}
+.take{display:flex;align-items:baseline;gap:9px;margin-top:13px;flex-wrap:wrap}
+.take .ev{font:700 28px/1 Barlow Condensed,sans-serif;color:var(--lime)}
+.take .px{font:600 18px/1 Barlow Condensed,sans-serif}
+.take .at{color:var(--slate);font-size:13.5px}.take .at b{color:var(--bone)}
+.more{margin-top:11px;display:grid;grid-template-columns:1fr auto;gap:3px 14px;
+ font-size:12.5px;color:var(--slate)}
+.more .p{text-align:right;color:var(--bone)}
+.more .h{grid-column:1/-1;color:var(--dim);font-size:10.5px;letter-spacing:.07em;
+ text-transform:uppercase;margin-bottom:2px}
+.spread{margin-top:9px;font-size:12px;color:var(--gold)}
+.gr{display:inline-flex;align-items:center;justify-content:center;min-width:30px;
+ height:22px;border-radius:3px;font:700 13px Barlow Condensed,sans-serif;
+ letter-spacing:.02em;padding:0 6px}
+.gr.A\\+,.grAp{background:var(--lime);color:#06130c}
+.grA{background:rgba(68,224,138,.18);color:var(--lime);border:1px solid rgba(68,224,138,.4)}
+.grB{background:rgba(255,193,69,.16);color:var(--gold);border:1px solid rgba(255,193,69,.35)}
+.grC{background:rgba(138,153,171,.14);color:var(--slate);border:1px solid var(--rule)}
+.grD{background:transparent;color:var(--dim);border:1px solid var(--rule)}
+.gwhy{color:var(--dim);font-size:11.5px;margin-top:6px}
+.addbtn{margin-top:11px;background:transparent;color:var(--gold);
+ border:1px solid rgba(255,193,69,.4);border-radius:3px;padding:6px 12px;
+ font:600 12px Barlow Condensed,sans-serif;letter-spacing:.05em;
+ text-transform:uppercase;cursor:pointer}
+.addbtn:hover{background:rgba(255,193,69,.1)}
+#slip{position:fixed;left:0;right:0;bottom:0;background:#0d1520;
+ border-top:2px solid var(--gold);padding:12px 15px calc(12px + env(safe-area-inset-bottom));
+ z-index:50;box-shadow:0 -10px 30px rgba(0,0,0,.5)}
+#slip .in{max-width:700px;margin:0 auto}
+#slip .hd{display:flex;justify-content:space-between;align-items:baseline;
+ margin-bottom:8px}
+#slip .ti{font:700 15px Barlow Condensed,sans-serif;letter-spacing:.07em;
+ text-transform:uppercase}
+#slip .clr{background:none;border:0;color:var(--dim);font-size:12px;cursor:pointer;
+ font-family:inherit;text-decoration:underline}
+#slip .legs{max-height:120px;overflow-y:auto;margin-bottom:9px}
+#slip .leg{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;
+ color:var(--slate);padding:3px 0}
+#slip .leg b{color:var(--bone);font-weight:500}
+#slip .leg button{background:none;border:0;color:var(--rose);cursor:pointer;
+ font-size:15px;line-height:1;padding:0 2px}
+#slip .calc{border-top:1px solid var(--rule);padding-top:9px;font-size:13px}
+#slip .ln{display:flex;justify-content:space-between;padding:2px 0;color:var(--slate)}
+#slip .ln b{color:var(--bone);font-variant-numeric:tabular-nums}
+#slip .verdict{margin-top:8px;padding:8px 10px;border-radius:3px;font-size:12.5px;
+ line-height:1.5}
+#slip .bad{background:rgba(255,122,122,.12);border:1px solid rgba(255,122,122,.3);
+ color:#ffb3b3}
+#slip .good{background:rgba(68,224,138,.12);border:1px solid rgba(68,224,138,.3);
+ color:#9bf0c4}
+body.hasslip{padding-bottom:300px}
+
 </style>""")
 
-    for (player, market, side, ln), offers in groups:
-        top = offers[0]
-        who, what = phrase(player, side, ln, market)
-        star = "&#9733; " if top.get("mine") else ""
-        mine = "1" if any(o.get("mine") for o in offers) else "0"
-        books = "|" + "|".join(o["venue"] for o in offers) + "|"
-        count = (f" &middot; {len(offers)} books pricing it" if len(offers) > 1
-                 else " &middot; only book pricing it")
-
-        p.append(f"""<div class="bet" data-mine="{mine}" data-books="{html.escape(books)}" data-lg="{html.escape(top.get('league','') or '')}">
-  <div class="who">{html.escape(who)}</div>
-  <div class="what">{html.escape(what)}</div>
-  <div class="where"><span class="lg">{html.escape(top.get('league','') or '')}</span>
-    {html.escape(top.get('matchup',''))}{count}</div>
+    HERO = 4
+    if groups:
+        p.append('<div class="wrap"><div class="sect">Best on the board</div>')
+    for (pl,mk,sd,ln),offers in groups[:HERO]:
+        top=offers[0]; ev=top["ev"]*100
+        gl,gw=grade(top,offers); gcls=("Ap" if gl=="A+" else gl)
+        star="&#9733; " if top.get("mine") else ""
+        mine="1" if any(o.get("mine") for o in offers) else "0"
+        books="|"+"|".join(o["venue"] for o in offers)+"|"
+        p.append(f"""<div class="hero" data-mine="{mine}" data-books="{html.escape(books)}"
+   data-lg="{html.escape(top.get('league','') or '')}">
+  <div class="nm">{html.escape(pl)}</div>
+  <div class="bet">{html.escape(say(pl,sd,ln,mk))}</div>
+  <div class="gm">{html.escape(SPORT.get(top.get('league',''),top.get('league','')))}
+    &middot; {html.escape(top.get('matchup',''))}
+    &middot; {len(offers)} book{'s' if len(offers)!=1 else ''}</div>
   {ladder(offers, top['fair_p'])}
-  <div class="take"><span class="edge num">+{top['ev']*100:.1f}%</span>
-    <span class="price num">{html.escape(str(top['price']))}</span>
-    <span class="book">at <b>{star}{html.escape(top['venue'])}</b></span></div>""")
-
-        if len(offers) > 1:
-            p.append('<div class="others"><div class="hdr">same bet, other books</div>')
-            for o in offers[1:8]:
-                s2 = "&#9733; " if o.get("mine") else ""
-                p.append(f'<div>{s2}{html.escape(o["venue"])}</div>'
-                         f'<div class="p num">{html.escape(str(o["price"]))} '
-                         f'&middot; +{o["ev"]*100:.1f}%</div>')
+  <div class="take"><span class="ev num">+{ev:.1f}%</span>
+    <span class="gr gr{gcls}">{gl}</span>
+    <span class="px num">{html.escape(str(top['price']))}</span>
+    <span class="at">at <b>{star}{html.escape(top['venue'])}</b>
+      &middot; stake ${unit:,.0f}</span></div>
+  <div class="gwhy">{html.escape(gw)}</div>""")
+        if len(offers)>1:
+            p.append('<div class="more"><div class="h">same bet elsewhere</div>')
+            for o in offers[1:7]:
+                s2="&#9733; " if o.get("mine") else ""
+                p.append(f'<div>{s2}{html.escape(o["venue"])}</div><div class="p num">'
+                         f'{html.escape(str(o["price"]))} &middot; +{o["ev"]*100:.1f}%</div>')
             p.append("</div>")
-            g = (top["ev"]-offers[-1]["ev"])*100
-            if g >= 1:
-                p.append(f'<div class="gap num">{g:.1f} points of edge between the best '
-                         f'and worst price on this one bet</div>')
+            g=(top["ev"]-offers[-1]["ev"])*100
+            if g>=1:
+                p.append(f'<div class="spread">{g:.1f} pts of edge between the best and '
+                         f'worst price here</div>')
         p.append("</div>")
+    if groups: p.append("</div>")
 
-    # ---- the warnings, in the board's own voice
+    # ---------- the rest, grouped by sport, one line each
+    p.append("""<style>
+.grp{margin-top:22px}
+.ghd{display:flex;align-items:baseline;justify-content:space-between;
+ padding:0 0 7px;border-bottom:1px solid var(--rule)}
+.ghd .n{font:600 16px Barlow Condensed,sans-serif;letter-spacing:.05em;
+ text-transform:uppercase}
+.ghd .c{color:var(--dim);font-size:11.5px}
+.row{display:grid;grid-template-columns:34px 48px 1fr auto;gap:9px;align-items:center;
+ padding:10px 0;border-bottom:1px solid rgba(30,42,56,.55);cursor:pointer}
+.row:last-child{border-bottom:0}
+.row .e{font:700 16px/1 Barlow Condensed,sans-serif;text-align:right}
+.row.hi .e{color:var(--lime)} .row.mid .e{color:var(--gold)} .row.lo .e{color:var(--slate)}
+.row .t{min-width:0}
+.row .t1{font-size:14.5px;font-weight:500;white-space:nowrap;overflow:hidden;
+ text-overflow:ellipsis}
+.row .t2{color:var(--dim);font-size:11.5px;margin-top:1px;white-space:nowrap;
+ overflow:hidden;text-overflow:ellipsis}
+.row .r{text-align:right;white-space:nowrap}
+.row .r .pp{font:600 14px Barlow Condensed,sans-serif}
+.row .r .bb{color:var(--dim);font-size:10.5px;text-transform:uppercase;
+ letter-spacing:.05em}
+.exp{padding:2px 0 14px;border-bottom:1px solid rgba(30,42,56,.55)}
+</style>""")
+
+    rest=groups[HERO:]
+    bysport={}
+    for g in rest:
+        bysport.setdefault(g[1][0].get("league","?"),[]).append(g)
+    order=sorted(bysport, key=lambda k:-len(bysport[k]))
+
+    if rest:
+        p.append('<div class="wrap"><div class="sect">Everything else</div>')
+    for lg in order:
+        gs=bysport[lg]
+        p.append(f'<div class="grp"><div class="ghd"><span class="n">'
+                 f'{html.escape(SPORT.get(lg,lg))}</span>'
+                 f'<span class="c">{len(gs)} bets</span></div>')
+        for i,((pl,mk,sd,ln),offers) in enumerate(gs):
+            top=offers[0]; ev=top["ev"]*100
+            gl,gw=grade(top,offers); gcls=("Ap" if gl=="A+" else gl)
+            star="&#9733;" if top.get("mine") else ""
+            mine="1" if any(o.get("mine") for o in offers) else "0"
+            books="|"+"|".join(o["venue"] for o in offers)+"|"
+            rid=f"x{lg}{i}"
+            p.append(f"""<div class="row {tier(top['ev'])}" data-mine="{mine}"
+   data-books="{html.escape(books)}" data-lg="{html.escape(lg)}"
+   data-fair="{top['fair_p']:.5f}" data-px="{html.escape(str(top['price']))}"
+   data-nm="{html.escape(pl)} {html.escape(say(pl,sd,ln,mk))}"
+   onclick="pop('{rid}')">
+  <div><span class="gr gr{gcls}">{gl}</span></div>
+  <div class="e num">+{ev:.1f}%</div>
+  <div class="t"><div class="t1">{html.escape(pl)} &middot;
+     {html.escape(say(pl,sd,ln,mk))}</div>
+    <div class="t2">{html.escape(top.get('matchup',''))} &middot; fair
+      {top['fair_p']*100:.1f}% &middot; {len(offers)} book{'s' if len(offers)!=1 else ''}</div></div>
+  <div class="r"><div class="pp num">{html.escape(str(top['price']))}</div>
+    <div class="bb">{star} {html.escape(top['venue'])}</div></div>
+</div>
+<div class="exp" id="{rid}" hidden>
+  <div class="gwhy">Grade {gl} &mdash; {html.escape(gw)}</div>
+  {ladder(offers, top['fair_p'])}
+  <button class="addbtn" onclick="event.stopPropagation();addLeg(this)"
+    data-fair="{top['fair_p']:.5f}" data-nm="{html.escape(pl)} {html.escape(say(pl,sd,ln,mk))}"
+    >+ add to slip</button>""")
+            if len(offers)>1:
+                p.append('<div class="more"><div class="h">same bet elsewhere</div>')
+                for o in offers[1:7]:
+                    s2="&#9733; " if o.get("mine") else ""
+                    p.append(f'<div>{s2}{html.escape(o["venue"])}</div>'
+                             f'<div class="p num">{html.escape(str(o["price"]))} '
+                             f'&middot; +{o["ev"]*100:.1f}%</div>')
+                p.append("</div>")
+            p.append("</div>")
+        p.append("</div>")
+    if rest: p.append("</div>")
+
+    # ---------- rules
     p.append(f"""<style>
-.rules{{margin-top:34px;border-top:2px solid var(--sodium);padding-top:16px;
+.rules{{margin-top:36px;border-top:2px solid var(--gold);padding-top:17px;
  color:var(--slate);font-size:13px;line-height:1.65;max-width:62ch}}
 .rules h2{{font:600 15px Barlow Condensed,sans-serif;color:var(--bone);
- letter-spacing:.04em;margin-bottom:9px}}
-.rules p{{margin-bottom:11px}}
-.rules b{{color:var(--bone);font-weight:600}}
-.stamp{{color:var(--dim);font-size:11.5px;margin-top:18px}}
+ letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}}
+.rules p{{margin-bottom:11px}} .rules b{{color:var(--bone);font-weight:600}}
+.stamp{{color:var(--dim);font-size:11px;margin-top:18px}}
 </style>
-<div class="rules">
+<div class="wrap"><div class="rules">
 <h2>Before you tap anything</h2>
-<p><b>An edge is not a lock.</b> A bet at +13% still loses more often than it wins when
-the fair price is under half. You're being paid more than it's worth &mdash; that's all
-it says about tonight.</p>
-<p><b>Same stake every time.</b> ${unit:,.0f} on each. Betting more on the ones you like
-best is how a real edge turns into a losing month.</p>
-<p><b>Check the price before you take it.</b> These move and this page does not. If your
-screen shows worse than the board, the edge has already gone.</p>
-<p><b>Watch the depth on exchanges.</b> Novig and ProphetX are people betting each other.
-A price can be real for $200 and gone after that. Type your stake in and see whether the
-number holds before you confirm.</p>
-<div class="stamp num">Built {now.strftime('%-d %b %Y, %-I:%M %p')} &middot;
-fair prices from Pinnacle and Circa, two-sided devigged.</div>
-</div>
+<p><b>An edge is not a lock.</b> A bet at +13% still loses more often than it wins
+when the fair price is under half. You're being paid more than it's worth. That is
+all it says about tonight.</p>
+<p><b>Same stake every time.</b> ${unit:,.0f} on each. Betting more on the ones you
+like best is how a real edge turns into a losing month.</p>
+<p><b>Check the price before you take it.</b> These move and this page does not. If
+your screen shows worse than the board, the edge has already gone.</p>
+<p><b>Watch the depth on exchanges.</b> Novig and ProphetX are people betting each
+other. A price can be real for $200 and gone after. Type your stake in and watch
+whether the number holds before you confirm.</p>
+<div class="stamp num">{html.escape(BRAND)} &middot; built
+{now.strftime('%-d %b %Y, %-I:%M %p')} &middot; fair prices from Pinnacle and Circa,
+two-sided devigged &middot; not advice</div>
+</div></div>
+<div id="slip" hidden><div class="in">
+  <div class="hd"><span class="ti">Slip grader</span>
+    <button class="clr" onclick="clrSlip()">clear</button></div>
+  <div class="legs"></div><div class="calc"></div>
+</div></div>
 <script>{JS}</script></body></html>""")
     return "\n".join(p)
 
