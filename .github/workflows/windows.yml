@@ -41,7 +41,7 @@ jobs:
         run: |
           git config user.name  "scanner"
           git config user.email "scanner@users.noreply.github.com"
-          git add data/state.csv data/moves.csv 2>/dev/null || true
+          git add -A data/ || true
           if git diff --staged --quiet; then
             echo "nothing new"
           else
