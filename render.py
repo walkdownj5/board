@@ -13,6 +13,7 @@ import argparse
 import html
 import json
 import importlib.util
+import re
 import os
 import sys
 from datetime import datetime
@@ -77,6 +78,25 @@ def context_for(top, mk, sd, ln):
     return _CTX[key]
 
 
+STAT_WORDS = {
+    "threePointersMade": "threes made",
+    "shots_onGoal": "shots on goal",
+    "receiving_receptions": "receptions",
+    "defense_combinedTackles": "tackles",
+    "fieldGoals_made": "field goals made",
+}
+
+
+def _statname(stat):
+    """shots_onGoal -> shots on goal; points+rebounds+assists -> points + ..."""
+    parts = []
+    for chunk in str(stat).split("+"):
+        chunk = chunk.strip()
+        words = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", chunk.replace("_", " "))
+        parts.append(STAT_WORDS.get(chunk, words.lower()))
+    return " + ".join(parts)
+
+
 def _hitcls(hit):
     if not hit or not hit[1]:
         return ""
@@ -128,11 +148,11 @@ def _form_block(top, mk, sd, ln):
         notes.append(f'{c["split_avg"]:g} {"at home" if c.get("home") else "on the road"}')
     for d in (c.get("def_rank") or [])[:2]:
         ord_ = _ordinal(d["rank"])
-        notes.append(f'opponent allows the {ord_}-most {d["stat"].replace("_"," ")} '
+        notes.append(f'opponent allows the {ord_}-most {_statname(d["stat"])} '
                      f'({d["allowed"]:g}/gm)')
     note = (f'<div class="fn">{" &middot; ".join(notes)}</div>') if notes else ""
     return (f'<div class="form"><div class="fh">Form &mdash; '
-            f'{html.escape(c["stat"])}{" vs the " + f"{ln:g}" if ln is not None else ""}'
+            f'{html.escape(_statname(c["stat"]))}{" vs the " + f"{ln:g}" if ln is not None else ""}'
             f'</div><div class="fg">{chips}</div>{note}</div>')
 
 
