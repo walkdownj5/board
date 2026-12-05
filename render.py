@@ -28,6 +28,120 @@ def load_edge():
     return mod
 
 
+def load_stats():
+    """Optional. No game logs on disk just means no research block."""
+    try:
+        spec = importlib.util.spec_from_file_location("stats", HERE / "stats.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    except Exception:
+        return None
+
+
+STATS = load_stats()
+_CTX = {}
+
+
+def _matchup_sides(m):
+    """'BOS @ DET' -> ('BOS', 'DET'). Away first, as the API writes it."""
+    bits = [x.strip() for x in str(m or "").split("@")]
+    return (bits[0], bits[1]) if len(bits) == 2 else ("", "")
+
+
+def context_for(top, mk, sd, ln):
+    """Recent form and matchup for one prop, or None if we have no history."""
+    if STATS is None:
+        return None
+    lg = (top.get("league") or "").upper()
+    pid = top.get("player_id") or ""
+    if not pid:
+        bits = str(top.get("odd_id") or "").split("-")
+        pid = bits[1] if len(bits) > 2 else ""
+    if not (lg and pid):
+        return None
+    away, home_t = _matchup_sides(top.get("matchup"))
+    mine = STATS.team_of(lg).get(pid, "")
+    if mine and mine in (away, home_t):
+        is_home = (mine == home_t)
+        opp = away if is_home else home_t
+    else:
+        is_home, opp = None, None
+    key = (lg, pid, mk, ln, sd, opp)
+    if key not in _CTX:
+        try:
+            _CTX[key] = STATS.context(lg, pid, mk, ln, opp, is_home,
+                                      side=("under" if sd == "under" else "over"))
+        except Exception:
+            _CTX[key] = None
+    return _CTX[key]
+
+
+def _hitcls(hit):
+    if not hit or not hit[1]:
+        return ""
+    r = hit[0] / hit[1]
+    return " hot" if r >= 0.6 else (" cold" if r <= 0.4 else "")
+
+
+def _chip(label, avg, hit):
+    if avg is None:
+        return ""
+    h = f'<div class="h{_hitcls(hit)}">{hit[0]}/{hit[1]}</div>' if hit else ""
+    return (f'<div class="fc"><div class="k">{label}</div>'
+            f'<div class="v num">{avg:g}</div>{h}</div>')
+
+
+def form_block(top, mk, sd, ln):
+    """The supporting detail under a play: form, splits, workload, matchup.
+    Never allowed to take the board down with it -- no history, no block."""
+    try:
+        return _form_block(top, mk, sd, ln)
+    except Exception:
+        return ""
+
+
+def _form_block(top, mk, sd, ln):
+    c = context_for(top, mk, sd, ln)
+    if not c or not c.get("games"):
+        return ""
+    chips = "".join([
+        _chip("L5", c.get("l5"), c.get("l5_hit")),
+        _chip("L10", c.get("l10"), c.get("l10_hit")),
+        _chip("L20", c.get("l20"), c.get("l20_hit")),
+        _chip(f"SZN {c['games']}", c.get("season_avg"), c.get("season_hit")),
+    ])
+    if not chips:
+        return ""
+    notes = []
+    if c.get("min_l5") is not None:
+        drift = c["min_l5"] - (c.get("min_season") or c["min_l5"])
+        arrow = " &uarr;" if drift >= 1.5 else (" &darr;" if drift <= -1.5 else "")
+        notes.append(f'{c["min_l5"]:g} min last 5{arrow} '
+                     f'({c.get("min_season","?")} season)')
+    if c.get("h2h_games") and c.get("opp_short"):
+        hh = c.get("h2h_hit")
+        head = f'{hh[0]}/{hh[1]}' if hh else f'{c["h2h_games"]} games'
+        notes.append(f'{head} vs {html.escape(str(c["opp_short"]))} '
+                     f'({c["h2h_avg"]:g} avg)')
+    if c.get("split_avg") is not None and c.get("home") is not None:
+        notes.append(f'{c["split_avg"]:g} {"at home" if c.get("home") else "on the road"}')
+    for d in (c.get("def_rank") or [])[:2]:
+        ord_ = _ordinal(d["rank"])
+        notes.append(f'opponent allows the {ord_}-most {d["stat"].replace("_"," ")} '
+                     f'({d["allowed"]:g}/gm)')
+    note = (f'<div class="fn">{" &middot; ".join(notes)}</div>') if notes else ""
+    return (f'<div class="form"><div class="fh">Form &mdash; '
+            f'{html.escape(c["stat"])}{" vs the " + f"{ln:g}" if ln is not None else ""}'
+            f'</div><div class="fg">{chips}</div>{note}</div>')
+
+
+def _ordinal(n):
+    if 10 <= n % 100 <= 20:
+        return f"{n}th"
+    return f"{n}{ {1:'st',2:'nd',3:'rd'}.get(n % 10, 'th') }".replace(" ", "")
+
+
 FONTS = ("https://fonts.googleapis.com/css2?"
          "family=Barlow+Condensed:wght@500;600;700&"
          "family=Barlow:wght@400;500;600;700&display=swap")
@@ -49,6 +163,19 @@ body{background:var(--ink);color:var(--bone);
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 :focus-visible{outline:2px solid var(--gold);outline-offset:2px}
 .num{font-variant-numeric:tabular-nums}
+.form{margin-top:10px;padding-top:9px;border-top:1px solid rgba(30,42,56,.75)}
+.form .fh{color:var(--dim);font-size:10px;text-transform:uppercase;
+ letter-spacing:.07em;margin-bottom:6px}
+.form .fg{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+.form .fc{background:var(--panel2);border:1px solid var(--rule);
+ border-radius:6px;padding:5px 7px;min-width:0}
+.form .fc .k{color:var(--dim);font-size:9px;text-transform:uppercase;
+ letter-spacing:.05em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.form .fc .v{font:600 15px/1.15 Barlow Condensed,sans-serif;margin-top:2px}
+.form .fc .h{font-size:10px;color:var(--slate);margin-top:1px}
+.form .fc .h.hot{color:var(--lime)} .form .fc .h.cold{color:var(--rose)}
+.form .fn{color:var(--slate);font-size:11.5px;margin-top:7px;line-height:1.5}
+@media (max-width:420px){.form .fg{grid-template-columns:repeat(2,1fr)}}
 """
 
 JS = """
@@ -397,7 +524,8 @@ body.hasslip{padding-bottom:300px}
     <span class="px num">{html.escape(str(top['price']))}</span>
     <span class="at">at <b>{star}{html.escape(top['venue'])}</b>
       &middot; stake ${unit:,.0f}</span></div>
-  <div class="gwhy">{html.escape(gw)}</div>""")
+  <div class="gwhy">{html.escape(gw)}</div>
+  {form_block(top, mk, sd, ln)}""")
         if len(offers)>1:
             p.append('<div class="more"><div class="h">same bet elsewhere</div>')
             for o in offers[1:7]:
@@ -476,7 +604,8 @@ body.hasslip{padding-bottom:300px}
   {ladder(offers, top['fair_p'])}
   <button class="addbtn" onclick="event.stopPropagation();addLeg(this)"
     data-fair="{top['fair_p']:.5f}" data-nm="{html.escape(pl)} {html.escape(say(pl,sd,ln,mk))}"
-    >+ add to slip</button>""")
+    >+ add to slip</button>
+  {form_block(top, mk, sd, ln)}""")
             if len(offers)>1:
                 p.append('<div class="more"><div class="h">same bet elsewhere</div>')
                 for o in offers[1:7]:

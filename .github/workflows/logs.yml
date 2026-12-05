@@ -1,0 +1,75 @@
+name: Game logs
+
+# The research layer. SportsGameOdds has no stats endpoints, but every
+# finalized event carries a full box score, so we walk the finals once a day
+# and keep them. Everything the board shows under a prop -- L5/L10/L20, season
+# averages, home-away splits, H2H, minutes, opponent defensive ranks -- is
+# computed off these files, with no further API calls at render time.
+#
+# Run it by hand with a league filled in to backfill that league's history.
+# Leave the inputs alone and it just picks up the last few days of finals.
+
+on:
+  schedule:
+    - cron: '23 11 * * *'     # ~05:23 CT, after everything has gone final
+  workflow_dispatch:
+    inputs:
+      league:
+        description: 'Backfill one league (NBA, NFL, NHL, NCAAF, NCAAB). Blank = daily update.'
+        required: false
+        default: ''
+      days:
+        description: 'How far back to backfill. Coverage starts around Feb 2024.'
+        required: false
+        default: '400'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: logs
+  cancel-in-progress: false
+
+jobs:
+  logs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Backfill one league
+        if: inputs.league != ''
+        env:
+          SGO_KEY: ${{ secrets.SGO_KEY }}
+        run: |
+          python3 stats.py backfill \
+            --league "${{ inputs.league }}" \
+            --days "${{ inputs.days }}"
+
+      - name: Daily update
+        if: inputs.league == ''
+        env:
+          SGO_KEY: ${{ secrets.SGO_KEY }}
+        run: |
+          python3 stats.py update --leagues NBA,NFL,NHL,NCAAF,NCAAB --days 4
+
+      - name: What we hold now
+        run: |
+          ls -la data/logs/ 2>/dev/null || echo "no logs yet"
+          du -sh data/logs 2>/dev/null || true
+
+      - name: Commit the logs
+        run: |
+          git config user.name  "scanner"
+          git config user.email "scanner@users.noreply.github.com"
+          git add -A data/logs/ || true
+          if git diff --staged --quiet; then
+            echo "no new finals"
+          else
+            git pull --rebase -q || true
+            git commit -m "game logs $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git push
+          fi

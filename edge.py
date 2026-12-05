@@ -249,6 +249,7 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
 
                 out.append({
                     "event_id": ev.get("eventID"), "odd_id": oid,
+                    "player_id": odd.get("playerID") or "",
                     "matchup": matchup,
                     "player": names.get(odd.get("playerID")) or odd.get("playerID") or "?",
                     "market": odd.get("statID", "?"), "side": odd.get("sideID", ""),
