@@ -1,2 +1,7 @@
 found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_then,fair_now,ref_move_pts,book_move_pts,ev_now,mine
 2026-12-05T15:34:23+00:00,NFL,GB @ NO,Josh Jacobs,rushing_yards,over,57.5,prophetexchange,+101,+101,0.5,0.5314,3.14,0.0,0.0681,1
+2026-12-05T15:54:59+00:00,NCAAF,WAKE @ MIA,Deuce Lawrence,rushing_yards,under,60.5,betmgm,-115,-115,0.5,0.5548,5.48,0.0,0.0373,0
+2026-12-05T15:54:59+00:00,NBA,MEM @ POR,Kris Murray,rebounds,under,4.5,bovada,-125,-125,0.5391,0.5791,4.0,0.0,0.0424,0
+2026-12-05T15:54:59+00:00,NBA,MEM @ POR,Kris Murray,rebounds,under,4.5,bookmakereu,-129,-129,0.5391,0.5791,4.0,0.0,0.028,0
+2026-12-05T15:54:59+00:00,NBA,BOS @ DET,Jayson Tatum,assists,over,6.5,prophetexchange,+128,+128,0.4829,0.4562,-2.67,0.0,0.04,1
+2026-12-05T15:54:59+00:00,NFL,JAX @ CHI,Chris Rodriguez Jr.,touchdowns,yes,,novig,+153,+150,0.396,0.4118,1.58,0.47,0.0295,1
