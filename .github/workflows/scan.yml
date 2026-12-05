@@ -33,7 +33,7 @@ jobs:
             --max-events 12 \
             --out docs/index.html \
             --unit 10 \
-            --top 80
+            --top 250
           echo "" > docs/.nojekyll
 
       - name: Commit if anything changed
