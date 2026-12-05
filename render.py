@@ -277,6 +277,31 @@ PRETTY = {
   "points+rebounds":"pts + reb","rebounds+assists":"reb + ast",
 }
 
+# statID "points" is not the same stat in every sport. In this feed an NHL
+# "points" prop is marketName "Any Goals" -- a goal, not a hockey point, which
+# is goals+assists. Captioning it "to record a point" tells anyone tailing the
+# play that an assist counts. It does not.
+# PRETTY is written for "to record ___", so it uses articles. A counted bet
+# needs the plural: "over 20.5 points", not "over 20.5 a point".
+PRETTY_COUNT = {
+  "points": "points", "goals+assists": "points", "goals": "goals",
+  "assists": "assists", "rebounds": "rebounds", "blocks": "blocks",
+  "steals": "steals", "touchdowns": "TDs", "passing_touchdowns": "passing TDs",
+  "passing_interceptions": "interceptions", "threePointersMade": "threes",
+}
+
+PRETTY_COUNT_BY_LEAGUE = {
+  "NHL": {"points": "goals"}, "AHL": {"points": "goals"},
+  "SHL": {"points": "goals"}, "KHL": {"points": "goals"},
+}
+
+PRETTY_BY_LEAGUE = {
+  "NHL":   {"points": "a goal"},
+  "AHL":   {"points": "a goal"},
+  "SHL":   {"points": "a goal"},
+  "KHL":   {"points": "a goal"},
+}
+
 SPORT = {"NFL":"NFL","NCAAF":"College FB","NBA":"NBA","NCAAB":"College BB",
          "NHL":"NHL","AHL":"AHL","SHL":"SHL","KHL":"KHL","EPL":"Premier League",
          "BUNDESLIGA":"Bundesliga","LA_LIGA":"La Liga","IT_SERIE_A":"Serie A",
@@ -290,14 +315,21 @@ def implied(odds):
     return abs(o)/(abs(o)+100.0) if o<0 else 100.0/(o+100.0)
 
 
-def say(player, side, line, market):
-    mk=PRETTY.get(market, market.replace("_"," "))
-    s=str(side).lower()
-    if line is None or abs(line-0.5)<1e-9:
-        if s in ("yes","over"):
-            return f"to record {mk}" if not mk.startswith(("a ","an ")) else f"to record {mk}"
-        return f"no {mk}"
-    return f"{'over' if s in ('over','yes') else 'under'} {line:g} {mk}"
+def say(player, side, line, market, league=None):
+    lgk = str(league or "").upper()
+    s = str(side).lower()
+    if line is None or abs(line - 0.5) < 1e-9:
+        mk = (PRETTY_BY_LEAGUE.get(lgk, {}).get(market)
+              or PRETTY.get(market, market.replace("_", " ")))
+        # "no an assist" was the old wording; the articles in PRETTY need a
+        # verb in front of them on the negative side too.
+        return (f"to record {mk}" if s in ("yes", "over")
+                else f"not to record {mk}")
+    mk = (PRETTY_COUNT_BY_LEAGUE.get(lgk, {}).get(market)
+          or PRETTY_COUNT.get(market)
+          or PRETTY_BY_LEAGUE.get(lgk, {}).get(market)
+          or PRETTY.get(market, market.replace("_", " ")))
+    return f"{'over' if s in ('over', 'yes') else 'under'} {line:g} {mk}"
 
 
 def tier(ev):
@@ -527,6 +559,7 @@ body.hasslip{padding-bottom:300px}
         p.append('<div class="wrap"><div class="sect">Best on the board</div>')
     for (pl,mk,sd,ln),offers in groups[:HERO]:
         top=offers[0]; ev=top["ev"]*100
+        lg=(top.get("league") or "")
         gl,gw=grade(top,offers); gcls=("Ap" if gl=="A+" else gl)
         star="&#9733; " if top.get("mine") else ""
         mine="1" if any(o.get("mine") for o in offers) else "0"
@@ -534,7 +567,7 @@ body.hasslip{padding-bottom:300px}
         p.append(f"""<div class="hero" data-mine="{mine}" data-books="{html.escape(books)}"
    data-lg="{html.escape(top.get('league','') or '')}">
   <div class="nm">{html.escape(pl)}</div>
-  <div class="bet">{html.escape(say(pl,sd,ln,mk))}</div>
+  <div class="bet">{html.escape(say(pl,sd,ln,mk,lg))}</div>
   <div class="gm">{html.escape(SPORT.get(top.get('league',''),top.get('league','')))}
     &middot; {html.escape(top.get('matchup',''))}
     &middot; {len(offers)} book{'s' if len(offers)!=1 else ''}</div>
@@ -608,12 +641,12 @@ body.hasslip{padding-bottom:300px}
             p.append(f"""<div class="row {tier(top['ev'])}" data-mine="{mine}"
    data-books="{html.escape(books)}" data-lg="{html.escape(lg)}"
    data-fair="{top['fair_p']:.5f}" data-px="{html.escape(str(top['price']))}"
-   data-nm="{html.escape(pl)} {html.escape(say(pl,sd,ln,mk))}"
+   data-nm="{html.escape(pl)} {html.escape(say(pl,sd,ln,mk,lg))}"
    onclick="pop('{rid}')">
   <div><span class="gr gr{gcls}">{gl}</span></div>
   <div class="e num">+{ev:.1f}%</div>
   <div class="t"><div class="t1">{html.escape(pl)} &middot;
-     {html.escape(say(pl,sd,ln,mk))}</div>
+     {html.escape(say(pl,sd,ln,mk,lg))}</div>
     <div class="t2">{html.escape(top.get('matchup',''))} &middot; fair
       {top['fair_p']*100:.1f}% &middot; {len(offers)} book{'s' if len(offers)!=1 else ''}</div></div>
   <div class="r"><div class="pp num">{html.escape(str(top['price']))}</div>
@@ -623,7 +656,7 @@ body.hasslip{padding-bottom:300px}
   <div class="gwhy">Grade {gl} &mdash; {html.escape(gw)}</div>
   {ladder(offers, top['fair_p'])}
   <button class="addbtn" onclick="event.stopPropagation();addLeg(this)"
-    data-fair="{top['fair_p']:.5f}" data-nm="{html.escape(pl)} {html.escape(say(pl,sd,ln,mk))}"
+    data-fair="{top['fair_p']:.5f}" data-nm="{html.escape(pl)} {html.escape(say(pl,sd,ln,mk,lg))}"
     >+ add to slip</button>
   {form_block(top, mk, sd, ln)}""")
             if len(offers)>1:

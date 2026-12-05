@@ -300,6 +300,9 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                     "matchup": matchup,
                     "player": names.get(odd.get("playerID")) or odd.get("playerID") or "?",
                     "market": odd.get("statID", "?"), "side": odd.get("sideID", ""),
+                    # The feed's own label. Authoritative: for NHL it is how we
+                    # learned that statID "points" means goals, not points.
+                    "market_name": odd.get("marketName") or "",
                     "line": v_line, "venue": v, "price": str(price),
                     "mine": v in MINE,
                     "fair_p": fair_p, "ref": ref_name,
