@@ -1,0 +1,49 @@
+name: Scan and publish
+
+on:
+  schedule:
+    # every 2 hours. GitHub uses UTC; this is fine for a rolling board.
+    - cron: '17 */2 * * *'
+  workflow_dispatch:        # lets you run it by hand from the Actions tab
+
+permissions:
+  contents: write           # needed to commit the generated page
+
+concurrency:
+  group: scan
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Generate the page
+        env:
+          SGO_KEY: ${{ secrets.SGO_KEY }}
+        run: |
+          mkdir -p docs
+          python3 render.py \
+            --all-leagues \
+            --max-events 12 \
+            --out docs/index.html \
+            --unit 10 \
+            --top 80
+          echo "" > docs/.nojekyll
+
+      - name: Commit if anything changed
+        run: |
+          git config user.name  "scanner"
+          git config user.email "scanner@users.noreply.github.com"
+          git add docs/index.html docs/.nojekyll
+          if git diff --staged --quiet; then
+            echo "no change"
+          else
+            git commit -m "plays $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
