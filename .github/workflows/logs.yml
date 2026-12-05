@@ -57,11 +57,13 @@ jobs:
           python3 stats.py update --leagues NBA,NFL,NHL,NCAAF,NCAAB --days 4
 
       - name: What we hold now
+        if: always()
         run: |
           ls -la data/logs/ 2>/dev/null || echo "no logs yet"
           du -sh data/logs 2>/dev/null || true
 
       - name: Commit the logs
+        if: always()
         run: |
           git config user.name  "scanner"
           git config user.email "scanner@users.noreply.github.com"

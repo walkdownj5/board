@@ -81,13 +81,20 @@ def api(key, **params):
     url = f"{BASE}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers={
         "Accept": "application/json", "User-Agent": "stats/1.0"})
-    for attempt in range(4):
+    waits = [15, 30, 60, 120, 180]
+    for attempt in range(len(waits) + 1):
         try:
             with urllib.request.urlopen(req, timeout=90) as r:
                 return json.load(r)
         except urllib.error.HTTPError as e:
-            if e.code in (429, 500, 502, 503, 504) and attempt < 3:
-                time.sleep(3 * (attempt + 1))
+            if e.code in (429, 500, 502, 503, 504) and attempt < len(waits):
+                hold = waits[attempt]
+                try:
+                    hold = max(hold, int(e.headers.get("Retry-After") or 0))
+                except (TypeError, ValueError):
+                    pass
+                print(f"    {e.code}, waiting {hold}s", file=sys.stderr)
+                time.sleep(hold)
                 continue
             body = ""
             try:
@@ -96,13 +103,14 @@ def api(key, **params):
                 pass
             raise RuntimeError(f"HTTP {e.code}: {body}") from None
         except urllib.error.URLError as e:
-            if attempt < 3:
-                time.sleep(3 * (attempt + 1))
+            if attempt < len(waits):
+                time.sleep(waits[attempt])
                 continue
             raise RuntimeError(f"unreachable: {e.reason}") from None
 
 
-def iter_events(key, league, after, before, trim=True, page=100, cap=None):
+def iter_events(key, league, after, before, trim=True, page=100, cap=None,
+                pause=0.4):
     """Page finalized match events in a window, oldest first."""
     cursor, seen = None, 0
     while True:
@@ -123,7 +131,7 @@ def iter_events(key, league, after, before, trim=True, page=100, cap=None):
         cursor = payload.get("nextCursor") or ""
         if not cursor or not batch:
             return
-        time.sleep(0.4)
+        time.sleep(pause)
 
 
 # --------------------------------------------------------------- extraction
@@ -281,9 +289,14 @@ def merge(old, new, keys):
     return list(index.values())
 
 
-def pull(key, league, after, before, quiet=False):
+def covered(league):
+    """Dates we already have finals for."""
+    return {r.get("date") for r in load_rows(league) if r.get("date")}
+
+
+def pull(key, league, after, before, quiet=False, pause=0.4):
     pr, tr, n = [], [], 0
-    for ev in iter_events(key, league, after, before):
+    for ev in iter_events(key, league, after, before, pause=pause):
         p, t = extract(ev)
         pr.extend(p)
         tr.extend(t)
@@ -465,6 +478,8 @@ def main():
     b.add_argument("--league", required=True)
     b.add_argument("--days", type=int, default=400)
     b.add_argument("--chunk", type=int, default=30, help="window size in days")
+    b.add_argument("--pause", type=float, default=1.2,
+                   help="seconds between pages; raise it if you get 429s")
     b.add_argument("--key")
 
     u = sub.add_parser("update", help="pull recent finals only")
@@ -491,15 +506,33 @@ def main():
     if a.cmd == "backfill":
         key = read_key(a.key)
         league = a.league.upper()
-        start = datetime.now(timezone.utc) - timedelta(days=a.days)
-        total = 0
-        while start < datetime.now(timezone.utc):
-            stop = min(start + timedelta(days=a.chunk), datetime.now(timezone.utc))
-            total += pull(key, league, start.strftime("%Y-%m-%d"),
-                          stop.strftime("%Y-%m-%d"))
+        now = datetime.now(timezone.utc)
+        start = now - timedelta(days=a.days)
+        # Anything older than this is settled; if we hold it, don't re-ask.
+        settled = (now - timedelta(days=3)).strftime("%Y-%m-%d")
+        have = covered(league)
+        total, skipped, stopped = 0, 0, None
+        while start < now:
+            stop = min(start + timedelta(days=a.chunk), now)
+            lo, hi = start.strftime("%Y-%m-%d"), stop.strftime("%Y-%m-%d")
+            window = {d for d in have if lo <= d < hi}
+            if window and hi <= settled:
+                skipped += 1
+                start = stop
+                continue
+            try:
+                total += pull(key, league, lo, hi, pause=a.pause)
+            except RuntimeError as e:
+                # Keep what we pulled. The next run picks up from here.
+                stopped = f"{lo}..{hi}: {e}"
+                break
             start = stop
         rows = load_rows(league)
-        print(f"{league}: {total} events -> {len(rows)} player-games on file")
+        print(f"{league}: +{total} events this run, {skipped} windows already held, "
+              f"{len(rows)} player-games on file")
+        if stopped:
+            print(f"stopped early at {stopped}", file=sys.stderr)
+            print("work so far is saved -- run it again to resume", file=sys.stderr)
 
     elif a.cmd == "update":
         key = read_key(a.key)
@@ -507,7 +540,7 @@ def main():
         before = (datetime.now(timezone.utc) + timedelta(days=1)).strftime("%Y-%m-%d")
         for league in [x.strip().upper() for x in a.leagues.split(",") if x.strip()]:
             try:
-                pull(key, league, after, before)
+                pull(key, league, after, before, pause=1.0)
             except RuntimeError as e:
                 print(f"  {league}: {e}", file=sys.stderr)
 
