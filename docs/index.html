@@ -1,0 +1,625 @@
+<!DOCTYPE html><html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="color-scheme" content="dark">
+<title>AHL,AR_LPF,ASOBAL,ATP,BR_SERIE_A,BUNDESLIGA,CFL,CPBL,EFL_CUP,EHF_EURO,EHF_EURO_CUP,EPL,EREDIVISIE,FR_LIGUE_1,FR_LIGUE_2,IHF_SUPER_GLOBE,INTERNATIONAL_SOCCER,IT_SERIE_A,IT_SERIE_B,KBO,KHL,LA_LIGA,LA_LIGA_2,LBPRC,LIDOM,LIGA_MX,LIV_TOUR,LMP,LVBP,MILB_AAA,MLB,MLS,NBA,NBA_G_LEAGUE,NCAAB,NCAAF,NFL,NHL,NPB,PE_LIGA_1,PGA_MEN,PRIMERA_A,SEHA,SHL,UEFA_CHAMPIONS_LEAGUE,UEFA_EUROPA_LEAGUE,UFC,USFL,WBC,WNBA,WTA,XFL board</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@400;500;600;700&family=Barlow:wght@400;500;600&display=swap">
+<style>
+:root{
+  --ground:#0e1620; --panel:#14202c; --rule:#223040;
+  --bone:#eaf0f6; --slate:#8696a8; --dim:#5d6d7e;
+  --sodium:#ffb42e;        /* live price, the lit numeral on a tote board */
+  --cold:#4fc3e8;          /* the fair line: cool, fixed, not yours */
+  --green:#5fd39b;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{-webkit-text-size-adjust:100%}
+body{background:var(--ground);color:var(--bone);
+  font:400 15px/1.5 Barlow,-apple-system,system-ui,sans-serif;
+  padding:22px 15px 48px;max-width:680px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+:focus-visible{outline:2px solid var(--sodium);outline-offset:2px}
+.cond{font-family:Barlow Condensed,Barlow,sans-serif}
+.num{font-variant-numeric:tabular-nums}
+</style></head><body>
+<style>
+.mast{border-bottom:2px solid var(--sodium);padding-bottom:13px;margin-bottom:6px}
+.mast h1{font-family:Barlow Condensed,sans-serif;font-weight:700;font-size:40px;
+ line-height:.95;letter-spacing:-.015em;text-transform:uppercase}
+.mast h1 em{font-style:normal;color:var(--sodium)}
+.mast .line{display:flex;justify-content:space-between;align-items:baseline;
+ margin-top:9px;color:var(--slate);font-size:12.5px}
+.tally{display:flex;gap:0;margin:18px 0 4px;border:1px solid var(--rule);
+ border-radius:3px;overflow:hidden}
+.tally div{flex:1;padding:10px 12px;border-right:1px solid var(--rule)}
+.tally div:last-child{border-right:0}
+.tally .v{font-family:Barlow Condensed,sans-serif;font-weight:600;font-size:25px;
+ line-height:1}
+.tally .k{color:var(--dim);font-size:11.5px;margin-top:3px}
+.tally .hi .v{color:var(--sodium)}
+</style>
+<div class="mast">
+  <h1>NBA / NFL / NHL<br><em>price board</em></h1>
+  <div class="line"><span>Saturday 5 December, 2:56 AM</span>
+    <span>flat $10</span></div>
+</div>
+<div class="tally num">
+  <div><div class="v">39</div><div class="k">bets</div></div>
+  <div><div class="v">80</div><div class="k">prices</div></div>
+  <div><div class="v">18</div><div class="k">books</div></div>
+  <div class="hi"><div class="v">13.5%</div><div class="k">best edge</div></div>
+</div>
+<style>
+.read{color:var(--slate);font-size:13.5px;line-height:1.6;margin:20px 0 4px;
+ max-width:60ch}
+.read strong{color:var(--bone);font-weight:600}
+.read .key{display:flex;gap:16px;margin-top:11px;flex-wrap:wrap;font-size:12.5px}
+.read .key span{display:flex;align-items:center;gap:6px}
+.swatch{width:11px;height:11px;border-radius:2px;display:inline-block}
+</style>
+<p class="read">Each bar below is one bet. The <strong>blue mark</strong> is what
+Pinnacle says it's really worth, with the juice stripped out. Every
+<strong>amber dot</strong> is a book — and the further left of the mark a dot sits,
+the more that book is overpaying you. Take the leftmost one.
+<span class="key">
+  <span><i class="swatch" style="background:var(--cold)"></i>fair price</span>
+  <span><i class="swatch" style="background:var(--sodium)"></i>best book</span>
+  <span><i class="swatch" style="background:var(--slate)"></i>other books</span>
+  <span>&#9733; available in Texas</span>
+</span></p>
+<style>
+.filters{display:flex;gap:6px;flex-wrap:wrap;margin:22px 0 2px}
+.filters button{background:transparent;color:var(--slate);border:1px solid var(--rule);
+ border-radius:2px;padding:5px 11px;font:500 12.5px Barlow Condensed,sans-serif;
+ letter-spacing:.03em;cursor:pointer}
+.filters button.on{background:var(--sodium);border-color:var(--sodium);color:#15202c;
+ font-weight:600}
+</style>
+<div class="filters"><button class="on" aria-pressed="true" onclick="filt('all',this)">All 39</button><button aria-pressed="false" onclick="filt('mine',this)">&#9733; Texas 26</button>
+<button aria-pressed="false" onclick="filt('lg:NBA',this)">NBA 1</button>
+<button aria-pressed="false" onclick="filt('lg:NFL',this)">NFL 28</button>
+<button aria-pressed="false" onclick="filt('lg:NHL',this)">NHL 10</button>
+<button aria-pressed="false" onclick="filt('ballybet',this)">ballybet</button>
+<button aria-pressed="false" onclick="filt('bet365',this)">bet365</button>
+<button aria-pressed="false" onclick="filt('betmgm',this)">betmgm</button>
+<button aria-pressed="false" onclick="filt('betonline',this)">betonline</button>
+<button aria-pressed="false" onclick="filt('betparx',this)">betparx</button>
+<button aria-pressed="false" onclick="filt('betrivers',this)">betrivers</button>
+<button aria-pressed="false" onclick="filt('bovada',this)">bovada</button>
+<button aria-pressed="false" onclick="filt('caesars',this)">caesars</button>
+</div>
+<style>
+.bet{border-bottom:1px solid var(--rule);padding:19px 0 17px}
+.bet:last-of-type{border-bottom:0}
+.who{font:600 19px/1.2 Barlow Condensed,sans-serif;letter-spacing:.005em}
+.what{color:var(--slate);font-size:14px;margin-top:1px}
+.where{color:var(--dim);font-size:12px;margin-top:5px}
+.lg{color:var(--sodium);font-weight:600;letter-spacing:.04em;margin-right:7px}
+.track{position:relative;height:30px;margin:15px 0 0;border-bottom:1px solid var(--rule)}
+.edgezone{position:absolute;left:0;top:9px;height:12px;
+ background:linear-gradient(90deg,rgba(255,180,46,.16),rgba(255,180,46,.03));
+ border-radius:1px}
+.fairmark{position:absolute;top:2px;bottom:0;width:2px;background:var(--cold);
+ transform:translateX(-1px)}
+.fairmark::after{content:"";position:absolute;top:-3px;left:-3px;width:8px;height:8px;
+ background:var(--cold);transform:rotate(45deg)}
+.tick{position:absolute;top:11px;width:8px;height:8px;border-radius:50%;
+ background:var(--slate);transform:translateX(-4px)}
+.tick.best{width:13px;height:13px;top:8px;background:var(--sodium);
+ transform:translateX(-6.5px);box-shadow:0 0 0 3px rgba(255,180,46,.18)}
+.scale{display:flex;justify-content:space-between;color:var(--dim);font-size:11.5px;
+ margin-top:5px}
+.scale .fairlbl{color:var(--cold)}
+.take{display:flex;align-items:baseline;gap:10px;margin-top:13px;flex-wrap:wrap}
+.take .edge{font:700 27px/1 Barlow Condensed,sans-serif;color:var(--sodium)}
+.take .price{font:600 18px/1 Barlow Condensed,sans-serif}
+.take .book{color:var(--slate);font-size:13.5px}
+.take .book b{color:var(--bone);font-weight:600}
+.others{margin-top:11px;display:grid;grid-template-columns:1fr auto;gap:2px 14px;
+ font-size:13px;color:var(--slate)}
+.others .p{text-align:right;color:var(--bone)}
+.others .hdr{grid-column:1/-1;color:var(--dim);font-size:11.5px;margin-bottom:3px}
+.gap{margin-top:9px;font-size:12.5px;color:var(--sodium)}
+</style>
+<div class="bet" data-mine="0" data-books="|bet365|" data-lg="NFL">
+  <div class="who">RJ Harvey</div>
+  <div class="what">under 2.5 receptions</div>
+  <div class="where"><span class="lg">NFL</span>
+    MIA @ DEN &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 48.3 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="bet365 +135"></i></div><div class="scale cond num"><span>42.6%</span><span class="fairlbl">fair 48.3%</span></div>
+  <div class="take"><span class="edge num">+13.5%</span>
+    <span class="price num">+135</span>
+    <span class="book">at <b>bet365</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|fanduel|novig|betonline|hardrockbet|espnbet|fanatics|draftkings|bovada|caesars|kalshi|prophetexchange|" data-lg="NFL">
+  <div class="who">Bijan Robinson</div>
+  <div class="what">under 3.5 receptions</div>
+  <div class="where"><span class="lg">NFL</span>
+    DET @ ATL &middot; 11 books pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 51.4 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick" style="left:55.06%" title="prophetexchange +105"></i><i class="tick" style="left:42.61%" title="caesars +109"></i><i class="tick" style="left:42.61%" title="kalshi +109"></i><i class="tick" style="left:39.57%" title="draftkings +110"></i><i class="tick" style="left:39.57%" title="bovada +110"></i><i class="tick" style="left:24.81%" title="hardrockbet +115"></i><i class="tick" style="left:24.81%" title="espnbet +115"></i><i class="tick" style="left:24.81%" title="fanatics +115"></i><i class="tick" style="left:19.09%" title="novig +117"></i><i class="tick" style="left:19.09%" title="betonline +117"></i><i class="tick best" style="left:16.27%" title="fanduel +118"></i></div><div class="scale cond num"><span>45.9%</span><span class="fairlbl">fair 51.4%</span></div>
+  <div class="take"><span class="edge num">+12.1%</span>
+    <span class="price num">+118</span>
+    <span class="book">at <b>fanduel</b></span></div>
+<div class="others"><div class="hdr">same bet, other books</div>
+<div>&#9733; novig</div><div class="p num">+117 &middot; +11.6%</div>
+<div>betonline</div><div class="p num">+117 &middot; +11.6%</div>
+<div>hardrockbet</div><div class="p num">+115 &middot; +10.5%</div>
+<div>espnbet</div><div class="p num">+115 &middot; +10.5%</div>
+<div>fanatics</div><div class="p num">+115 &middot; +10.5%</div>
+<div>draftkings</div><div class="p num">+110 &middot; +8.0%</div>
+<div>bovada</div><div class="p num">+110 &middot; +8.0%</div>
+</div>
+<div class="gap num">6.7 points of edge between the best and worst price on this one bet</div>
+</div>
+<div class="bet" data-mine="0" data-books="|bovada|draftkings|espnbet|" data-lg="NFL">
+  <div class="who">Justin Herbert</div>
+  <div class="what">no passing TD</div>
+  <div class="where"><span class="lg">NFL</span>
+    LAC @ TB &middot; 3 books pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 37.2 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick" style="left:38.17%" title="espnbet +190"></i><i class="tick" style="left:22.69%" title="draftkings +197"></i><i class="tick best" style="left:16.27%" title="bovada +200"></i></div><div class="scale cond num"><span>33.3%</span><span class="fairlbl">fair 37.2%</span></div>
+  <div class="take"><span class="edge num">+11.6%</span>
+    <span class="price num">+200</span>
+    <span class="book">at <b>bovada</b></span></div>
+<div class="others"><div class="hdr">same bet, other books</div>
+<div>draftkings</div><div class="p num">+197 &middot; +10.5%</div>
+<div>espnbet</div><div class="p num">+190 &middot; +7.9%</div>
+</div>
+<div class="gap num">3.7 points of edge between the best and worst price on this one bet</div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|kalshi|" data-lg="NHL">
+  <div class="who">Kaapo Kakko</div>
+  <div class="what">records a point</div>
+  <div class="where"><span class="lg">NHL</span>
+    SEA @ ANA &middot; 2 books pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 27.9 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick" style="left:49.92%" title="kalshi +280"></i><i class="tick best" style="left:16.27%" title="novig +300"></i></div><div class="scale cond num"><span>25.0%</span><span class="fairlbl">fair 27.9%</span></div>
+  <div class="take"><span class="edge num">+11.6%</span>
+    <span class="price num">+300</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+<div class="others"><div class="hdr">same bet, other books</div>
+<div>&#9733; kalshi</div><div class="p num">+280 &middot; +6.0%</div>
+</div>
+<div class="gap num">5.6 points of edge between the best and worst price on this one bet</div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|prophetexchange|" data-lg="NFL">
+  <div class="who">Tai Felton</div>
+  <div class="what">under 19.5 receiving yards</div>
+  <div class="where"><span class="lg">NFL</span>
+    CAR @ MIN &middot; 2 books pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 50.0 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick" style="left:51.33%" title="prophetexchange +111"></i><i class="tick best" style="left:16.27%" title="novig +122"></i></div><div class="scale cond num"><span>45.0%</span><span class="fairlbl">fair 50.0%</span></div>
+  <div class="take"><span class="edge num">+11.0%</span>
+    <span class="price num">+122</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+<div class="others"><div class="hdr">same bet, other books</div>
+<div>&#9733; prophetexchange</div><div class="p num">+111 &middot; +5.5%</div>
+</div>
+<div class="gap num">5.5 points of edge between the best and worst price on this one bet</div>
+</div>
+<div class="bet" data-mine="0" data-books="|betrivers|ballybet|hardrockbet|" data-lg="NHL">
+  <div class="who">Beckett Sennecke</div>
+  <div class="what">records a point</div>
+  <div class="where"><span class="lg">NHL</span>
+    SEA @ ANA &middot; 3 books pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 39.2 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick" style="left:30.16%" title="hardrockbet +175"></i><i class="tick best" style="left:16.27%" title="betrivers +180"></i><i class="tick" style="left:16.27%" title="ballybet +180"></i></div><div class="scale cond num"><span>35.7%</span><span class="fairlbl">fair 39.2%</span></div>
+  <div class="take"><span class="edge num">+9.7%</span>
+    <span class="price num">+180</span>
+    <span class="book">at <b>betrivers</b></span></div>
+<div class="others"><div class="hdr">same bet, other books</div>
+<div>ballybet</div><div class="p num">+180 &middot; +9.7%</div>
+<div>hardrockbet</div><div class="p num">+175 &middot; +7.7%</div>
+</div>
+<div class="gap num">2.0 points of edge between the best and worst price on this one bet</div>
+</div>
+<div class="bet" data-mine="1" data-books="|prophetexchange|novig|kalshi|bet365|caesars|bovada|espnbet|betonline|fanatics|polymarket|" data-lg="NFL">
+  <div class="who">Drake London</div>
+  <div class="what">over 5.5 receptions</div>
+  <div class="where"><span class="lg">NFL</span>
+    DET @ ATL &middot; 10 books pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 53.8 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick" style="left:48.25%" title="bet365 -105"></i><i class="tick" style="left:48.25%" title="caesars -105"></i><i class="tick" style="left:48.25%" title="bovada -105"></i><i class="tick" style="left:48.25%" title="espnbet -105"></i><i class="tick" style="left:48.25%" title="betonline -105"></i><i class="tick" style="left:48.25%" title="fanatics -105"></i><i class="tick" style="left:48.25%" title="polymarket -105"></i><i class="tick" style="left:40.40%" title="kalshi -103"></i><i class="tick" style="left:20.25%" title="novig +102"></i><i class="tick best" style="left:16.27%" title="prophetexchange +103"></i></div><div class="scale cond num"><span>49.3%</span><span class="fairlbl">fair 53.8%</span></div>
+  <div class="take"><span class="edge num">+9.2%</span>
+    <span class="price num">+103</span>
+    <span class="book">at <b>&#9733; prophetexchange</b></span></div>
+<div class="others"><div class="hdr">same bet, other books</div>
+<div>&#9733; novig</div><div class="p num">+102 &middot; +8.7%</div>
+<div>&#9733; kalshi</div><div class="p num">-103 &middot; +6.0%</div>
+<div>bet365</div><div class="p num">-105 &middot; +5.0%</div>
+<div>caesars</div><div class="p num">-105 &middot; +5.0%</div>
+<div>bovada</div><div class="p num">-105 &middot; +5.0%</div>
+<div>espnbet</div><div class="p num">-105 &middot; +5.0%</div>
+<div>betonline</div><div class="p num">-105 &middot; +5.0%</div>
+</div>
+<div class="gap num">4.2 points of edge between the best and worst price on this one bet</div>
+</div>
+<div class="bet" data-mine="1" data-books="|betrivers|ballybet|betmgm|novig|fanduel|" data-lg="NHL">
+  <div class="who">Matty Beniers</div>
+  <div class="what">records a point</div>
+  <div class="where"><span class="lg">NHL</span>
+    SEA @ ANA &middot; 5 books pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 31.2 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick" style="left:40.21%" title="fanduel +240"></i><i class="tick" style="left:28.07%" title="novig +245"></i><i class="tick best" style="left:16.27%" title="betrivers +250"></i><i class="tick" style="left:16.27%" title="ballybet +250"></i><i class="tick" style="left:16.27%" title="betmgm +250"></i></div><div class="scale cond num"><span>28.6%</span><span class="fairlbl">fair 31.2%</span></div>
+  <div class="take"><span class="edge num">+9.1%</span>
+    <span class="price num">+250</span>
+    <span class="book">at <b>betrivers</b></span></div>
+<div class="others"><div class="hdr">same bet, other books</div>
+<div>ballybet</div><div class="p num">+250 &middot; +9.1%</div>
+<div>betmgm</div><div class="p num">+250 &middot; +9.1%</div>
+<div>&#9733; novig</div><div class="p num">+245 &middot; +7.5%</div>
+<div>fanduel</div><div class="p num">+240 &middot; +6.0%</div>
+</div>
+<div class="gap num">3.1 points of edge between the best and worst price on this one bet</div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|fanatics|kalshi|" data-lg="NFL">
+  <div class="who">Kyle Pitts Sr.</div>
+  <div class="what">scores anytime TD</div>
+  <div class="where"><span class="lg">NFL</span>
+    DET @ ATL &middot; 3 books pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 31.2 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick" style="left:30.28%" title="fanatics +240"></i><i class="tick" style="left:30.28%" title="kalshi +240"></i><i class="tick best" style="left:16.27%" title="novig +245"></i></div><div class="scale cond num"><span>29.0%</span><span class="fairlbl">fair 31.2%</span></div>
+  <div class="take"><span class="edge num">+7.8%</span>
+    <span class="price num">+245</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+<div class="others"><div class="hdr">same bet, other books</div>
+<div>fanatics</div><div class="p num">+240 &middot; +6.2%</div>
+<div>&#9733; kalshi</div><div class="p num">+240 &middot; +6.2%</div>
+</div>
+<div class="gap num">1.6 points of edge between the best and worst price on this one bet</div>
+</div>
+<div class="bet" data-mine="0" data-books="|bet365|" data-lg="NFL">
+  <div class="who">Khalil Shakir</div>
+  <div class="what">over 3.5 receptions</div>
+  <div class="where"><span class="lg">NFL</span>
+    BUF @ NE &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 51.0 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="bet365 +110"></i></div><div class="scale cond num"><span>47.6%</span><span class="fairlbl">fair 51.0%</span></div>
+  <div class="take"><span class="edge num">+7.1%</span>
+    <span class="price num">+110</span>
+    <span class="book">at <b>bet365</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|" data-lg="NFL">
+  <div class="who">Tommy Tremble</div>
+  <div class="what">under 1.5 receptions</div>
+  <div class="where"><span class="lg">NFL</span>
+    CAR @ MIN &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 36.8 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="novig +190"></i></div><div class="scale cond num"><span>34.5%</span><span class="fairlbl">fair 36.8%</span></div>
+  <div class="take"><span class="edge num">+6.8%</span>
+    <span class="price num">+190</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|prophetexchange|" data-lg="NFL">
+  <div class="who">Jordyn Tyson</div>
+  <div class="what">under 3.5 receptions</div>
+  <div class="where"><span class="lg">NFL</span>
+    GB @ NO &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 45.6 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="prophetexchange +134"></i></div><div class="scale cond num"><span>42.7%</span><span class="fairlbl">fair 45.6%</span></div>
+  <div class="take"><span class="edge num">+6.7%</span>
+    <span class="price num">+134</span>
+    <span class="book">at <b>&#9733; prophetexchange</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|prophetexchange|novig|" data-lg="NFL">
+  <div class="who">Spencer Rattler</div>
+  <div class="what">under 15.5 rushing yards</div>
+  <div class="where"><span class="lg">NFL</span>
+    GB @ NO &middot; 2 books pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 51.0 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick" style="left:32.55%" title="novig +106"></i><i class="tick best" style="left:16.27%" title="prophetexchange +109"></i></div><div class="scale cond num"><span>47.8%</span><span class="fairlbl">fair 51.0%</span></div>
+  <div class="take"><span class="edge num">+6.6%</span>
+    <span class="price num">+109</span>
+    <span class="book">at <b>&#9733; prophetexchange</b></span></div>
+<div class="others"><div class="hdr">same bet, other books</div>
+<div>&#9733; novig</div><div class="p num">+106 &middot; +5.1%</div>
+</div>
+<div class="gap num">1.5 points of edge between the best and worst price on this one bet</div>
+</div>
+<div class="bet" data-mine="0" data-books="|betrivers|ballybet|betparx|sugarhouse|" data-lg="NFL">
+  <div class="who">Kirk Cousins</div>
+  <div class="what">records interception</div>
+  <div class="where"><span class="lg">NFL</span>
+    CAR @ MIN &middot; 4 books pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 55.1 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="betrivers -107"></i><i class="tick" style="left:16.27%" title="ballybet -107"></i><i class="tick" style="left:16.27%" title="betparx -107"></i><i class="tick" style="left:16.27%" title="sugarhouse -107"></i></div><div class="scale cond num"><span>51.7%</span><span class="fairlbl">fair 55.1%</span></div>
+  <div class="take"><span class="edge num">+6.6%</span>
+    <span class="price num">-107</span>
+    <span class="book">at <b>betrivers</b></span></div>
+<div class="others"><div class="hdr">same bet, other books</div>
+<div>ballybet</div><div class="p num">-107 &middot; +6.6%</div>
+<div>betparx</div><div class="p num">-107 &middot; +6.6%</div>
+<div>sugarhouse</div><div class="p num">-107 &middot; +6.6%</div>
+</div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|" data-lg="NHL">
+  <div class="who">Troy Terry</div>
+  <div class="what">records a point</div>
+  <div class="where"><span class="lg">NHL</span>
+    SEA @ ANA &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 25.5 percent"><i class="edgezone" style="width:89.05%"></i><i class="fairmark" style="left:89.05%"></i><i class="tick best" style="left:18.26%" title="novig +317"></i></div><div class="scale cond num"><span>24.0%</span><span class="fairlbl">fair 25.5%</span></div>
+  <div class="take"><span class="edge num">+6.5%</span>
+    <span class="price num">+317</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|" data-lg="NFL">
+  <div class="who">Tony Pollard</div>
+  <div class="what">over 17.5 receiving yards</div>
+  <div class="where"><span class="lg">NFL</span>
+    WAS @ TEN &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 51.1 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="novig +108"></i></div><div class="scale cond num"><span>48.1%</span><span class="fairlbl">fair 51.1%</span></div>
+  <div class="take"><span class="edge num">+6.3%</span>
+    <span class="price num">+108</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+</div>
+<div class="bet" data-mine="0" data-books="|hardrockbet|" data-lg="NHL">
+  <div class="who">Cutter Gauthier</div>
+  <div class="what">over 1.5 a point</div>
+  <div class="where"><span class="lg">NHL</span>
+    SEA @ ANA &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 38.6 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="hardrockbet +175"></i></div><div class="scale cond num"><span>36.4%</span><span class="fairlbl">fair 38.6%</span></div>
+  <div class="take"><span class="edge num">+6.2%</span>
+    <span class="price num">+175</span>
+    <span class="book">at <b>hardrockbet</b></span></div>
+</div>
+<div class="bet" data-mine="0" data-books="|fanatics|" data-lg="NFL">
+  <div class="who">Jaylen Waddle</div>
+  <div class="what">scores anytime TD</div>
+  <div class="where"><span class="lg">NFL</span>
+    MIA @ DEN &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 27.6 percent"><i class="edgezone" style="width:89.34%"></i><i class="fairmark" style="left:89.34%"></i><i class="tick best" style="left:17.76%" title="fanatics +285"></i></div><div class="scale cond num"><span>26.0%</span><span class="fairlbl">fair 27.6%</span></div>
+  <div class="take"><span class="edge num">+6.2%</span>
+    <span class="price num">+285</span>
+    <span class="book">at <b>fanatics</b></span></div>
+</div>
+<div class="bet" data-mine="0" data-books="|fanatics|" data-lg="NFL">
+  <div class="who">Josh Allen</div>
+  <div class="what">records interception</div>
+  <div class="where"><span class="lg">NFL</span>
+    BUF @ NE &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 47.2 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="fanatics +125"></i></div><div class="scale cond num"><span>44.4%</span><span class="fairlbl">fair 47.2%</span></div>
+  <div class="take"><span class="edge num">+6.2%</span>
+    <span class="price num">+125</span>
+    <span class="book">at <b>fanatics</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|" data-lg="NHL">
+  <div class="who">Joey Daccord</div>
+  <div class="what">under 26.5 saves</div>
+  <div class="where"><span class="lg">NHL</span>
+    SEA @ ANA &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 51.0 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="novig +108"></i></div><div class="scale cond num"><span>48.1%</span><span class="fairlbl">fair 51.0%</span></div>
+  <div class="take"><span class="edge num">+6.1%</span>
+    <span class="price num">+108</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|betmgm|novig|" data-lg="NBA">
+  <div class="who">Deni Avdija</div>
+  <div class="what">under 1.5 threes</div>
+  <div class="where"><span class="lg">NBA</span>
+    MEM @ POR &middot; 2 books pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 44.1 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick" style="left:26.71%" title="novig +138"></i><i class="tick best" style="left:16.27%" title="betmgm +140"></i></div><div class="scale cond num"><span>41.7%</span><span class="fairlbl">fair 44.1%</span></div>
+  <div class="take"><span class="edge num">+6.0%</span>
+    <span class="price num">+140</span>
+    <span class="book">at <b>betmgm</b></span></div>
+<div class="others"><div class="hdr">same bet, other books</div>
+<div>&#9733; novig</div><div class="p num">+138 &middot; +5.1%</div>
+</div>
+</div>
+<div class="bet" data-mine="0" data-books="|bet365|" data-lg="NFL">
+  <div class="who">Tai Felton</div>
+  <div class="what">under 2.5 receptions</div>
+  <div class="where"><span class="lg">NFL</span>
+    CAR @ MIN &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 60.2 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="bet365 -132"></i></div><div class="scale cond num"><span>56.9%</span><span class="fairlbl">fair 60.2%</span></div>
+  <div class="take"><span class="edge num">+5.8%</span>
+    <span class="price num">-132</span>
+    <span class="book">at <b>bet365</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|" data-lg="NHL">
+  <div class="who">Beckett Sennecke</div>
+  <div class="what">no a point</div>
+  <div class="where"><span class="lg">NHL</span>
+    SEA @ ANA &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 37.5 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="novig +182"></i></div><div class="scale cond num"><span>35.5%</span><span class="fairlbl">fair 37.5%</span></div>
+  <div class="take"><span class="edge num">+5.8%</span>
+    <span class="price num">+182</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|" data-lg="NFL">
+  <div class="who">Christian McCaffrey</div>
+  <div class="what">over 4.5 receptions</div>
+  <div class="where"><span class="lg">NFL</span>
+    SF @ NYG &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 43.3 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="novig +144"></i></div><div class="scale cond num"><span>41.0%</span><span class="fairlbl">fair 43.3%</span></div>
+  <div class="take"><span class="edge num">+5.6%</span>
+    <span class="price num">+144</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|" data-lg="NFL">
+  <div class="who">Ollie Gordon II</div>
+  <div class="what">under 2.5 receptions</div>
+  <div class="where"><span class="lg">NFL</span>
+    MIA @ DEN &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 46.5 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="novig +127"></i></div><div class="scale cond num"><span>44.1%</span><span class="fairlbl">fair 46.5%</span></div>
+  <div class="take"><span class="edge num">+5.5%</span>
+    <span class="price num">+127</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|prophetexchange|" data-lg="NFL">
+  <div class="who">Samaje Perine</div>
+  <div class="what">under 7.5 receiving yards</div>
+  <div class="where"><span class="lg">NFL</span>
+    CIN @ CLE &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 50.0 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="prophetexchange +111"></i></div><div class="scale cond num"><span>47.4%</span><span class="fairlbl">fair 50.0%</span></div>
+  <div class="take"><span class="edge num">+5.5%</span>
+    <span class="price num">+111</span>
+    <span class="book">at <b>&#9733; prophetexchange</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|" data-lg="NFL">
+  <div class="who">Treylon Burks</div>
+  <div class="what">under 23.5 receiving yards</div>
+  <div class="where"><span class="lg">NFL</span>
+    WAS @ TEN &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 50.0 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="novig +111"></i></div><div class="scale cond num"><span>47.4%</span><span class="fairlbl">fair 50.0%</span></div>
+  <div class="take"><span class="edge num">+5.5%</span>
+    <span class="price num">+111</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|prophetexchange|" data-lg="NFL">
+  <div class="who">Ollie Gordon II</div>
+  <div class="what">under 49.5 rushing yards</div>
+  <div class="where"><span class="lg">NFL</span>
+    MIA @ DEN &middot; 2 books pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 50.0 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick" style="left:22.68%" title="prophetexchange +110"></i><i class="tick best" style="left:16.27%" title="novig +111"></i></div><div class="scale cond num"><span>47.4%</span><span class="fairlbl">fair 50.0%</span></div>
+  <div class="take"><span class="edge num">+5.5%</span>
+    <span class="price num">+111</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+<div class="others"><div class="hdr">same bet, other books</div>
+<div>&#9733; prophetexchange</div><div class="p num">+110 &middot; +5.0%</div>
+</div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|" data-lg="NFL">
+  <div class="who">Jaylen Warren</div>
+  <div class="what">over 15.5 receiving yards</div>
+  <div class="where"><span class="lg">NFL</span>
+    HOU @ PIT &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 50.0 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="novig +111"></i></div><div class="scale cond num"><span>47.4%</span><span class="fairlbl">fair 50.0%</span></div>
+  <div class="take"><span class="edge num">+5.5%</span>
+    <span class="price num">+111</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+</div>
+<div class="bet" data-mine="0" data-books="|fanatics|" data-lg="NFL">
+  <div class="who">Tommy DeVito</div>
+  <div class="what">no passing TD</div>
+  <div class="where"><span class="lg">NFL</span>
+    BUF @ NE &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 38.3 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="fanatics +175"></i></div><div class="scale cond num"><span>36.4%</span><span class="fairlbl">fair 38.3%</span></div>
+  <div class="take"><span class="edge num">+5.4%</span>
+    <span class="price num">+175</span>
+    <span class="book">at <b>fanatics</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|" data-lg="NFL">
+  <div class="who">George Kittle</div>
+  <div class="what">over 4.5 receptions</div>
+  <div class="where"><span class="lg">NFL</span>
+    SF @ NYG &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 51.6 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="novig +104"></i></div><div class="scale cond num"><span>49.0%</span><span class="fairlbl">fair 51.6%</span></div>
+  <div class="take"><span class="edge num">+5.4%</span>
+    <span class="price num">+104</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+</div>
+<div class="bet" data-mine="0" data-books="|betrivers|ballybet|" data-lg="NHL">
+  <div class="who">Brandon Montour</div>
+  <div class="what">records a point</div>
+  <div class="where"><span class="lg">NHL</span>
+    SEA @ ANA &middot; 2 books pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 45.2 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="betrivers +133"></i><i class="tick" style="left:16.27%" title="ballybet +133"></i></div><div class="scale cond num"><span>42.9%</span><span class="fairlbl">fair 45.2%</span></div>
+  <div class="take"><span class="edge num">+5.3%</span>
+    <span class="price num">+133</span>
+    <span class="book">at <b>betrivers</b></span></div>
+<div class="others"><div class="hdr">same bet, other books</div>
+<div>ballybet</div><div class="p num">+133 &middot; +5.3%</div>
+</div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|" data-lg="NFL">
+  <div class="who">Jordan Love</div>
+  <div class="what">records interception</div>
+  <div class="where"><span class="lg">NFL</span>
+    GB @ NO &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 50.6 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="novig +108"></i></div><div class="scale cond num"><span>48.1%</span><span class="fairlbl">fair 50.6%</span></div>
+  <div class="take"><span class="edge num">+5.3%</span>
+    <span class="price num">+108</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+</div>
+<div class="bet" data-mine="0" data-books="|betrivers|betparx|sugarhouse|ballybet|" data-lg="NFL">
+  <div class="who">Bryce Young</div>
+  <div class="what">over 20.5 completions</div>
+  <div class="where"><span class="lg">NFL</span>
+    CAR @ MIN &middot; 4 books pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 52.6 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="betrivers +100"></i><i class="tick" style="left:16.27%" title="betparx +100"></i><i class="tick" style="left:16.27%" title="sugarhouse +100"></i><i class="tick" style="left:16.27%" title="ballybet +100"></i></div><div class="scale cond num"><span>50.0%</span><span class="fairlbl">fair 52.6%</span></div>
+  <div class="take"><span class="edge num">+5.2%</span>
+    <span class="price num">+100</span>
+    <span class="book">at <b>betrivers</b></span></div>
+<div class="others"><div class="hdr">same bet, other books</div>
+<div>betparx</div><div class="p num">+100 &middot; +5.2%</div>
+<div>sugarhouse</div><div class="p num">+100 &middot; +5.2%</div>
+<div>ballybet</div><div class="p num">+100 &middot; +5.2%</div>
+</div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|" data-lg="NFL">
+  <div class="who">Jordan Mason</div>
+  <div class="what">over 13.5 carries</div>
+  <div class="where"><span class="lg">NFL</span>
+    CAR @ MIN &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 49.4 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="novig +113"></i></div><div class="scale cond num"><span>46.9%</span><span class="fairlbl">fair 49.4%</span></div>
+  <div class="take"><span class="edge num">+5.2%</span>
+    <span class="price num">+113</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|" data-lg="NHL">
+  <div class="who">Brandon Montour</div>
+  <div class="what">over 2.5 shots on goal</div>
+  <div class="where"><span class="lg">NHL</span>
+    SEA @ ANA &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 39.0 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="novig +170"></i></div><div class="scale cond num"><span>37.0%</span><span class="fairlbl">fair 39.0%</span></div>
+  <div class="take"><span class="edge num">+5.2%</span>
+    <span class="price num">+170</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+</div>
+<div class="bet" data-mine="0" data-books="|espnbet|" data-lg="NFL">
+  <div class="who">Drake London</div>
+  <div class="what">scores anytime TD</div>
+  <div class="where"><span class="lg">NFL</span>
+    DET @ ATL &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 43.8 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="espnbet +140"></i></div><div class="scale cond num"><span>41.7%</span><span class="fairlbl">fair 43.8%</span></div>
+  <div class="take"><span class="edge num">+5.1%</span>
+    <span class="price num">+140</span>
+    <span class="book">at <b>espnbet</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|" data-lg="NHL">
+  <div class="who">Vince Dunn</div>
+  <div class="what">over 1.5 shots on goal</div>
+  <div class="where"><span class="lg">NHL</span>
+    SEA @ ANA &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 56.7 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="novig -117"></i></div><div class="scale cond num"><span>53.9%</span><span class="fairlbl">fair 56.7%</span></div>
+  <div class="take"><span class="edge num">+5.1%</span>
+    <span class="price num">-117</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+</div>
+<div class="bet" data-mine="1" data-books="|novig|" data-lg="NFL">
+  <div class="who">Tee Higgins</div>
+  <div class="what">over 4.5 receptions</div>
+  <div class="where"><span class="lg">NFL</span>
+    CIN @ CLE &middot; only book pricing it</div>
+  <div class="track" role="img" aria-label="prices against a fair mark at 44.1 percent"><i class="edgezone" style="width:90.24%"></i><i class="fairmark" style="left:90.24%"></i><i class="tick best" style="left:16.27%" title="novig +138"></i></div><div class="scale cond num"><span>42.0%</span><span class="fairlbl">fair 44.1%</span></div>
+  <div class="take"><span class="edge num">+4.9%</span>
+    <span class="price num">+138</span>
+    <span class="book">at <b>&#9733; novig</b></span></div>
+</div>
+<style>
+.rules{margin-top:34px;border-top:2px solid var(--sodium);padding-top:16px;
+ color:var(--slate);font-size:13px;line-height:1.65;max-width:62ch}
+.rules h2{font:600 15px Barlow Condensed,sans-serif;color:var(--bone);
+ letter-spacing:.04em;margin-bottom:9px}
+.rules p{margin-bottom:11px}
+.rules b{color:var(--bone);font-weight:600}
+.stamp{color:var(--dim);font-size:11.5px;margin-top:18px}
+</style>
+<div class="rules">
+<h2>Before you tap anything</h2>
+<p><b>An edge is not a lock.</b> A bet at +13% still loses more often than it wins when
+the fair price is under half. You're being paid more than it's worth &mdash; that's all
+it says about tonight.</p>
+<p><b>Same stake every time.</b> $10 on each. Betting more on the ones you like
+best is how a real edge turns into a losing month.</p>
+<p><b>Check the price before you take it.</b> These move and this page does not. If your
+screen shows worse than the board, the edge has already gone.</p>
+<p><b>Watch the depth on exchanges.</b> Novig and ProphetX are people betting each other.
+A price can be real for $200 and gone after that. Type your stake in and see whether the
+number holds before you confirm.</p>
+<div class="stamp num">Built 5 Dec 2026, 2:56 AM &middot;
+fair prices from Pinnacle and Circa, two-sided devigged.</div>
+</div>
+<script>
+function filt(v,el){
+  document.querySelectorAll('.filters button').forEach(b=>{
+    b.classList.remove('on'); b.setAttribute('aria-pressed','false');});
+  el.classList.add('on'); el.setAttribute('aria-pressed','true');
+  document.querySelectorAll('.bet').forEach(p=>{
+    var show = v==='all'
+             ? true
+             : v==='mine' ? p.dataset.mine==='1'
+             : v.slice(0,3)==='lg:' ? p.dataset.lg===v.slice(3)
+             : p.dataset.books.indexOf('|'+v+'|')>=0;
+    p.hidden = !show;
+  });
+}
+</script></body></html>
