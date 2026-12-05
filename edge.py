@@ -34,6 +34,12 @@ from datetime import datetime, timezone
 from pathlib import Path
 
 BASE = "https://api.sportsgameodds.com/v2/events"
+LEAGUES_URL = "https://api.sportsgameodds.com/v2/leagues/"
+
+# Sports worth scanning. Politics, TV and weather are excluded: Pinnacle
+# doesn't price them, so there is no sharp reference and EV would be noise.
+SCAN_SPORTS = {"FOOTBALL", "BASKETBALL", "HOCKEY", "SOCCER", "BASEBALL",
+               "TENNIS", "GOLF", "MMA", "HANDBALL"}
 KEY_FILE = Path.home() / ".sgo_key"
 DB = Path(__file__).parent / "paper.db"
 
@@ -95,23 +101,54 @@ def read_key(cli=None):
     sys.exit(f"No API key in {KEY_FILE}")
 
 
+def discover(key, sports=None):
+    """Ask the API which leagues this key actually has. No guessing at IDs."""
+    req = urllib.request.Request(
+        f"{LEAGUES_URL}?apiKey={key}",
+        headers={"Accept": "application/json", "User-Agent": "board/1.0"})
+    with urllib.request.urlopen(req, timeout=40) as r:
+        data = json.load(r)
+    want = sports or SCAN_SPORTS
+    out = []
+    for row in (data.get("data") or []):
+        if row.get("enabled") is False:
+            continue
+        if row.get("sportID") in want and row.get("leagueID"):
+            out.append(row["leagueID"])
+    return sorted(set(out))
+
+
 def api(key, **params):
     params["apiKey"] = key
     url = f"{BASE}?{urllib.parse.urlencode(params)}"
     req = urllib.request.Request(url, headers={
         "Accept": "application/json", "User-Agent": "edge/1.0"})
-    try:
-        with urllib.request.urlopen(req, timeout=45) as r:
-            return json.load(r)
-    except urllib.error.HTTPError as e:
-        body = ""
+    waits = [10, 25, 60, 120]
+    for attempt in range(len(waits) + 1):
         try:
-            body = e.read().decode("utf-8", "replace")[:300]
-        except Exception:
-            pass
-        raise RuntimeError(f"HTTP {e.code}: {body}") from None
-    except urllib.error.URLError as e:
-        raise RuntimeError(f"unreachable: {e.reason}") from None
+            with urllib.request.urlopen(req, timeout=45) as r:
+                return json.load(r)
+        except urllib.error.HTTPError as e:
+            if e.code in (429, 500, 502, 503, 504) and attempt < len(waits):
+                hold = waits[attempt]
+                try:
+                    hold = max(hold, int(e.headers.get("Retry-After") or 0))
+                except (TypeError, ValueError):
+                    pass
+                print(f"    {e.code}, waiting {hold}s", file=sys.stderr)
+                time.sleep(hold)
+                continue
+            body = ""
+            try:
+                body = e.read().decode("utf-8", "replace")[:300]
+            except Exception:
+                pass
+            raise RuntimeError(f"HTTP {e.code}: {body}") from None
+        except urllib.error.URLError as e:
+            if attempt < len(waits):
+                time.sleep(waits[attempt])
+                continue
+            raise RuntimeError(f"unreachable: {e.reason}") from None
 
 
 # ------------------------------------------------------------------ the core
@@ -177,9 +214,19 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                         fair_p = devig_pair(rb["odds"], opp_rb["odds"])
                         ref_name = f"{ref} (2-sided)"
                 if fair_p is None:
-                    # one-sided: usable but weaker, the vig is still in it
-                    fair_p = implied(rb["odds"])
-                    ref_name = f"{ref} (1-sided, vig included)"
+                    # Only one side of the reference exists, so there is no
+                    # pair to devig. implied() on it would carry the full vig
+                    # -- at -110 that is ~2.4 points of fake edge, which is
+                    # most of a 2% threshold. The feed's own fairOdds is a
+                    # devigged consensus, so prefer it and fall back only as
+                    # a last resort, clearly labelled.
+                    ff = odd.get("fairOdds")
+                    if ff:
+                        fair_p = implied(ff)
+                        ref_name = f"{ref} 1-sided, devigged consensus"
+                    else:
+                        fair_p = implied(rb["odds"])
+                        ref_name = f"{ref} (1-sided, VIG INCLUDED)"
                 break
 
             if fair_p is not None:
@@ -256,7 +303,8 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                     "line": v_line, "venue": v, "price": str(price),
                     "mine": v in MINE,
                     "fair_p": fair_p, "ref": ref_name,
-                    "ref_price": books.get(REFERENCES[0], {}).get("odds", ""),
+                    "ref_price": (books.get((ref_name or "").split()[0], {})
+                                  or {}).get("odds", ""),
                     "ev": ev_val,
                 })
     out.sort(key=lambda r: -r["ev"])

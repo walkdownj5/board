@@ -717,7 +717,7 @@ def main():
             sports = ({s.strip().upper() for s in args.sports.split(",")}
                       if args.sports else None)
             try:
-                leagues = discover(key, sports)
+                leagues = E.discover(key, sports)
                 print(f"  {len(leagues)} leagues on this key: {','.join(leagues)}")
             except Exception as e:
                 print(f"  league discovery failed ({e}); using the default list",

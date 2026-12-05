@@ -40,9 +40,12 @@ jobs:
         env:
           SGO_KEY: ${{ secrets.SGO_KEY }}
         run: |
-          python3 log.py scan   --stake 10 || true
-          python3 log.py settle || true
-          python3 log.py report || true
+          # These were each masked with `|| true`, so when log.py scan started
+          # crashing on a missing function the board kept publishing and
+          # nothing was logged for hours. Still non-fatal, but it says so now.
+          python3 log.py scan   --stake 10 || echo "::warning title=paper log::scan failed"
+          python3 log.py settle          || echo "::warning title=paper log::settle failed"
+          python3 log.py report          || echo "::warning title=paper log::report failed"
 
       - name: Commit if anything changed
         run: |

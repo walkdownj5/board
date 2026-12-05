@@ -33,7 +33,7 @@ PICKS = DATA / "picks.csv"
 RESULTS = DATA / "results.csv"
 
 PICK_COLS = ["logged_at","event_id","odd_id","league","matchup","player","market",
-             "side","line","venue","price","fair_prob","ev","mine","stake"]
+             "side","line","venue","price","fair_prob","ev","mine","stake","ref"]
 RESULT_COLS = ["event_id","odd_id","venue","settled_at","actual","outcome"]
 
 
@@ -76,8 +76,7 @@ def cmd_scan(args):
     leagues = ([l.strip().upper() for l in args.leagues.split(",")] if args.leagues
                else None)
     if leagues is None:
-        import render
-        leagues = render.discover(key)
+        leagues = E.discover(key)
     print(f"scanning {len(leagues)} leagues")
 
     existing = {pick_key(r) for r in read_csv(PICKS, PICK_COLS)}
@@ -104,7 +103,8 @@ def cmd_scan(args):
                    "line": "" if r["line"] is None else r["line"],
                    "venue": r["venue"], "price": r["price"],
                    "fair_prob": round(r["fair_p"], 5), "ev": round(r["ev"], 5),
-                   "mine": 1 if r.get("mine") else 0, "stake": args.stake}
+                   "mine": 1 if r.get("mine") else 0, "stake": args.stake,
+                   "ref": r.get("ref", "")}
             if pick_key(row) not in existing:
                 existing.add(pick_key(row))
                 fresh.append(row)
@@ -178,10 +178,18 @@ def cmd_settle(args):
                 except (TypeError, ValueError): actual = None
             if actual is None:
                 actual = find_stat(ev, odd.get("playerID"), r["market"])
-            if actual is None or r["line"] in ("", None):
+            if actual is None:
                 unresolved += 1
                 continue
-            line = float(r["line"])
+            if r["line"] in ("", None):
+                # A yes/no prop carries no line: "to record a touchdown" is
+                # won by doing it once, so the threshold is a half.
+                if "-yn-" not in str(r["odd_id"]):
+                    unresolved += 1
+                    continue
+                line = 0.5
+            else:
+                line = float(r["line"])
             if actual == line:
                 outcome = "push"
             else:
@@ -204,12 +212,19 @@ def profit(price):
 
 
 def cmd_report(args):
-    picks = {(r["event_id"], r["odd_id"], r["venue"]): r for r in read_csv(PICKS, PICK_COLS)}
+    # One bet can be logged several times at different prices, and each is a
+    # separate play. Keying on event+odd+venue alone silently threw the
+    # cheaper ones away -- 172 of 1,272 at the time this was found.
+    picks = read_csv(PICKS, PICK_COLS)
+    by_leg = {}
+    for r in picks:
+        by_leg.setdefault((r["event_id"], r["odd_id"], r["venue"]), []).append(r)
     results = read_csv(RESULTS, RESULT_COLS)
     graded = []
     for res in results:
-        p = picks.get((res["event_id"], res["odd_id"], res["venue"]))
-        if p:
+        # The result is the same stat whatever price you got it at, so it
+        # grades every play on that leg.
+        for p in by_leg.get((res["event_id"], res["odd_id"], res["venue"]), []):
             graded.append((p, res))
 
     print("=" * 60)
@@ -250,9 +265,20 @@ def cmd_report(args):
             print("\n  VERDICT: the model is WRONG. The fair prices are not fair.")
             print("  Do not bet this. Something upstream is broken.")
 
+    def ref_class(p):
+        ref = str(p.get("ref") or "")
+        if "2-sided" in ref:
+            return "2-sided devig (clean)"
+        if "VIG INCLUDED" in ref:
+            return "1-sided, vig included (suspect)"
+        if "1-sided" in ref:
+            return "1-sided, consensus devig"
+        return "unrecorded"
+
     for label, keyf in (("BY LEAGUE", lambda p: p["league"]),
                         ("BY VENUE", lambda p: p["venue"]),
-                        ("BY SIDE", lambda p: p["side"])):
+                        ("BY SIDE", lambda p: p["side"]),
+                        ("BY REFERENCE", ref_class)):
         agg = {}
         for p, r in graded:
             k = keyf(p)
@@ -270,7 +296,7 @@ def cmd_report(args):
 
 
 def cmd_daily(args):
-    print(f"\n### {datetime.now().strftime('%Y-%m-%d %H:%M')} UTC ###\n")
+    print(f"\n### {datetime.now(timezone.utc).strftime('%Y-%m-%d %H:%M')} UTC ###\n")
     cmd_scan(args); print()
     cmd_settle(args); print()
     cmd_report(args)
