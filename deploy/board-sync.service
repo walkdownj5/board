@@ -1,0 +1,9 @@
+[Unit]
+Description=BeatTheBooks commit and push data
+
+[Service]
+Type=oneshot
+User=board
+WorkingDirectory=/opt/board
+EnvironmentFile=/etc/board.env
+ExecStart=/bin/bash /opt/board/deploy/run-sync.sh

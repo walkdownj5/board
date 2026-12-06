@@ -1,0 +1,22 @@
+[Unit]
+Description=BeatTheBooks line watcher (continuous)
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=board
+WorkingDirectory=/opt/board
+EnvironmentFile=/etc/board.env
+# minutes 0 means do not stop. This is the whole point of leaving CI.
+ExecStart=/usr/bin/python3 /opt/board/move.py watch \
+  --leagues NFL,NBA,NHL,NCAAF,NCAAB \
+  --minutes 0 --every 45 --max-events 14 --stake 10 \
+  --push --push-min-ev 3
+Restart=always
+RestartSec=20
+StandardOutput=journal
+StandardError=journal
+
+[Install]
+WantedBy=multi-user.target

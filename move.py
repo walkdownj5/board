@@ -293,7 +293,10 @@ def cmd_watch(args):
     polling every minute turns a half-hour blind spot into a sixty-second
     one, which is the difference between seeing a soft price and reading
     about it afterwards."""
-    deadline = time.time() + args.minutes * 60
+    # On a CI runner the job has to end; on a box of your own it should not.
+    # --minutes 0 means keep going.
+    forever = args.minutes <= 0
+    deadline = float("inf") if forever else time.time() + args.minutes * 60
     rounds = 0
     found = 0
     while time.time() < deadline:
@@ -312,10 +315,13 @@ def cmd_watch(args):
         if left <= 0:
             break
         nap = max(5.0, args.every - (time.time() - start))
-        if nap > left:
+        if not forever and nap > left:
             break
         time.sleep(nap)
-    print(f"watched {rounds} rounds over {args.minutes} min, {found} found")
+        if forever and rounds % 40 == 0:
+            print(f"  ... {rounds} rounds, {found} found so far", flush=True)
+    span = "continuously" if forever else f"over {args.minutes:g} min"
+    print(f"watched {rounds} rounds {span}, {found} found")
     return 0
 
 

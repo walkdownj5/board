@@ -1,0 +1,9 @@
+[Unit]
+Description=BeatTheBooks board rebuild
+
+[Service]
+Type=oneshot
+User=board
+WorkingDirectory=/opt/board
+EnvironmentFile=/etc/board.env
+ExecStart=/bin/bash /opt/board/deploy/run-scan.sh
