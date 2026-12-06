@@ -117,7 +117,8 @@ def _statname(stat):
     return " + ".join(parts)
 
 
-POS_WORD = {"G": "guards", "F": "forwards", "C": "centres"}
+POS_WORD = {"G": "guards", "F": "forwards", "C": "centres", "D": "defencemen",
+            "WR": "receivers", "RB": "backs", "TE": "tight ends", "QB": "quarterbacks"}
 
 # Leagues where the odds feed gives positions and the box scores give the
 # stat, so a defence can be read by the position it struggles with.
@@ -137,7 +138,7 @@ def script_note(top, mk):
     pid = top.get("player_id") or ""
     if not pid:
         return ""
-    pos = STATS.bucket(STATS.positions(lg).get(pid, ""))
+    pos = STATS.bucket(STATS.positions(lg).get(pid, ""), lg)
     if not pos:
         return ""
     away, home_t = _matchup_sides(top.get("matchup"))

@@ -278,6 +278,71 @@ def project(name, opp, last=6):
             "zones": detail}
 
 
+# ---------------------------------------------------------- every league
+
+def _stats():
+    sys.path.insert(0, str(HERE))
+    import stats
+    return stats
+
+
+def project_any(league, player_id, stat, opp, last=10, half_life=8.0):
+    """The same question for any league the box scores cover.
+
+    Baseline from the player's own recent games, scaled by what this
+    defence concedes in that stat to his position against what the league
+    concedes. No zone detail outside the NFL -- there is no free
+    play-by-play for the others -- but the shape of the read is the same:
+    is the number soft for THIS matchup, or is it his average."""
+    S = _stats()
+    league = league.upper()
+    rows = [r for r in S.load_rows(league) if r.get("player_id") == player_id]
+    rows.sort(key=lambda r: r.get("date", ""))
+    vals = []
+    for r in rows:
+        v = r.get(stat)
+        if v in (None, "") and "+" in stat:
+            parts = [r.get(x.strip()) for x in stat.split("+")]
+            if all(x not in (None, "") for x in parts):
+                try:
+                    v = sum(float(x) for x in parts)
+                except ValueError:
+                    v = None
+        if v not in (None, ""):
+            try:
+                vals.append(float(v))
+            except ValueError:
+                pass
+    if len(vals) < MIN_GAMES:
+        return None
+    tail = vals[-last:]
+    n = len(tail)
+    w = [0.5 ** ((n - 1 - i) / half_life) for i in range(n)]
+    baseline = sum(v * wi for v, wi in zip(tail, w)) / sum(w)
+
+    pos = S.bucket(S.positions(league).get(player_id, ""), league)
+    if not pos:
+        return None
+    table = S.position_defense(league, stat)
+    cell = table.get((opp, pos))
+    if not cell:
+        return None
+    peers = [c["per_game"] for (o, pp), c in table.items() if pp == pos]
+    if not peers:
+        return None
+    league_avg = statistics.fmean(peers)
+    ratio = (cell["per_game"] / league_avg) if league_avg > 0 else 1.0
+    ratio = max(0.6, min(1.6, ratio))
+
+    name = rows[-1].get("player", player_id)
+    return {"player": name, "league": league, "stat": stat, "role": pos,
+            "opp": opp, "games": n, "baseline": round(baseline, 2),
+            "multiplier": round(ratio, 3),
+            "projection": round(baseline * ratio, 2),
+            "allowed_pg": cell["per_game"], "league_pg": round(league_avg, 2),
+            "rank": cell["rank"], "of_defenses": cell["of_teams"]}
+
+
 def verdict(proj, line):
     """Is the posted number soft, or sitting on his average?"""
     if not proj or line is None:
@@ -308,6 +373,12 @@ def main():
     ln.add_argument("--name", required=True)
     ln.add_argument("--opp", required=True)
     ln.add_argument("--line", type=float, required=True)
+    an = sub.add_parser("any", help="any league, from the box scores")
+    an.add_argument("--league", required=True)
+    an.add_argument("--player", required=True, help="playerID from the feed")
+    an.add_argument("--stat", required=True)
+    an.add_argument("--opp", required=True)
+    an.add_argument("--line", type=float)
     a = ap.parse_args()
 
     if a.cmd == "build":
@@ -315,6 +386,24 @@ def main():
         save(rows, defrows)
         print(f"{len(rows)} receiver-games, {len(defrows)} defence-role rows "
               f"-> {LOGS}")
+        return 0
+
+    if a.cmd == "any":
+        p = project_any(a.league, a.player, a.stat, a.opp.upper())
+        if not p:
+            print("not enough on file for that player, stat or defence")
+            return 1
+        print(f'{p["player"]}  ({p["role"]}, {p["league"]})  vs {p["opp"]}  '
+              f'-- {p["stat"]}\n')
+        print(f'  baseline over last {p["games"]}     {p["baseline"]:.2f}')
+        print(f'  matchup multiplier       x{p["multiplier"]:.2f}')
+        print(f'  projection               {p["projection"]:.2f}')
+        print(f'  {p["opp"]} allows {p["allowed_pg"]:.1f} a game to {p["role"]}s '
+              f'(league {p["league_pg"]:.1f}, rank {p["rank"]} of {p["of_defenses"]})')
+        if a.line is not None:
+            v = verdict(p, a.line)
+            print(f'\n  posted line {v["line"]:.1f}  ->  {v["edge_yards"]:+.2f} '
+                  f'({v["edge_pct"]:+.0f}%)   {v["call"]}')
         return 0
 
     p = project(a.name, a.opp.upper())

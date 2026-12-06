@@ -177,9 +177,27 @@ _POS_BUCKET = {"PG": "G", "SG": "G", "G": "G", "GF": "G", "G-F": "G",
                "C": "C", "CF": "C", "C-F": "C"}
 
 
-def bucket(pos):
-    """Guard, forward or centre. Empty when it is neither."""
+# Hockey and basketball both use C and G and mean different things by them:
+# a G in the NBA is a guard, in the NHL a goalie. So bucketing has to know
+# which sport it is looking at.
+_NHL_BUCKET = {"C": "F", "L": "F", "R": "F", "LW": "F", "RW": "F", "W": "F",
+               "F": "F", "D": "D", "G": "G"}
+
+# Football positions already say what they are; grouping them would throw
+# away the thing that matters, which is that a WR is not a TE.
+_NFL_KEEP = {"QB", "RB", "FB", "WR", "TE", "K", "PK"}
+
+
+def bucket(pos, league=None):
+    """The position group a matchup is read against, for this sport."""
     p = str(pos or "").strip().upper().replace("/", "-")
+    if not p:
+        return ""
+    lg = str(league or "").upper()
+    if lg in ("NHL", "AHL", "SHL", "KHL"):
+        return _NHL_BUCKET.get(p, _NHL_BUCKET.get(p[:1], ""))
+    if lg in ("NFL", "NCAAF"):
+        return p if p in _NFL_KEEP else ""
     if p in _POS_BUCKET:
         return _POS_BUCKET[p]
     return _POS_BUCKET.get(p[:1], "")
@@ -226,7 +244,7 @@ def _position_defense(league, stat, since=None, min_games=3, group=True):
     for r in rows:
         p = pos.get(r.get("player_id", ""))
         if group:
-            p = bucket(p)
+            p = bucket(p, league)
         opp = r.get("opp_short") or r.get("opp")
         if not (p and opp):
             continue

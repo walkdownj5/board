@@ -64,7 +64,7 @@ jobs:
         env:
           SGO_KEY: ${{ secrets.SGO_KEY }}
         run: |
-          python3 stats.py positions --leagues NBA,NFL,NHL \
+          python3 stats.py positions --leagues NBA,NFL,NHL,NCAAF,NCAAB \
             || echo "::warning title=positions::fetch failed"
 
       # Red zone usage, which the odds feed does not carry at all. nflverse
