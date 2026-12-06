@@ -40,8 +40,54 @@ def load_stats():
         return None
 
 
+def load_nflrz():
+    """Optional, NFL only. No file on disk just means no red zone line."""
+    try:
+        spec = importlib.util.spec_from_file_location("nflrz", HERE / "nflrz.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod if mod.load() else None
+    except Exception:
+        return None
+
+
 STATS = load_stats()
+NFLRZ = load_nflrz()
 _CTX = {}
+
+# Markets where red zone workload bears on the bet. A player's share of the
+# snaps inside the twenty is most of an anytime-touchdown price, and the odds
+# feed carries nothing like it.
+RZ_MARKETS = ("touchdowns", "firstTouchdown", "lastTouchdown",
+              "receiving_touchdowns", "rushing_touchdowns",
+              "receiving_receptions", "receiving_yards", "receiving_targets",
+              "rushing_attempts", "rushing_yards")
+
+
+def redzone_note(top, mk):
+    """One line of red zone usage, for NFL skill-position props."""
+    if NFLRZ is None or (top.get("league") or "").upper() != "NFL":
+        return ""
+    if mk not in RZ_MARKETS:
+        return ""
+    away, home_t = _matchup_sides(top.get("matchup"))
+    mine = STATS.team_of("NFL").get(top.get("player_id", ""), "") if STATS else ""
+    opp = (away if mine == home_t else home_t) if mine in (away, home_t) else None
+    try:
+        u = NFLRZ.usage(top.get("player") or "", last=6, opp=opp)
+    except Exception:
+        return ""
+    if not u or not u.get("games"):
+        return ""
+    bits = [f'{u["rz_touches"]:g} red zone touches a game']
+    if u.get("rz_share"):
+        bits.append(f'{u["rz_share"]*100:.0f}% of the team\'s')
+    if u.get("gl_touches"):
+        bits.append(f'{u["gl_touches"]:g} inside the 5')
+    bits.append(f'scored in {u["scored_in"]} of {u["games"]}')
+    if u.get("vs_opp_games"):
+        bits.append(f'{u["vs_opp_touches"]:g} vs this defence')
+    return f'<div class="fn rz">{" &middot; ".join(bits)}</div>' 
 
 
 def _matchup_sides(m):
@@ -151,6 +197,7 @@ def _form_block(top, mk, sd, ln):
         notes.append(f'opponent allows the {ord_}-most {_statname(d["stat"])} '
                      f'({d["allowed"]:g}/gm)')
     note = (f'<div class="fn">{" &middot; ".join(notes)}</div>') if notes else ""
+    note += redzone_note(top, mk)
     return (f'<div class="form"><div class="fh">Form &mdash; '
             f'{html.escape(_statname(c["stat"]))}{" vs the " + f"{ln:g}" if ln is not None else ""}'
             f'</div><div class="fg">{chips}</div>{note}</div>')
@@ -195,6 +242,7 @@ body{background:var(--ink);color:var(--bone);
 .form .fc .h{font-size:10px;color:var(--slate);margin-top:1px}
 .form .fc .h.hot{color:var(--lime)} .form .fc .h.cold{color:var(--rose)}
 .form .fn{color:var(--slate);font-size:11.5px;margin-top:7px;line-height:1.5}
+.form .fn.rz{color:var(--gold);margin-top:4px}
 @media (max-width:420px){.form .fg{grid-template-columns:repeat(2,1fr)}}
 """
 
