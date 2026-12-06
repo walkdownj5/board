@@ -395,7 +395,10 @@ def main():
     a = ap.parse_args()
     if a.cmd == "watch":
         return cmd_watch(a)
-    return {"scan": cmd_scan, "report": cmd_report}[a.cmd](a)
+    # cmd_scan returns how many it found, which the watcher wants and the
+    # shell must not see: finding 72 windows is not exit code 72.
+    out = {"scan": cmd_scan, "report": cmd_report}[a.cmd](a)
+    return 0 if a.cmd == "scan" else out
 
 
 if __name__ == "__main__":
