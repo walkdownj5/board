@@ -461,11 +461,12 @@ def tier(ev):
 ELITE_MIN_WORST = 3.0    # EV under the least generous devig, in points
 ELITE_MAX_EV    = 10.0   # above this an "edge" is usually a mistake
 ELITE_MIN_BOOKS = 2
-# How many books must price BOTH sides for the reference to mean anything.
-# On the settled plays, markets with 3-8 two-sided books claimed 29.9% and
-# hit 17.1%; at 8-15 they claimed 40.0% and hit 34.0%. Thin markets are
-# where picking the best of the quotes finds noise instead of an edge.
-ELITE_MIN_TWO_SIDED = 8
+# No gate on how many books price both sides. One was added on numbers that
+# turned out to be an artefact: the consensus was mixing in quotes from
+# other lines, and once that was fixed the ranking inverted -- the thick
+# markets came out worst, not the thin ones. With the bug gone there is no
+# depth effect worth gating on, so there is no gate.
+ELITE_MIN_TWO_SIDED = 0
 
 
 def is_elite(top, offers):
@@ -489,9 +490,10 @@ def is_elite(top, offers):
     worst = top.get("ev_worst")
     if worst is None or worst * 100 < ELITE_MIN_WORST:
         return False
-    nb = top.get("n_books")
-    if nb is not None and int(nb) < ELITE_MIN_TWO_SIDED:
-        return False
+    if ELITE_MIN_TWO_SIDED:
+        nb = top.get("n_books")
+        if nb is not None and int(nb) < ELITE_MIN_TWO_SIDED:
+            return False
     return True
 
 
