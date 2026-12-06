@@ -79,7 +79,8 @@ def redzone_note(top, mk):
         return ""
     if not u or not u.get("games"):
         return ""
-    bits = [f'{u["rz_touches"]:g} red zone touches a game']
+    plural = "" if u["rz_touches"] == 1 else "es"
+    bits = [f'{u["rz_touches"]:g} red zone touch{plural} a game']
     if u.get("rz_share"):
         bits.append(f'{u["rz_share"]*100:.0f}% of the team\'s')
     if u.get("gl_touches"):
