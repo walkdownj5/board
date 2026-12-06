@@ -23,6 +23,17 @@ jobs:
         with:
           python-version: '3.12'
 
+      # Games that ended tonight, before the page is built, so their numbers
+      # are in the form blocks on this run instead of tomorrow morning's.
+      # `finalized` can lag the final whistle by most of a day; `completed`
+      # does not, so this pulls on that and the 5:23am job re-pulls the same
+      # games once stat corrections have landed.
+      - name: Tonight's finished games
+        env:
+          SGO_KEY: ${{ secrets.SGO_KEY }}
+        run: |
+          python3 stats.py live --leagues NBA,NFL,NHL,NCAAF,NCAAB --hours 36             || echo "::warning title=game logs::live pull failed"
+
       - name: Generate the page
         env:
           SGO_KEY: ${{ secrets.SGO_KEY }}

@@ -9,7 +9,8 @@ Walk the finalized events once, keep the box scores, and every research tab
 the props need is a groupby away.
 
     stats.py backfill --league NBA --days 400   one-off, builds the history
-    stats.py update   --leagues NBA,NFL         incremental, for the scanner
+    stats.py live     --leagues NBA,NHL         games that ended tonight
+    stats.py update   --leagues NBA,NFL         yesterday's corrected numbers
     stats.py context  --league NBA --player JAYSON_TATUM_1_NBA \
                       --stat assists --line 6.5 --opp DETROIT_PISTONS_NBA
     stats.py probe    --league NHL              show a league's stat keys
@@ -104,13 +105,29 @@ def api(key, **params):
             raise RuntimeError(f"unreachable: {e.reason}") from None
 
 
+def is_done(ev):
+    """Has this game ended? `completed` flips the moment it does; `finalized`
+    can lag it by most of a day while stat corrections land, so waiting on
+    finalized costs us same-day form."""
+    st = ev.get("status") or {}
+    return bool(st.get("completed") or st.get("ended")
+                or str(st.get("displayShort", "")).upper() in ("F", "FT", "FINAL"))
+
+
 def iter_events(key, league, after, before, trim=True, page=100, cap=None,
-                pause=0.4):
-    """Page finalized match events in a window, oldest first."""
+                pause=0.4, require_final=True):
+    """Page match events in a window, oldest first.
+
+    require_final=True asks the API for finalized events only -- right for a
+    backfill, where corrected numbers matter more than speed. False asks for
+    everything that has started and keeps the ones that have ended, which is
+    how a game that finished an hour ago reaches the board tonight."""
     cursor, seen = None, 0
     while True:
-        params = dict(leagueID=league, finalized="true", type="match",
+        params = dict(leagueID=league, type="match",
                       startsAfter=after, startsBefore=before, limit=page)
+        if require_final:
+            params["finalized"] = "true"
         if trim:
             params["oddIDs"] = TRIM_ODDS
             params["includeAltLines"] = "false"
@@ -119,6 +136,8 @@ def iter_events(key, league, after, before, trim=True, page=100, cap=None,
         payload = api(key, **params)
         batch = payload.get("data") or []
         for ev in batch:
+            if not require_final and not is_done(ev):
+                continue          # still in progress; its box score is partial
             yield ev
             seen += 1
             if cap and seen >= cap:
@@ -289,9 +308,10 @@ def covered(league):
     return {r.get("date") for r in load_rows(league) if r.get("date")}
 
 
-def pull(key, league, after, before, quiet=False, pause=0.4):
+def pull(key, league, after, before, quiet=False, pause=0.4, require_final=True):
     pr, tr, n = [], [], 0
-    for ev in iter_events(key, league, after, before, pause=pause):
+    for ev in iter_events(key, league, after, before, pause=pause,
+                          require_final=require_final):
         p, t = extract(ev)
         pr.extend(p)
         tr.extend(t)
@@ -509,6 +529,11 @@ def main():
     u.add_argument("--days", type=int, default=4)
     u.add_argument("--key")
 
+    lv = sub.add_parser("live", help="tonight's finished games, same day")
+    lv.add_argument("--leagues", default="NBA,NFL,NHL,NCAAF,NCAAB")
+    lv.add_argument("--hours", type=int, default=36)
+    lv.add_argument("--key")
+
     c = sub.add_parser("context", help="research context for one prop")
     c.add_argument("--league", required=True)
     c.add_argument("--player", required=True)
@@ -563,6 +588,17 @@ def main():
         for league in [x.strip().upper() for x in a.leagues.split(",") if x.strip()]:
             try:
                 pull(key, league, after, before, pause=1.0)
+            except RuntimeError as e:
+                print(f"  {league}: {e}", file=sys.stderr)
+
+    elif a.cmd == "live":
+        key = read_key(a.key)
+        now = datetime.now(timezone.utc)
+        after = (now - timedelta(hours=a.hours)).strftime("%Y-%m-%dT%H:%M:%SZ")
+        before = now.strftime("%Y-%m-%dT%H:%M:%SZ")
+        for league in [x.strip().upper() for x in a.leagues.split(",") if x.strip()]:
+            try:
+                pull(key, league, after, before, pause=1.0, require_final=False)
             except RuntimeError as e:
                 print(f"  {league}: {e}", file=sys.stderr)
 
