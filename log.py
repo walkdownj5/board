@@ -73,7 +73,7 @@ def pick_key(r):
 _SIM = None
 
 
-def _model_prob(row):
+def _model_prob(row, league=None):
     """Shadow only. Never gates a play -- see sim.py score for why."""
     global _SIM
     if _SIM is False:
@@ -94,7 +94,8 @@ def _model_prob(row):
             ln = 0.5 if "-yn-" in str(row.get("odd_id")) else None
         if ln is None:
             return ""
-        p = _SIM.model_prob(row.get("league", ""), row.get("player_id", ""),
+        p = _SIM.model_prob(league or row.get("league") or "",
+                            row.get("player_id", ""),
                             row.get("market", ""), float(ln),
                             row.get("side", "over"))
         if p is None and not getattr(_model_prob, "_said_none", False):
@@ -156,7 +157,7 @@ def cmd_scan(args):
                    # The player's own distribution, logged before the game.
                    # Backtesting this needs a date cutoff or it reads the
                    # answer; logging it live cannot, which is the point.
-                   "model_prob": _model_prob(r)}
+                   "model_prob": _model_prob(r, lg)}
             if pick_key(row) not in existing:
                 existing.add(pick_key(row))
                 fresh.append(row)
