@@ -56,6 +56,17 @@ jobs:
         run: |
           python3 stats.py update --leagues NBA,NFL,NHL,NCAAF,NCAAB --days 4
 
+      # Positions. The box scores say what a player did, never what he is,
+      # and the research path turns on what a defence concedes to guards as
+      # against bigs. Rosters barely move, so this is a daily refresh.
+      - name: Player positions
+        if: inputs.league == ''
+        env:
+          SGO_KEY: ${{ secrets.SGO_KEY }}
+        run: |
+          python3 stats.py positions --leagues NBA,NFL,NHL \
+            || echo "::warning title=positions::fetch failed"
+
       # Red zone usage, which the odds feed does not carry at all. nflverse
       # publishes play-by-play on GitHub releases, so this needs no key.
       - name: NFL red zone usage

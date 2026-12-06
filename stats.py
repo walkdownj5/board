@@ -39,6 +39,7 @@ from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 BASE = "https://api.sportsgameodds.com/v2/events"
+PLAYERS_URL = "https://api.sportsgameodds.com/v2/players"
 KEY_FILE = Path.home() / ".sgo_key"
 LOGS = Path(__file__).parent / "data" / "logs"
 
@@ -112,6 +113,115 @@ def is_done(ev):
     st = ev.get("status") or {}
     return bool(st.get("completed") or st.get("ended")
                 or str(st.get("displayShort", "")).upper() in ("F", "FT", "FINAL"))
+
+
+def fetch_positions(key, league, pause=0.5, max_pages=120):
+    """Player positions from the odds feed itself.
+
+    The box scores say what a player did and never what he is, and the whole
+    NBA research path turns on what a defence concedes to guards as against
+    bigs. This endpoint keys on the same playerIDs the box scores use, so
+    there is no name matching to get wrong."""
+    out, cursor, pages = [], None, 0
+    while pages < max_pages:
+        params = {"leagueID": league, "limit": 100, "apiKey": key}
+        if cursor:
+            params["cursor"] = cursor
+        url = f"{PLAYERS_URL}?{urllib.parse.urlencode(params)}"
+        req = urllib.request.Request(url, headers={
+            "Accept": "application/json", "User-Agent": "stats/1.0"})
+        with urllib.request.urlopen(req, timeout=60) as r:
+            payload = json.load(r)
+        batch = payload.get("data") or []
+        for p in batch:
+            pid = p.get("playerID")
+            if not pid:
+                continue
+            out.append({"player_id": pid,
+                        "player": (p.get("names") or {}).get("display") or "",
+                        "position": (p.get("position") or "").strip().upper(),
+                        "team": p.get("teamID") or ""})
+        cursor = payload.get("nextCursor") or ""
+        pages += 1
+        if not cursor or not batch:
+            break
+        time.sleep(pause)
+    return out
+
+
+def positions_path(league):
+    LOGS.mkdir(parents=True, exist_ok=True)
+    return LOGS / f"{league.upper()}_players.csv.gz"
+
+
+def save_positions(league, rows):
+    path = positions_path(league)
+    buf = io.StringIO()
+    w = csv.DictWriter(buf, fieldnames=["player_id", "player", "position", "team"],
+                       extrasaction="ignore")
+    w.writeheader()
+    for r in rows:
+        w.writerow(r)
+    with gzip.open(path, "wt", newline="", encoding="utf-8") as fh:
+        fh.write(buf.getvalue())
+    _CACHE.clear()
+    return path
+
+
+def positions(league):
+    """player_id -> position."""
+    ck = (str(LOGS), league.upper(), "pos")
+    if ck in _CACHE:
+        return _CACHE[ck]
+    path = positions_path(league)
+    out = {}
+    if path.exists():
+        with gzip.open(path, "rt", newline="", encoding="utf-8") as fh:
+            for r in csv.DictReader(fh):
+                if r.get("player_id") and r.get("position"):
+                    out[r["player_id"]] = r["position"]
+    _CACHE[ck] = out
+    return out
+
+
+def position_defense(league, stat, since=None, min_games=3):
+    """What each defence concedes to each position, per game, with a rank.
+
+    Step one of the research path: find the position group a defence cannot
+    handle, then see whether your player's own average sits inside it."""
+    pos = positions(league)
+    if not pos:
+        return {}
+    rows = load_rows(league)
+    if since:
+        rows = [r for r in rows if r.get("date", "") >= since]
+    tot = defaultdict(float)
+    games = defaultdict(set)
+    for r in rows:
+        p = pos.get(r.get("player_id", ""))
+        opp = r.get("opp_short") or r.get("opp")
+        if not (p and opp):
+            continue
+        v = r.get(stat)
+        if v in (None, ""):
+            continue
+        try:
+            tot[(opp, p)] += float(v)
+        except ValueError:
+            continue
+        games[(opp, p)].add(r.get("event_id"))
+    per = {k: tot[k] / len(games[k]) for k in tot
+           if len(games[k]) >= min_games}
+    out = {}
+    by_pos = defaultdict(list)
+    for (opp, p), v in per.items():
+        by_pos[p].append((v, opp))
+    for p, items in by_pos.items():
+        items.sort(key=lambda x: (-x[0], x[1]))
+        for i, (v, opp) in enumerate(items, start=1):
+            out[(opp, p)] = {"rank": i, "of_teams": len(items),
+                             "per_game": round(v, 2), "position": p}
+    return out
 
 
 def iter_events(key, league, after, before, trim=True, page=100, cap=None,
@@ -544,6 +654,10 @@ def main():
     c.add_argument("--season-start")
     c.add_argument("--side", default="over", choices=["over", "under"])
 
+    pp = sub.add_parser("positions", help="cache player positions for a league")
+    pp.add_argument("--leagues", default="NBA,NFL,NHL")
+    pp.add_argument("--key")
+
     p = sub.add_parser("probe", help="show the stat keys a league reports")
     p.add_argument("--league", required=True)
     p.add_argument("--key")
@@ -601,6 +715,18 @@ def main():
                 pull(key, league, after, before, pause=1.0, require_final=False)
             except RuntimeError as e:
                 print(f"  {league}: {e}", file=sys.stderr)
+
+    elif a.cmd == "positions":
+        key = read_key(a.key)
+        for league in [x.strip().upper() for x in a.leagues.split(",") if x.strip()]:
+            try:
+                rows = fetch_positions(key, league)
+            except Exception as e:
+                print(f"  {league}: {e}", file=sys.stderr)
+                continue
+            save_positions(league, rows)
+            kinds = sorted({r["position"] for r in rows if r["position"]})
+            print(f"  {league}: {len(rows)} players, positions {kinds}")
 
     elif a.cmd == "context":
         out = context(a.league.upper(), a.player, a.stat, a.line, a.opp,
