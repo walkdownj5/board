@@ -214,6 +214,7 @@ def cmd_sources(a):
             ff = odd.get("fairOdds")
             sgo = E.implied(ff) if ff else None
             rows.append({
+                "pick": p,
                 "outcome": 1.0 if r["outcome"] == "win" else 0.0,
                 "event_id": eid, "league": p["league"], "books": len(peers),
                 "pinnacle": logged, "consensus": consensus, "sgo_fair": sgo,
@@ -240,6 +241,44 @@ def cmd_sources(a):
             hit = sum(r["outcome"] for r in pairs) / len(pairs)
             print(f"  {name:24s} {b:.4f}   n={n:4d}  claimed "
                   f"{claim*100:4.1f}%  hit {hit*100:4.1f}%")
+
+    # --- what if the reference had been the market instead of one book?
+    print("\n  counterfactual: which bets each reference would have made")
+    print("  (same plays, same prices; only the fair probability changes)\n")
+    L2 = L
+    picks_by = {}
+    for pk, rr in graded:
+        picks_by[(pk["event_id"], pk["odd_id"], pk["venue"])] = (pk, rr)
+
+    for name in ("pinnacle", "consensus", "sgo_fair"):
+        kept, seen_bets = [], set()
+        for r in rows:
+            fp = r.get(name)
+            pk = r.get("pick")
+            if fp is None or pk is None:
+                continue
+            try:
+                pay = 1 + L2.profit(pk["price"])
+            except Exception:
+                continue
+            if (fp * pay - 1) * 100 < a.min_ev:
+                continue
+            key = (pk["event_id"], pk["odd_id"])
+            if key in seen_bets:        # count a bet once, not once per scan
+                continue
+            seen_bets.add(key)
+            stake = float(pk["stake"])
+            net = stake * L2.profit(pk["price"]) if r["outcome"] else -stake
+            kept.append((net, stake, r["outcome"]))
+        if not kept:
+            print(f"    {name:12s} would have bet nothing")
+            continue
+        n = len(kept)
+        pnl = sum(x[0] for x in kept)
+        st = sum(x[1] for x in kept)
+        w = sum(1 for x in kept if x[2])
+        print(f"    {name:12s} {n:4d} bets  {w}-{n-w}  {w/n*100:4.1f}%  "
+              f"P&L {pnl:+9.2f}  ROI {pnl/st*100:+6.1f}%")
 
     print("\n  by how many books quoted both sides:")
     for lo, hi in ((0, 3), (3, 8), (8, 15), (15, 99)):
