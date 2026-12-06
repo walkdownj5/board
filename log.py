@@ -34,7 +34,7 @@ RESULTS = DATA / "results.csv"
 
 PICK_COLS = ["logged_at","event_id","odd_id","league","matchup","player","market",
              "side","line","venue","price","fair_prob","ev","mine","stake","ref",
-             "fair_power","fair_shin"]
+             "fair_power","fair_shin","player_id","model_prob"]
 RESULT_COLS = ["event_id","odd_id","venue","settled_at","actual","outcome"]
 
 
@@ -69,6 +69,36 @@ def pick_key(r):
 
 
 # ----------------------------------------------------------------------- scan
+
+_SIM = None
+
+
+def _model_prob(row):
+    """Shadow only. Never gates a play -- see sim.py score for why."""
+    global _SIM
+    if _SIM is False:
+        return ""
+    if _SIM is None:
+        try:
+            spec = importlib.util.spec_from_file_location("sim", HERE / "sim.py")
+            _SIM = importlib.util.module_from_spec(spec)
+            spec.loader.exec_module(_SIM)
+        except Exception:
+            _SIM = False
+            return ""
+    try:
+        ln = row.get("line")
+        if ln in ("", None):
+            ln = 0.5 if "-yn-" in str(row.get("odd_id")) else None
+        if ln is None:
+            return ""
+        p = _SIM.model_prob(row.get("league", ""), row.get("player_id", ""),
+                            row.get("market", ""), float(ln),
+                            row.get("side", "over"))
+        return "" if p is None else round(p, 5)
+    except Exception:
+        return ""
+
 
 def cmd_scan(args):
     E = load_edge()
@@ -110,7 +140,12 @@ def cmd_scan(args):
                    # so a forward test can score the methods on the same
                    # plays without re-fetching anything.
                    "fair_power": r.get("fair_power") if r.get("fair_power") is not None else "",
-                   "fair_shin": r.get("fair_shin") if r.get("fair_shin") is not None else ""}
+                   "fair_shin": r.get("fair_shin") if r.get("fair_shin") is not None else "",
+                   "player_id": r.get("player_id", ""),
+                   # The player's own distribution, logged before the game.
+                   # Backtesting this needs a date cutoff or it reads the
+                   # answer; logging it live cannot, which is the point.
+                   "model_prob": _model_prob(r)}
             if pick_key(row) not in existing:
                 existing.add(pick_key(row))
                 fresh.append(row)
