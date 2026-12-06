@@ -1,0 +1,68 @@
+name: Watch for openers
+
+# The board is comprehensive and slow; the windows job is narrow and still
+# slow, because a scheduled run on a shared runner lands ten to thirty
+# minutes late. An opening number is gone in one.
+#
+# This holds a single job open for most of the hour and polls inside it, so
+# the blind spot is about a minute instead of half an hour. That is the
+# difference between seeing a soft price and reading about it afterwards.
+#
+# It costs API calls: roughly 40 objects a poll, so about 2,000 an hour at
+# the default cadence. Raise --every if that is too rich.
+
+on:
+  schedule:
+    - cron: '2 * * * *'
+  workflow_dispatch:
+    inputs:
+      minutes:
+        description: 'How long to keep watching'
+        required: false
+        default: '50'
+      every:
+        description: 'Seconds between polls'
+        required: false
+        default: '75'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: watch
+  cancel-in-progress: false
+
+jobs:
+  watch:
+    runs-on: ubuntu-latest
+    timeout-minutes: 70
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Watch
+        env:
+          SGO_KEY: ${{ secrets.SGO_KEY }}
+        run: |
+          python3 move.py watch \
+            --leagues NFL,NBA,NHL,NCAAF,NCAAB \
+            --minutes "${{ inputs.minutes || '50' }}" \
+            --every "${{ inputs.every || '75' }}" \
+            --max-events 12 \
+            --stake 10
+
+      - name: Commit what it caught
+        if: always()
+        run: |
+          git config user.name  "scanner"
+          git config user.email "scanner@users.noreply.github.com"
+          git add -A data/ || true
+          if git diff --staged --quiet; then
+            echo "nothing caught"
+          else
+            git pull --rebase -q || true
+            git commit -m "watch $(date -u '+%H:%M UTC')"
+            git push
+          fi

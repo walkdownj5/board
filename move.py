@@ -35,9 +35,13 @@ STATE = DATA / "state.csv"
 MOVES = DATA / "moves.csv"
 
 STATE_COLS = ["key", "fair", "book", "price", "line", "ts"]
-MOVE_COLS = ["found_at", "league", "matchup", "player", "market", "side", "line",
+MOVE_COLS = ["found_at", "kind", "league", "matchup", "player", "market", "side", "line",
              "book", "price_then", "price_now", "fair_then", "fair_now",
              "ref_move_pts", "book_move_pts", "ev_now", "mine"]
+
+# A market only counts as newly opened if we were actually watching. After a
+# gap everything looks new, and calling that an opener would be a lie.
+OPENER_MAX_GAP_MIN = 6.0
 
 
 def load_edge():
@@ -89,30 +93,13 @@ def snapshot_payload(E, payload, league, venues):
         for oid, odd in odds.items():
             if not isinstance(odd, dict):
                 continue
-            if str(odd.get("statEntityID","")).lower() in E.NOT_PLAYER:
+            kind = E.classify(oid, odd)
+            if kind is None:
                 continue
             if odd.get("cancelled") or odd.get("started"):
                 continue
             books = odd.get("byBookmaker") or {}
             if not isinstance(books, dict):
-                continue
-
-            # the sharp reference, two-sided devigged
-            fair = None
-            ref_line = None
-            for ref in E.REFERENCES:
-                rb = books.get(ref)
-                if not isinstance(rb, dict) or not rb.get("odds"):
-                    continue
-                ref_line = E._f(rb.get("overUnder") or rb.get("spread"))
-                opp = odds.get(odd.get("opposingOddID")) if odd.get("opposingOddID") else None
-                orb = (opp.get("byBookmaker") or {}).get(ref) if isinstance(opp, dict) else None
-                if isinstance(orb, dict) and orb.get("odds"):
-                    ol = E._f(orb.get("overUnder") or orb.get("spread"))
-                    if ref_line is None or ol is None or abs(ref_line - ol) < 1e-9:
-                        fair = E.devig_pair(rb["odds"], orb["odds"])
-                break
-            if fair is None:
                 continue
 
             for bk, b in books.items():
@@ -123,21 +110,46 @@ def snapshot_payload(E, payload, league, venues):
                 if not isinstance(b, dict) or b.get("available") is False or not b.get("odds"):
                     continue
                 bl = E._f(b.get("overUnder") or b.get("spread"))
-                if (bl is None) != (ref_line is None):
+
+                # Same reference as the board: the median of every other
+                # book at this line, falling back to the sharp book when
+                # too few of them price it.
+                peers = sorted(pp for ob, pp in
+                               E._two_sided(odds, oid, bl, odd).items() if ob != bk)
+                if len(peers) >= E.MIN_CONSENSUS_BOOKS:
+                    fair = peers[len(peers) // 2]
+                else:
+                    fair = None
+                    for ref in E.REFERENCES:
+                        rb = books.get(ref)
+                        if not isinstance(rb, dict) or not rb.get("odds"):
+                            continue
+                        opp = odds.get(odd.get("opposingOddID") or "")
+                        orb = ((opp.get("byBookmaker") or {}).get(ref)
+                               if isinstance(opp, dict) else None)
+                        if isinstance(orb, dict) and orb.get("odds"):
+                            fair = E.devig_pair(rb["odds"], orb["odds"])
+                        break
+                if fair is None:
                     continue
-                if bl is not None and ref_line is not None and abs(bl - ref_line) > 1e-9:
+                try:
+                    ev_now = fair * E.profit_per_unit(b["odds"]) - (1.0 - fair)
+                except (ValueError, TypeError, ZeroDivisionError):
                     continue
+
                 out[f"{ev.get('eventID')}|{oid}|{bk}"] = {
                     "fair": fair, "price": str(b["odds"]), "line": bl,
-                    "book": bk, "league": league, "matchup": mu,
-                    "player": names.get(odd.get("playerID")) or odd.get("playerID") or "?",
-                    "market": odd.get("statID","?"), "side": odd.get("sideID",""),
+                    "book": bk, "league": league, "matchup": mu, "ev": ev_now,
+                    "player": (names.get(odd.get("playerID"))
+                               or odd.get("playerID")
+                               or E._side_name(teams, odd, mu)),
+                    "market": odd.get("statID", "?"), "side": odd.get("sideID", ""),
                     "mine": 1 if bk in E.MINE else 0,
                 }
     return out
 
 
-def cmd_scan(args):
+def cmd_scan(args, quiet=False):
     E = load_edge()
     key = E.read_key(args.key)
     venues = E.TX_VENUES if args.mine else ["all"]
@@ -145,8 +157,7 @@ def cmd_scan(args):
     leagues = ([l.strip().upper() for l in args.leagues.split(",")] if args.leagues
                else None)
     if leagues is None:
-        import render
-        leagues = render.discover(key)
+        leagues = E.discover(key)
 
     now = datetime.now(timezone.utc)
     current = {}
@@ -160,17 +171,45 @@ def cmd_scan(args):
         if payload.get("data"):
             current.update(snapshot_payload(E, payload, lg, venues))
         time.sleep(args.sleep)
-    print(f"snapshot: {len(current):,} priced markets across {len(leagues)} leagues")
+    if not quiet:
+        print(f"snapshot: {len(current):,} priced markets across {len(leagues)} leagues")
 
     prev_rows = read_csv(STATE, STATE_COLS)
     prev = {r["key"]: r for r in prev_rows}
     prev_ts = prev_rows[0]["ts"] if prev_rows else None
+
+    # How long since the last snapshot. If we have been away, "new to us"
+    # does not mean "new to the market".
+    gap = None
+    if prev_ts:
+        try:
+            gap = (now - datetime.fromisoformat(
+                str(prev_ts).replace("Z", "+00:00"))).total_seconds() / 60
+        except (ValueError, TypeError):
+            gap = None
+    watching = gap is not None and gap <= OPENER_MAX_GAP_MIN
 
     windows = []
     if prev:
         for k, c in current.items():
             p = prev.get(k)
             if not p:
+                # A price that was not there a minute ago. An opening number
+                # is the softest one a market ever has: nobody has bet it
+                # into shape yet. The old code skipped these entirely, which
+                # threw away the thing worth being fast for.
+                if watching and c.get("ev", 0) >= args.min_ev / 100.0:
+                    windows.append(dict(
+                        found_at=now.isoformat(timespec="seconds"),
+                        kind="opener", league=c.get("league", ""),
+                        matchup=c.get("matchup", ""), player=c.get("player", ""),
+                        market=c.get("market", ""), side=c.get("side", ""),
+                        line=c.get("line", ""), book=c.get("book", ""),
+                        price_then="", price_now=c.get("price", ""),
+                        fair_then="", fair_now=round(c.get("fair", 0), 5),
+                        ref_move_pts="", book_move_pts="",
+                        ev_now=round(c.get("ev", 0), 5),
+                        mine=1 if c.get("mine") else 0))
                 continue
             try:
                 fair_then, fair_now = float(p["fair"]), c["fair"]
@@ -191,6 +230,7 @@ def cmd_scan(args):
 
             windows.append({
                 "found_at": now.isoformat(timespec="seconds"),
+                "kind": "window",
                 "league": c["league"], "matchup": c["matchup"], "player": c["player"],
                 "market": c["market"], "side": c["side"],
                 "line": "" if c["line"] is None else c["line"],
@@ -206,12 +246,54 @@ def cmd_scan(args):
                 "ts": now.isoformat(timespec="seconds")} for k, v in current.items()])
 
     if not prev:
-        print("\nFirst snapshot stored. Run again later and it starts finding windows.")
+        if not quiet:
+            print("\nFirst snapshot stored. Run again and it starts finding windows.")
         return 0
 
-    windows.sort(key=lambda w: -abs(w["ref_move_pts"]))
+    # Openers carry no movement to sort on, and they are the ones worth
+    # seeing first anyway.
+    windows.sort(key=lambda w: (0 if w.get("kind") == "opener" else 1,
+                                -abs(w["ref_move_pts"] or 0)
+                                if w.get("ref_move_pts") not in ("", None) else 0))
     append_csv(MOVES, MOVE_COLS, windows)
-    show(windows, prev_ts, now, args.stake)
+    if not quiet:
+        show(windows, prev_ts, now, args.stake)
+    elif windows:
+        for w in windows[:6]:
+            tag = "OPEN " if w.get("kind") == "opener" else "window"
+            print(f"  {tag} {w['league']:5s} {str(w['player'])[:20]:20s} "
+                  f"{w['market'][:14]:14s} {w['side']:5s} {w['price_now']:>6s} "
+                  f"@ {w['book'][:12]:12s} EV {float(w['ev_now'])*100:+.1f}%")
+    return len(windows)
+
+
+def cmd_watch(args):
+    """Poll in one process instead of once per scheduled run.
+
+    A scheduled job on a shared runner lands ten to thirty minutes late, and
+    an opening number is gone in one. Holding the loop open for the hour and
+    polling every minute turns a half-hour blind spot into a sixty-second
+    one, which is the difference between seeing a soft price and reading
+    about it afterwards."""
+    deadline = time.time() + args.minutes * 60
+    rounds = 0
+    found = 0
+    while time.time() < deadline:
+        start = time.time()
+        rounds += 1
+        try:
+            n = cmd_scan(args, quiet=True)
+            found += n
+        except Exception as e:
+            print(f"  round {rounds}: {type(e).__name__}: {e}", file=sys.stderr)
+        left = deadline - time.time()
+        if left <= 0:
+            break
+        nap = max(5.0, args.every - (time.time() - start))
+        if nap > left:
+            break
+        time.sleep(nap)
+    print(f"watched {rounds} rounds over {args.minutes} min, {found} found")
     return 0
 
 
@@ -267,7 +349,7 @@ def cmd_report(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
             formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["scan", "report"])
+    ap.add_argument("cmd", choices=["scan", "watch", "report"])
     ap.add_argument("--leagues")
     ap.add_argument("--mine", action="store_true")
     ap.add_argument("--ref-move", type=float, default=1.5,
@@ -280,7 +362,13 @@ def main():
     ap.add_argument("--stake", type=float, default=10.0)
     ap.add_argument("--sleep", type=float, default=1.2)
     ap.add_argument("--key")
+    ap.add_argument("--minutes", type=float, default=50,
+                    help="how long `watch` keeps polling (default 50)")
+    ap.add_argument("--every", type=float, default=75,
+                    help="seconds between polls while watching (default 75)")
     a = ap.parse_args()
+    if a.cmd == "watch":
+        return cmd_watch(a)
     return {"scan": cmd_scan, "report": cmd_report}[a.cmd](a)
 
 
