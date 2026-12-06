@@ -211,21 +211,255 @@ def profit(price):
     return 100.0/abs(o) if o < 0 else o/100.0
 
 
-def cmd_report(args):
-    # One bet can be logged several times at different prices, and each is a
-    # separate play. Keying on event+odd+venue alone silently threw the
-    # cheaper ones away -- 172 of 1,272 at the time this was found.
+def ref_class(p):
+    ref = str(p.get("ref") or "")
+    if "2-sided" in ref:
+        return "2-sided devig (clean)"
+    if "VIG INCLUDED" in ref:
+        return "1-sided, vig included (suspect)"
+    if "1-sided" in ref:
+        return "1-sided, consensus devig"
+    return "unrecorded"
+
+
+def load_graded():
+    """Every settled play paired with its result.
+
+    One bet can be logged several times at different prices, and each is a
+    separate play. Keying on event+odd+venue alone silently threw the cheaper
+    ones away -- 172 of 1,272 at the time this was found."""
     picks = read_csv(PICKS, PICK_COLS)
     by_leg = {}
     for r in picks:
         by_leg.setdefault((r["event_id"], r["odd_id"], r["venue"]), []).append(r)
-    results = read_csv(RESULTS, RESULT_COLS)
     graded = []
-    for res in results:
+    for res in read_csv(RESULTS, RESULT_COLS):
         # The result is the same stat whatever price you got it at, so it
         # grades every play on that leg.
         for p in by_leg.get((res["event_id"], res["odd_id"], res["venue"]), []):
             graded.append((p, res))
+    return picks, graded
+
+
+def tally(graded):
+    """Wins, losses, stake, realised P&L and what the model said it would be."""
+    t = dict(w=0, l=0, push=0, staked=0.0, pnl=0.0, predicted=0.0, n=len(graded))
+    for p, r in graded:
+        stake = float(p["stake"])
+        t["staked"] += stake
+        t["predicted"] += float(p["ev"]) * stake
+        if r["outcome"] == "win":
+            t["w"] += 1
+            t["pnl"] += stake * profit(p["price"])
+        elif r["outcome"] == "loss":
+            t["l"] += 1
+            t["pnl"] -= stake
+        else:
+            t["push"] += 1
+    t["roi"] = (t["pnl"] / t["staked"] * 100) if t["staked"] else 0.0
+    t["hit"] = (t["w"] / (t["w"] + t["l"]) * 100) if (t["w"] + t["l"]) else 0.0
+    t["gap"] = t["pnl"] - t["predicted"]
+    return t
+
+
+RESULTS_CSS = """
+:root{--bg:#0a0e14;--panel:#111722;--panel2:#161d2a;--rule:#1e2a38;
+ --ink:#e8eef6;--slate:#93a4b8;--dim:#61748c;--lime:#44e08a;--rose:#ff7a7a;
+ --amber:#ffc24b}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);
+ font:15px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1000px;margin:0 auto;padding:18px 14px 60px}
+a{color:var(--slate)}
+h1{font:600 26px/1.2 "Barlow Condensed",sans-serif;letter-spacing:.01em;margin:0}
+.sub{color:var(--dim);font-size:12px;margin-top:4px}
+.sect{color:var(--dim);font-size:11px;text-transform:uppercase;
+ letter-spacing:.09em;margin:26px 0 9px}
+.num{font-variant-numeric:tabular-nums}
+.kpi{display:grid;grid-template-columns:repeat(4,1fr);gap:9px}
+.kpi .c{background:var(--panel);border:1px solid var(--rule);border-radius:9px;
+ padding:11px 12px}
+.kpi .k{color:var(--dim);font-size:10px;text-transform:uppercase;
+ letter-spacing:.06em}
+.kpi .v{font:600 23px/1.15 "Barlow Condensed",sans-serif;margin-top:3px}
+.up{color:var(--lime)}.down{color:var(--rose)}.flat{color:var(--slate)}
+.note{background:var(--panel);border:1px solid var(--rule);border-left:3px solid var(--amber);
+ border-radius:7px;padding:10px 12px;color:var(--slate);font-size:13px;margin-top:12px}
+table{width:100%;border-collapse:collapse;font-size:13px}
+th{text-align:left;color:var(--dim);font-weight:500;font-size:10.5px;
+ text-transform:uppercase;letter-spacing:.06em;padding:7px 8px;
+ border-bottom:1px solid var(--rule);white-space:nowrap}
+td{padding:7px 8px;border-bottom:1px solid rgba(30,42,56,.55);vertical-align:top}
+tr:hover td{background:var(--panel)}
+.r{text-align:right;white-space:nowrap}
+.pill{display:inline-block;padding:1px 7px;border-radius:99px;font-size:10.5px;
+ font-weight:600;letter-spacing:.02em}
+.win{background:rgba(68,224,138,.14);color:#9bf0c4}
+.loss{background:rgba(255,122,122,.13);color:#ffb3b3}
+.pushp{background:rgba(147,164,184,.14);color:var(--slate)}
+.mut{color:var(--dim)}
+@media (max-width:640px){
+  .kpi{grid-template-columns:repeat(2,1fr)}
+  .hidesm{display:none}
+}
+"""
+
+
+def _cls(v):
+    return "up" if v > 0 else ("down" if v < 0 else "flat")
+
+
+def cmd_page(args):
+    """The paper record as a page, because a CSV in a repo is not a record
+    you will ever actually look at."""
+    import html as H
+    picks, graded = load_graded()
+    t = tally(graded)
+
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location("render", HERE / "render.py")
+        rnd = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(rnd)
+    except Exception:
+        rnd = None
+
+    def bet_text(p):
+        ln = None
+        if p.get("line") not in ("", None):
+            try:
+                ln = float(p["line"])
+            except ValueError:
+                ln = None
+        if rnd is not None:
+            try:
+                return rnd.say(p["player"], p["side"], ln, p["market"], p["league"])
+            except Exception:
+                pass
+        return f'{p["side"]} {p.get("line","")} {p["market"]}'.strip()
+
+    rows = []
+    for p, r in graded:
+        stake = float(p["stake"])
+        if r["outcome"] == "win":
+            net = stake * profit(p["price"])
+        elif r["outcome"] == "loss":
+            net = -stake
+        else:
+            net = 0.0
+        rows.append((p, r, net))
+    rows.sort(key=lambda x: x[1].get("settled_at", ""), reverse=True)
+
+    out = []
+    out.append("<!DOCTYPE html><html lang=en><head><meta charset=utf-8>")
+    out.append('<meta name=viewport content="width=device-width,initial-scale=1">')
+    out.append("<title>BeatTheBooks &mdash; paper record</title>")
+    out.append('<link rel=preconnect href="https://fonts.googleapis.com">')
+    out.append('<link href="https://fonts.googleapis.com/css2?'
+               'family=Barlow+Condensed:wght@500;600&display=swap" rel=stylesheet>')
+    out.append(f"<style>{RESULTS_CSS}</style></head><body><div class=wrap>")
+    out.append('<h1>Paper record</h1>')
+    out.append(f'<div class=sub>{t["n"]} settled of {len(picks)} logged '
+               f'&middot; flat ${int(float(picks[0]["stake"])) if picks else 10} units '
+               f'&middot; {datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")} UTC '
+               f'&middot; <a href="index.html">back to the board</a></div>')
+
+    if not graded:
+        out.append('<div class=note>Nothing has settled yet.</div>')
+        out.append("</div></body></html>")
+        Path(args.out).write_text("\n".join(out), encoding="utf-8")
+        print(f"wrote {args.out}")
+        return 0
+
+    out.append('<div class=sect>Where it stands</div><div class=kpi>')
+    for k, v, cls in (
+        ("record", f'{t["w"]}-{t["l"]}' + (f'-{t["push"]}' if t["push"] else ""), "flat"),
+        ("hit rate", f'{t["hit"]:.1f}%', "flat"),
+        ("paper P&amp;L", f'{t["pnl"]:+,.2f}', _cls(t["pnl"])),
+        ("ROI", f'{t["roi"]:+.1f}%', _cls(t["pnl"])),
+    ):
+        out.append(f'<div class=c><div class=k>{k}</div>'
+                   f'<div class="v num {cls}">{v}</div></div>')
+    out.append("</div>")
+
+    out.append('<div class=sect>Model versus reality</div><div class=kpi>')
+    for k, v, cls in (("staked", f'${t["staked"]:,.0f}', "flat"),
+                      ("predicted", f'{t["predicted"]:+,.2f}', _cls(t["predicted"])),
+                      ("actual", f'{t["pnl"]:+,.2f}', _cls(t["pnl"])),
+                      ("gap", f'{t["gap"]:+,.2f}', _cls(t["gap"]))):
+        out.append(f'<div class=c><div class=k>{k}</div>'
+                   f'<div class="v num {cls}">{v}</div></div>')
+    out.append("</div>")
+
+    if t["n"] < 200:
+        out.append(f'<div class=note>{t["n"]} of 200 settled. Too early to judge '
+                   f'&mdash; read this as a hint, not a verdict.</div>')
+    elif t["gap"] > -t["staked"] * 0.03:
+        out.append('<div class=note>The model is tracking reality. '
+                   'The edge looks real.</div>')
+    elif t["gap"] > -t["staked"] * 0.10:
+        out.append('<div class=note>Running behind prediction. '
+                   'Consider raising the EV threshold.</div>')
+    else:
+        out.append('<div class=note>The model is behind prediction by more than '
+                   '10% of stake. The fair prices may not be fair.</div>')
+
+    for label, keyf in (("By league", lambda p: p["league"]),
+                        ("By reference", ref_class),
+                        ("By venue", lambda p: p["venue"]),
+                        ("By side", lambda p: p["side"])):
+        agg = {}
+        for p, r, net in rows:
+            k = keyf(p) or "?"
+            a = agg.setdefault(k, dict(w=0, l=0, n=0, pnl=0.0, staked=0.0))
+            a["n"] += 1
+            a["pnl"] += net
+            a["staked"] += float(p["stake"])
+            if r["outcome"] == "win":
+                a["w"] += 1
+            elif r["outcome"] == "loss":
+                a["l"] += 1
+        out.append(f'<div class=sect>{label}</div>')
+        out.append("<table><tr><th>&nbsp;</th><th class=r>plays</th>"
+                   "<th class=r>W-L</th><th class=r>hit</th>"
+                   "<th class=r>P&amp;L</th><th class=r>ROI</th></tr>")
+        for k, a in sorted(agg.items(), key=lambda kv: -kv[1]["pnl"]):
+            hit = (a["w"] / (a["w"] + a["l"]) * 100) if (a["w"] + a["l"]) else 0.0
+            roi = (a["pnl"] / a["staked"] * 100) if a["staked"] else 0.0
+            out.append(f'<tr><td>{H.escape(str(k))}</td>'
+                       f'<td class="r num mut">{a["n"]}</td>'
+                       f'<td class="r num">{a["w"]}-{a["l"]}</td>'
+                       f'<td class="r num mut">{hit:.0f}%</td>'
+                       f'<td class="r num {_cls(a["pnl"])}">{a["pnl"]:+,.2f}</td>'
+                       f'<td class="r num {_cls(a["pnl"])}">{roi:+.1f}%</td></tr>')
+        out.append("</table>")
+
+    out.append('<div class=sect>Every settled play</div>')
+    out.append("<table><tr><th>Player</th><th>Bet</th>"
+               "<th class=r>Actual</th><th class=r>Price</th>"
+               "<th class='r hidesm'>Book</th><th class='hidesm'>League</th>"
+               "<th class=r>Result</th><th class=r>P&amp;L</th></tr>")
+    for p, r, net in rows:
+        oc = r["outcome"]
+        pill = {"win": "win", "loss": "loss"}.get(oc, "pushp")
+        out.append(
+            f'<tr><td>{H.escape(p["player"] or "")}</td>'
+            f'<td class=mut>{H.escape(bet_text(p))}</td>'
+            f'<td class="r num">{H.escape(str(r["actual"]))}</td>'
+            f'<td class="r num">{H.escape(str(p["price"]))}</td>'
+            f'<td class="r mut hidesm">{H.escape(p["venue"])}</td>'
+            f'<td class="mut hidesm">{H.escape(p["league"])}</td>'
+            f'<td class=r><span class="pill {pill}">{oc}</span></td>'
+            f'<td class="r num {_cls(net)}">{net:+,.2f}</td></tr>')
+    out.append("</table></div></body></html>")
+
+    Path(args.out).write_text("\n".join(out), encoding="utf-8")
+    print(f"wrote {args.out}  ({t['n']} settled)")
+    return 0
+
+
+def cmd_report(args):
+    picks, graded = load_graded()
 
     print("=" * 60)
     print(f"  PAPER RECORD   {len(picks)} logged   {len(graded)} settled")
@@ -234,17 +468,8 @@ def cmd_report(args):
         print("\nNothing settled yet. Run `settle` after games finish.")
         return 0
 
-    w = sum(1 for _, r in graded if r["outcome"] == "win")
-    l = sum(1 for _, r in graded if r["outcome"] == "loss")
-    staked = pnl = predicted = 0.0
-    for p, r in graded:
-        s = float(p["stake"])
-        staked += s
-        predicted += float(p["ev"]) * s
-        if r["outcome"] == "win":
-            pnl += s * profit(p["price"])
-        elif r["outcome"] == "loss":
-            pnl -= s
+    t = tally(graded)
+    w, l, staked, pnl, predicted = t["w"], t["l"], t["staked"], t["pnl"], t["predicted"]
 
     print(f"\n  record        {w}-{l}" + (f"   hit rate {w/(w+l)*100:.1f}%" if w+l else ""))
     print(f"  staked        ${staked:,.2f}")
@@ -264,16 +489,6 @@ def cmd_report(args):
         else:
             print("\n  VERDICT: the model is WRONG. The fair prices are not fair.")
             print("  Do not bet this. Something upstream is broken.")
-
-    def ref_class(p):
-        ref = str(p.get("ref") or "")
-        if "2-sided" in ref:
-            return "2-sided devig (clean)"
-        if "VIG INCLUDED" in ref:
-            return "1-sided, vig included (suspect)"
-        if "1-sided" in ref:
-            return "1-sided, consensus devig"
-        return "unrecorded"
 
     for label, keyf in (("BY LEAGUE", lambda p: p["league"]),
                         ("BY VENUE", lambda p: p["venue"]),
@@ -306,7 +521,7 @@ def cmd_daily(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
             formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["scan","settle","report","daily"])
+    ap.add_argument("cmd", choices=["scan","settle","report","page","daily"])
     ap.add_argument("--leagues", help="default: every league your key has")
     ap.add_argument("--min-ev", type=float, default=2.0)
     ap.add_argument("--max-ev", type=float, default=15.0)
@@ -316,8 +531,11 @@ def main():
     ap.add_argument("--stake", type=float, default=10.0)
     ap.add_argument("--sleep", type=float, default=1.2)
     ap.add_argument("--key")
+    ap.add_argument("--out", default="docs/results.html",
+                    help="where `page` writes the paper record")
     a = ap.parse_args()
-    return {"scan":cmd_scan,"settle":cmd_settle,"report":cmd_report,"daily":cmd_daily}[a.cmd](a)
+    return {"scan":cmd_scan,"settle":cmd_settle,"report":cmd_report,
+            "page":cmd_page,"daily":cmd_daily}[a.cmd](a)
 
 
 if __name__ == "__main__":

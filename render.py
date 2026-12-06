@@ -412,6 +412,8 @@ def render(rows, unit, leagues):
 .tag{{color:var(--slate);font-size:13px;margin-top:7px;max-width:46ch}}
 .when{{color:var(--dim);font-size:12px;margin-top:10px}}
 .when b{{color:var(--lime)}}
+.when a{{color:var(--slate);text-decoration:none;border-bottom:1px solid var(--rule)}}
+.when a:hover{{color:var(--ink)}}
 .strip{{display:grid;grid-template-columns:repeat(4,1fr);gap:1px;background:var(--rule);
  border:1px solid var(--rule);border-radius:4px;margin-top:16px;overflow:hidden}}
 .strip div{{background:var(--panel);padding:11px 12px}}
@@ -423,7 +425,8 @@ def render(rows, unit, leagues):
   <div class="brand">Beat<span class="b">The</span>Books</div>
   <div class="tag">Where the books disagree with Pinnacle. Fair prices devigged
    two-sided from the sharpest line in the world.</div>
-  <div class="when"><b>&#9679;</b> {now.strftime('%A %-d %B, %-I:%M %p')}</div>
+  <div class="when"><b>&#9679;</b> {now.strftime('%A %-d %B, %-I:%M %p')}
+   &middot; <a href="results.html">how the settled plays did &rarr;</a></div>
   <div class="strip num">
     <div><div class="v">{len(groups)}</div><div class="k">bets</div></div>
     <div><div class="v">{len(rows)}</div><div class="k">prices</div></div>
