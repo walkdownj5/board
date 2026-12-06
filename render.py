@@ -249,7 +249,8 @@ function filt(v,el){
     b.classList.remove('on');b.setAttribute('aria-pressed','false')});
   el.classList.add('on');el.setAttribute('aria-pressed','true');
   document.querySelectorAll('.row,.hero').forEach(p=>{
-    p.hidden = !(v==='all' || (v==='mine' ? p.dataset.mine==='1'
+    p.hidden = !(v==='all' || (v==='elite' ? p.dataset.elite==='1'
+               : v==='mine' ? p.dataset.mine==='1'
                : v.slice(0,3)==='lg:' ? p.dataset.lg===v.slice(3)
                : p.dataset.books.indexOf('|'+v+'|')>=0));
   });
@@ -257,6 +258,12 @@ function filt(v,el){
     g.hidden = !g.querySelector('.row:not([hidden])');
   });
 }
+// The board opens on the elite set. Everything else is one tap away, which
+// matters because these get posted for other people to tail.
+document.addEventListener('DOMContentLoaded', function(){
+  var b = document.querySelector('.chips button');
+  if (b) filt('elite', b);
+});
 function pop(id){
   var d=document.getElementById(id);
   if(d) d.hidden=!d.hidden;
@@ -336,6 +343,35 @@ def tier(ev):
     return "hi" if ev>=0.08 else ("mid" if ev>=0.04 else "lo")
 
 
+ELITE_MIN_WORST = 3.0    # EV under the least generous devig, in points
+ELITE_MAX_EV    = 10.0   # above this an "edge" is usually a mistake
+ELITE_MIN_BOOKS = 2
+
+
+def is_elite(top, offers):
+    """The plays worth singling out.
+
+    Not a score -- a set of conditions a play has to survive. The one that
+    does the real work is ev_worst: the edge has to hold up under all three
+    devig methods, not just the proportional one the board prices on. A play
+    that only clears on proportional is a play whose edge may be nothing but
+    that method's longshot bias, which is the bias today's settled plays
+    show. A huge EV is capped out because at that size it is almost always a
+    stale line or a mispriced market rather than value, and a lone quote
+    with nothing to cross-check against does not qualify."""
+    if "2-sided" not in str(top.get("ref", "")):
+        return False
+    if len(offers) < ELITE_MIN_BOOKS:
+        return False
+    ev = top.get("ev")
+    if ev is None or ev * 100 > ELITE_MAX_EV:
+        return False
+    worst = top.get("ev_worst")
+    if worst is None or worst * 100 < ELITE_MIN_WORST:
+        return False
+    return True
+
+
 def grade(top, offers):
     """A letter you can read at a glance. EV is most of it; the rest is how
     much we trust the fair price it was measured against."""
@@ -350,6 +386,15 @@ def grade(top, offers):
     if n == 1:                      pts -= 1.5     # nobody to cross-check against
     elif n >= 5:                    pts += 0.7
     if fair < 0.33 or fair > 0.67:  pts -= 1.5     # longshots: small errors, big swings
+
+    # How much of the edge survives the least generous devig. An edge that
+    # evaporates under power or Shin was probably never there.
+    worst = top.get("ev_worst")
+    if worst is not None:
+        lost = pts - worst * 100
+        if lost > 4:    pts -= 3.0
+        elif lost > 2:  pts -= 1.5
+        elif lost <= 0.5: pts += 0.8
 
     if pts >= 9:   return "A+", "Big edge, well corroborated"
     if pts >= 6.5: return "A",  "Strong edge"
@@ -458,8 +503,11 @@ def render(rows, unit, leagues):
 .chips button.on{background:var(--gold);border-color:var(--gold);color:#101722}
 .chips .sep{width:1px;background:var(--rule);margin:2px 4px}
 </style>""")
+    n_elite = sum(1 for _, o in groups if is_elite(o[0], o))
     p.append('<div class="wrap"><div class="chips">'
-             f'<button class="on" aria-pressed="true" onclick="filt(\'all\',this)">All {len(groups)}</button>'
+             f'<button class="on" aria-pressed="true" onclick="filt(\'elite\',this)">'
+             f'&#9889; Elite {n_elite}</button>'
+             f'<button aria-pressed="false" onclick="filt(\'all\',this)">All {len(groups)}</button>'
              f'<button aria-pressed="false" onclick="filt(\'mine\',this)">&#9733; Texas {n_mine}</button>'
              '<i class="sep"></i>')
     for lg in lgs:
@@ -558,16 +606,21 @@ body.hasslip{padding-bottom:300px}
 </style>""")
 
     HERO = 4
+    # Lead with elite plays. The board opens filtered to them, so heroes
+    # chosen on EV alone would leave the top of the page blank.
+    elite_first = [g for g in groups if is_elite(g[1][0], g[1])]
+    heroes = (elite_first or groups)[:HERO]
     if groups:
         p.append('<div class="wrap"><div class="sect">Best on the board</div>')
-    for (pl,mk,sd,ln),offers in groups[:HERO]:
+    for (pl,mk,sd,ln),offers in heroes:
         top=offers[0]; ev=top["ev"]*100
         lg=(top.get("league") or "")
         gl,gw=grade(top,offers); gcls=("Ap" if gl=="A+" else gl)
         star="&#9733; " if top.get("mine") else ""
         mine="1" if any(o.get("mine") for o in offers) else "0"
+        elite="1" if is_elite(top, offers) else "0"
         books="|"+"|".join(o["venue"] for o in offers)+"|"
-        p.append(f"""<div class="hero" data-mine="{mine}" data-books="{html.escape(books)}"
+        p.append(f"""<div class="hero" data-elite="{elite}" data-mine="{mine}" data-books="{html.escape(books)}"
    data-lg="{html.escape(top.get('league','') or '')}">
   <div class="nm">{html.escape(pl)}</div>
   <div class="bet">{html.escape(say(pl,sd,ln,mk,lg))}</div>
@@ -643,6 +696,7 @@ body.hasslip{padding-bottom:300px}
             rid=f"x{lg}{i}"
             p.append(f"""<div class="row {tier(top['ev'])}" data-mine="{mine}"
    data-books="{html.escape(books)}" data-lg="{html.escape(lg)}"
+   data-elite="{'1' if is_elite(top, offers) else '0'}"
    data-fair="{top['fair_p']:.5f}" data-px="{html.escape(str(top['price']))}"
    data-nm="{html.escape(pl)} {html.escape(say(pl,sd,ln,mk,lg))}"
    onclick="pop('{rid}')">

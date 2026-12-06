@@ -143,6 +143,21 @@ def devig_shin(odds_a, odds_b, tol=1e-12):
     return shin_p(pa, z)
 
 
+def _worst_ev(fair_p, shadow, price):
+    """EV under whichever devig likes this bet least."""
+    probs = [fair_p]
+    if shadow:
+        probs += [v for v in shadow.values() if v is not None]
+    probs = [p for p in probs if p is not None]
+    if not probs:
+        return None
+    try:
+        pay = 1 + profit_per_unit(price)
+    except Exception:
+        return None
+    return min(p * pay - 1 for p in probs)
+
+
 def devig_all(odds_a, odds_b):
     """Every method, for the shadow columns. Cheap: it is arithmetic."""
     out = {}
@@ -371,6 +386,10 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                     "player": names.get(odd.get("playerID")) or odd.get("playerID") or "?",
                     "fair_power": shadow.get("power") if shadow else None,
                     "fair_shin": shadow.get("shin") if shadow else None,
+                    # The edge under the least generous of the three devigs.
+                    # A play that only clears on proportional is a play whose
+                    # edge may be nothing but that method's longshot bias.
+                    "ev_worst": _worst_ev(fair_p, shadow, price),
                     "market": odd.get("statID", "?"), "side": odd.get("sideID", ""),
                     # The feed's own label. Authoritative: for NHL it is how we
                     # learned that statID "points" means goals, not points.
