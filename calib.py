@@ -209,6 +209,18 @@ def cmd_sources(a):
             # consensus of every other book, leaving out the one we bet
             peers = all_book_pairs(ev, p["odd_id"], exclude=p["venue"],
                                    line=p.get("line") or None)
+            # Pinnacle from the SAME refetched payload, so all three
+            # references are quoted at the same moment. Comparing a live
+            # logged price against two closing ones flatters the closing
+            # ones for no reason but the clock.
+            pin_now = None
+            for ref in REFERENCES:
+                oa, ob = ref_pair(ev, p["odd_id"])
+                if oa and ob:
+                    pa, pb = E.implied(oa), E.implied(ob)
+                    if pa + pb > 0:
+                        pin_now = pa / (pa + pb)
+                    break
             peers.sort()
             consensus = peers[len(peers) // 2] if peers else None
             ff = odd.get("fairOdds")
@@ -217,7 +229,8 @@ def cmd_sources(a):
                 "pick": p,
                 "outcome": 1.0 if r["outcome"] == "win" else 0.0,
                 "event_id": eid, "league": p["league"], "books": len(peers),
-                "pinnacle": logged, "consensus": consensus, "sgo_fair": sgo,
+                "pinnacle": logged, "pinnacle_now": pin_now,
+                "consensus": consensus, "sgo_fair": sgo,
             })
 
     print(f"{len(rows)} scored, {missing} unavailable\n")
@@ -233,7 +246,7 @@ def cmd_sources(a):
     base = sum(r["outcome"] for r in rows) / len(rows)
     bb = sum((base - r["outcome"]) ** 2 for r in rows) / len(rows)
     print(f"  {'base rate':24s} {bb:.4f}   always guess {base*100:.1f}%")
-    for name in ("pinnacle", "consensus", "sgo_fair"):
+    for name in ("pinnacle", "pinnacle_now", "consensus", "sgo_fair"):
         b, n = brier(name)
         if b is not None:
             pairs = [r for r in rows if r.get(name) is not None]
@@ -250,7 +263,7 @@ def cmd_sources(a):
     for pk, rr in graded:
         picks_by[(pk["event_id"], pk["odd_id"], pk["venue"])] = (pk, rr)
 
-    for name in ("pinnacle", "consensus", "sgo_fair"):
+    for name in ("pinnacle", "pinnacle_now", "consensus", "sgo_fair"):
         kept, seen_bets = [], set()
         for r in rows:
             fp = r.get(name)
