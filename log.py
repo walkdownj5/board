@@ -33,7 +33,8 @@ PICKS = DATA / "picks.csv"
 RESULTS = DATA / "results.csv"
 
 PICK_COLS = ["logged_at","event_id","odd_id","league","matchup","player","market",
-             "side","line","venue","price","fair_prob","ev","mine","stake","ref"]
+             "side","line","venue","price","fair_prob","ev","mine","stake","ref",
+             "fair_power","fair_shin"]
 RESULT_COLS = ["event_id","odd_id","venue","settled_at","actual","outcome"]
 
 
@@ -104,7 +105,12 @@ def cmd_scan(args):
                    "venue": r["venue"], "price": r["price"],
                    "fair_prob": round(r["fair_p"], 5), "ev": round(r["ev"], 5),
                    "mine": 1 if r.get("mine") else 0, "stake": args.stake,
-                   "ref": r.get("ref", "")}
+                   "ref": r.get("ref", ""),
+                   # Shadow prices. The board bets fair_prob; these are here
+                   # so a forward test can score the methods on the same
+                   # plays without re-fetching anything.
+                   "fair_power": r.get("fair_power") if r.get("fair_power") is not None else "",
+                   "fair_shin": r.get("fair_shin") if r.get("fair_shin") is not None else ""}
             if pick_key(row) not in existing:
                 existing.add(pick_key(row))
                 fresh.append(row)

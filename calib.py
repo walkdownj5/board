@@ -157,14 +157,98 @@ def summarise(rows, label):
     return dict(n=n, hit=hit, claimed=claimed, roi=roi, se=se, pnl=pnl)
 
 
+def bootstrap_ci(rows, n=20000, seed=1):
+    """95% interval, resampling whole games rather than single plays.
+
+    Plays inside one game share a game script, a pace and a referee, so they
+    are nothing like independent. Treating them as independent made 507
+    plays across 7 events look like 507 observations and produced error bars
+    about seven times too tight."""
+    import random
+    rng = random.Random(seed)
+    byev = collections.defaultdict(list)
+    for r in rows:
+        byev[r["event_id"]].append(r)
+    units = list(byev.values())
+    if len(units) < 2:
+        return None, None
+    out = []
+    for _ in range(n):
+        flat = [r for _ in units for r in rng.choice(units)]
+        sk = sum(x["stake"] for x in flat)
+        if sk:
+            out.append(sum(x["net"] for x in flat) / sk * 100)
+    out.sort()
+    return out[int(.025 * len(out))], out[int(.975 * len(out))]
+
+
+def cmd_forward(a):
+    """Score the shadow prices logged on each pick. No refetch, no guessing
+    at what the odds were -- these are the numbers the scanner actually saw."""
+    picks, graded = L.load_graded()
+    cols = {"proportional": "fair_prob", "power": "fair_power", "shin": "fair_shin"}
+    rows = []
+    for p, r in graded:
+        stake = float(p["stake"])
+        net = (stake * L.profit(p["price"]) if r["outcome"] == "win"
+               else (-stake if r["outcome"] == "loss" else 0.0))
+        fair = {}
+        for name, col in cols.items():
+            v = p.get(col)
+            if v not in ("", None):
+                try:
+                    fair[name] = float(v)
+                except ValueError:
+                    pass
+        rows.append(dict(event_id=p["event_id"], stake=stake, net=net,
+                         won=1 if r["outcome"] == "win" else 0,
+                         price=p["price"], fair=fair))
+
+    have = [r for r in rows if len(r["fair"]) == 3]
+    events = {r["event_id"] for r in rows}
+    print(f"{len(rows)} settled plays across {len(events)} events")
+    print(f"{len(have)} carry all three shadow prices\n")
+    if len(events) < 15:
+        print(f"  NOTE: {len(events)} events is far too few to separate the")
+        print("  methods. The interval below is the honest one and it will be")
+        print("  wide until this has run across a few hundred games.\n")
+    if not have:
+        print("No shadow prices logged yet -- they start on the next scan.")
+        return 0
+
+    print(f"=== what each method would have bet (EV >= {a.min_ev}%) ===")
+    for name in cols:
+        keep = []
+        for r in have:
+            fp = r["fair"][name]
+            if (fp * (1 + L.profit(r["price"])) - 1) * 100 >= a.min_ev:
+                keep.append(r)
+        if not keep:
+            print(f"  {name:14s} would have bet nothing")
+            continue
+        sk = sum(x["stake"] for x in keep)
+        pnl = sum(x["net"] for x in keep)
+        hit = sum(x["won"] for x in keep) / len(keep) * 100
+        lo, hi = bootstrap_ci(keep)
+        ci = f"  95% CI {lo:+6.1f}% to {hi:+6.1f}%" if lo is not None else ""
+        print(f"  {name:14s} n={len(keep):4d}  hit {hit:5.1f}%  "
+              f"ROI {pnl/sk*100:+6.1f}%{ci}")
+
+    print("\n  A method only wins here once its interval clears the others.")
+    return 0
+
+
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["run"])
+    ap.add_argument("cmd", choices=["run", "forward"])
     ap.add_argument("--min-ev", type=float, default=2.0)
     ap.add_argument("--save")
     ap.add_argument("--key")
     a = ap.parse_args()
+
+    if a.cmd == "forward":
+        return cmd_forward(a)
 
     key = E.read_key(a.key)
     picks, graded = L.load_graded()

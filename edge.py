@@ -23,6 +23,7 @@ Standard library only.
 import argparse
 import glob
 import json
+import math
 import os
 import sqlite3
 import sys
@@ -83,10 +84,75 @@ def _f(x):
 
 
 def devig_pair(odds_a, odds_b):
-    """Two-sided devig. Returns the fair probability of side A."""
+    """Two-sided devig. Returns the fair probability of side A.
+
+    Proportional: assumes the book spread its vig evenly over both sides.
+    This is what the board prices on. It is also the method most likely to
+    carry a favourite-longshot bias, so devig_all() records the alternatives
+    alongside it on every pick and calib.py scores them against results."""
     pa, pb = implied(odds_a), implied(odds_b)
     total = pa + pb
     return pa / total if total > 0 else None
+
+
+def devig_power(odds_a, odds_b, tol=1e-10):
+    """Find k with pa^k + pb^k = 1, return pa^k.
+
+    Raising both sides to a power pulls the favourite up and the longshot
+    down, which is the direction a book's vig actually leans."""
+    pa, pb = implied(odds_a), implied(odds_b)
+    if not (0 < pa < 1 and 0 < pb < 1):
+        return None
+    lo, hi, k = 0.2, 6.0, 1.0
+    for _ in range(200):
+        k = (lo + hi) / 2
+        s = pa ** k + pb ** k
+        if abs(s - 1.0) < tol:
+            break
+        if s > 1.0:
+            lo = k
+        else:
+            hi = k
+    return pa ** k
+
+
+def devig_shin(odds_a, odds_b, tol=1e-12):
+    """Shin's method. Solves for the share of money the book treats as
+    informed, which is why it charges the longshot more."""
+    pa, pb = implied(odds_a), implied(odds_b)
+    s = pa + pb
+    if s <= 0 or not (0 < pa < 1 and 0 < pb < 1):
+        return None
+
+    def shin_p(p, z):
+        root = z * z + 4 * (1 - z) * p * p / s
+        return (math.sqrt(root) - z) / (2 * (1 - z)) if root >= 0 else None
+
+    lo, hi, z = 0.0, 0.99, 0.0
+    for _ in range(300):
+        z = (lo + hi) / 2
+        a, b = shin_p(pa, z), shin_p(pb, z)
+        if a is None or b is None:
+            return None
+        if abs(a + b - 1.0) < tol:
+            break
+        if a + b > 1.0:
+            lo = z
+        else:
+            hi = z
+    return shin_p(pa, z)
+
+
+def devig_all(odds_a, odds_b):
+    """Every method, for the shadow columns. Cheap: it is arithmetic."""
+    out = {}
+    for name, fn in (("proportional", devig_pair), ("power", devig_power),
+                     ("shin", devig_shin)):
+        try:
+            out[name] = fn(odds_a, odds_b)
+        except Exception:
+            out[name] = None
+    return out
 
 
 # ------------------------------------------------------------------ fetching
@@ -197,7 +263,7 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
             bump("priced by a target venue")
 
             # --- establish the fair probability -----------------------------
-            fair_p, ref_name, ref_line = None, None, None
+            fair_p, ref_name, ref_line, shadow = None, None, None, None
             for ref in REFERENCES:
                 rb = books.get(ref)
                 if not isinstance(rb, dict) or not rb.get("odds"):
@@ -213,6 +279,10 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                     if ref_line is None or opp_line is None or abs(ref_line - opp_line) < 1e-9:
                         fair_p = devig_pair(rb["odds"], opp_rb["odds"])
                         ref_name = f"{ref} (2-sided)"
+                        # Shadow only: the board still prices on
+                        # proportional. These ride along so a forward test
+                        # can score the methods without re-fetching odds.
+                        shadow = devig_all(rb["odds"], opp_rb["odds"])
                 if fair_p is None:
                     # Only one side of the reference exists, so there is no
                     # pair to devig. implied() on it would carry the full vig
@@ -299,6 +369,8 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                     "player_id": odd.get("playerID") or "",
                     "matchup": matchup,
                     "player": names.get(odd.get("playerID")) or odd.get("playerID") or "?",
+                    "fair_power": shadow.get("power") if shadow else None,
+                    "fair_shin": shadow.get("shin") if shadow else None,
                     "market": odd.get("statID", "?"), "side": odd.get("sideID", ""),
                     # The feed's own label. Authoritative: for NHL it is how we
                     # learned that statID "points" means goals, not points.
