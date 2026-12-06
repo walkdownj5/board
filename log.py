@@ -73,6 +73,10 @@ def pick_key(r):
 _SIM = None
 
 
+def _num(v, places=5):
+    return "" if v is None else round(float(v), places)
+
+
 def _model_prob(row, league=None):
     """Shadow only. Never gates a play -- see sim.py score for why."""
     global _SIM
@@ -157,7 +161,10 @@ def cmd_scan(args):
                    # The player's own distribution, logged before the game.
                    # Backtesting this needs a date cutoff or it reads the
                    # answer; logging it live cannot, which is the point.
-                   "model_prob": _model_prob(r, lg)}
+                   "model_prob": _model_prob(r, lg),
+                   "fair_consensus": _num(r.get("fair_consensus")),
+                   "fair_sgo": _num(r.get("fair_sgo")),
+                   "n_books": r.get("n_books", "")}
             if pick_key(row) not in existing:
                 existing.add(pick_key(row))
                 fresh.append(row)
