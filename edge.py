@@ -65,6 +65,18 @@ DFS_PLACEHOLDER = ["prizepicks", "underdog", "sleeper"]
 
 NOT_PLAYER = {"all", "home", "away", "side1", "side2"}
 
+# Game markets worth scanning. Moneyline, spread and total on the full game.
+# The exotics -- three-way, first-to-score, race-to -- are left out: they are
+# thin, priced loosely, and not what anyone is trying to bet.
+GAME_BET_TYPES = {"ml", "sp", "ou"}
+GAME_PERIODS = {"game", "reg"}
+# The score itself. firstToScore, largestLead and the rest are novelties.
+GAME_STATS = {"points"}
+
+# How many other books must price both sides before their median is used as
+# the reference. Below this it is not a consensus, it is a couple of quotes.
+MIN_CONSENSUS_BOOKS = 3
+
 
 def implied(odds):
     o = float(odds)
@@ -296,8 +308,36 @@ def _age_minutes(book):
     return (datetime.now(timezone.utc) - t).total_seconds() / 60
 
 
+def _side_name(teams, odd, matchup):
+    """Who the bet is on when it is not a player: a team, or the game."""
+    ent = str(odd.get("statEntityID", "")).lower()
+    if ent in ("home", "away"):
+        t = teams.get(ent) or {}
+        return ((t.get("names") or {}).get("short")
+                or (t.get("names") or {}).get("medium")
+                or ent.title())
+    return matchup or "Game"
+
+
+def classify(oid, odd):
+    """prop, game, or None for the exotics we do not want.
+
+    The board only ever scanned player props. Moneylines and totals are the
+    markets the reference book is actually sharp on, so leaving them out was
+    leaving out the part most likely to work."""
+    ent = str(odd.get("statEntityID", "")).lower()
+    if ent not in NOT_PLAYER:
+        return "prop"
+    bt = str(odd.get("betTypeID", "")).lower()
+    per = str(odd.get("periodID", "")).lower()
+    stat = str(odd.get("statID", "") or oid.split("-")[0]).lower()
+    if bt in GAME_BET_TYPES and per in GAME_PERIODS and stat in GAME_STATS:
+        return "game"
+    return None
+
+
 def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
-               require_sharp=True, prob_lo=0.25, prob_hi=0.75):
+               require_sharp=True, prob_lo=0.25, prob_hi=0.75, markets="both"):
     out = []
     F = funnel if funnel is not None else {}
     def bump(k, n=1):
@@ -316,9 +356,14 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
         for oid, odd in odds.items():
             if not isinstance(odd, dict):
                 continue
-            if str(odd.get("statEntityID", "")).lower() in NOT_PLAYER:
+            kind = classify(oid, odd)
+            if kind is None:
                 continue
-            bump("player props")
+            if markets == "props" and kind != "prop":
+                continue
+            if markets == "game" and kind != "game":
+                continue
+            bump("player props" if kind == "prop" else "game markets")
             if odd.get("cancelled") or odd.get("started"):
                 bump("dropped: started/cancelled")
                 continue
@@ -403,7 +448,9 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                 ref_name = "consensus"
                 ref_line = _f(odd.get("fairOverUnder") or odd.get("bookOverUnder"))
 
-            if not (prob_lo <= fair_p <= prob_hi):
+            # The band is applied per venue below, against the reference
+            # actually used. Here it only skips obvious waste.
+            if fair_p is not None and not (0.02 <= fair_p <= 0.98):
                 bump("dropped: longshot/lock, outside probability band")
                 continue
 
@@ -441,8 +488,35 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                         except (ValueError, TypeError):
                             pass
 
+                # The reference is the market, not one book. Pinnacle is
+                # sharp on sides and totals and thin on props, and on the
+                # settled plays its devigged price scored no better than
+                # guessing the base rate. The median of every OTHER book --
+                # leaving out the one being bet, since including it is what
+                # turns the best of thirty noisy quotes into an edge --
+                # beat it on Brier and on realised ROI. Pinnacle is still
+                # in the median, and still logged on its own.
+                peers = sorted(pp for bk, pp in
+                               _two_sided(odds, oid, v_line).items() if bk != v)
+                if len(peers) >= MIN_CONSENSUS_BOOKS:
+                    fair_use = peers[len(peers) // 2]
+                    ref_used = f"consensus of {len(peers)} books"
+                elif fair_p is not None:
+                    fair_use = fair_p
+                    ref_used = ref_name
+                else:
+                    bump("dropped: no reference")
+                    continue
+                # Props get the narrow band: a small error on a longshot
+                # swings the price hard. Moneylines and totals are liquid
+                # and well priced, and a -300 favourite at 75% is an
+                # ordinary bet, not a lock, so they get room.
+                lo, hi = (prob_lo, prob_hi) if kind == "prop" else (0.10, 0.90)
+                if not (lo <= fair_use <= hi):
+                    bump("dropped: outside the probability band")
+                    continue
                 try:
-                    ev_val = fair_p * profit_per_unit(price) - (1.0 - fair_p)
+                    ev_val = fair_use * profit_per_unit(price) - (1.0 - fair_use)
                 except (ValueError, TypeError, ZeroDivisionError):
                     continue
                 bump("priced, fresh, line-matched")
@@ -457,13 +531,15 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                     "event_id": ev.get("eventID"), "odd_id": oid,
                     "player_id": odd.get("playerID") or "",
                     "matchup": matchup,
-                    "player": names.get(odd.get("playerID")) or odd.get("playerID") or "?",
+                    "player": (names.get(odd.get("playerID"))
+                               or odd.get("playerID")
+                               or _side_name(teams, odd, matchup)),
                     "fair_power": shadow.get("power") if shadow else None,
                     "fair_shin": shadow.get("shin") if shadow else None,
                     # The edge under the least generous of the three devigs.
                     # A play that only clears on proportional is a play whose
                     # edge may be nothing but that method's longshot bias.
-                    "ev_worst": _worst_ev(fair_p, shadow, price),
+                    "ev_worst": _worst_ev(fair_use, shadow, price),
                     # Shadow pricing, logged live so a forward test cannot
                     # read the result the way a post-game refetch can.
                     # consensus: the median two-sided devig across every
@@ -484,9 +560,13 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                     "market_name": odd.get("marketName") or "",
                     "line": v_line, "venue": v, "price": str(price),
                     "mine": v in MINE,
-                    "fair_p": fair_p, "ref": ref_name,
+                    "fair_p": fair_use, "ref": ref_used,
+                    # Pinnacle on its own, kept so the two can keep being
+                    # compared now that it is no longer what we price on.
+                    "fair_pinnacle": fair_p,
                     "ref_price": (books.get((ref_name or "").split()[0], {})
                                   or {}).get("odds", ""),
+                    "kind": kind,
                     "ev": ev_val,
                 })
     out.sort(key=lambda r: -r["ev"])

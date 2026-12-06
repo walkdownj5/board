@@ -437,7 +437,27 @@ def implied(odds):
     return abs(o)/(abs(o)+100.0) if o<0 else 100.0/(o+100.0)
 
 
-def say(player, side, line, market, league=None):
+def bet_type_of(top):
+    """ml, sp or ou, read off the oddID: points-home-game-ml-home."""
+    bits = str(top.get("odd_id") or "").split("-")
+    return bits[-2] if len(bits) >= 2 else ""
+
+
+def say_game(player, side, line, bet_type):
+    """Phrase a moneyline, spread or total the way anyone would say it."""
+    s = str(side).lower()
+    if bet_type == "ml":
+        return "to win"
+    if bet_type == "sp":
+        return f"{line:+g}" if line is not None else "on the spread"
+    if line is None:
+        return s
+    return f"{'over' if s == 'over' else 'under'} {line:g} total points"
+
+
+def say(player, side, line, market, league=None, kind=None, bet_type=None):
+    if kind == "game":
+        return say_game(player, side, line, bet_type)
     lgk = str(league or "").upper()
     s = str(side).lower()
     if line is None or abs(line - 0.5) < 1e-9:
@@ -748,7 +768,7 @@ body.hasslip{padding-bottom:300px}
         p.append(f"""<div class="hero" data-elite="{elite}" data-mine="{mine}" data-books="{html.escape(books)}"
    data-lg="{html.escape(top.get('league','') or '')}">
   <div class="nm">{html.escape(pl)}</div>
-  <div class="bet">{html.escape(say(pl,sd,ln,mk,lg))}</div>
+  <div class="bet">{html.escape(say(pl,sd,ln,mk,lg,top.get('kind'),bet_type_of(top)))}</div>
   <div class="gm">{html.escape(SPORT.get(top.get('league',''),top.get('league','')))}
     &middot; {html.escape(top.get('matchup',''))}
     &middot; {len(offers)} book{'s' if len(offers)!=1 else ''}</div>
@@ -823,12 +843,12 @@ body.hasslip{padding-bottom:300px}
    data-books="{html.escape(books)}" data-lg="{html.escape(lg)}"
    data-elite="{'1' if is_elite(top, offers) else '0'}"
    data-fair="{top['fair_p']:.5f}" data-px="{html.escape(str(top['price']))}"
-   data-nm="{html.escape(pl)} {html.escape(say(pl,sd,ln,mk,lg))}"
+   data-nm="{html.escape(pl)} {html.escape(say(pl,sd,ln,mk,lg,top.get('kind'),bet_type_of(top)))}"
    onclick="pop('{rid}')">
   <div><span class="gr gr{gcls}">{gl}</span></div>
   <div class="e num">+{ev:.1f}%</div>
   <div class="t"><div class="t1">{html.escape(pl)} &middot;
-     {html.escape(say(pl,sd,ln,mk,lg))}</div>
+     {html.escape(say(pl,sd,ln,mk,lg,top.get('kind'),bet_type_of(top)))}</div>
     <div class="t2">{html.escape(top.get('matchup',''))} &middot; fair
       {top['fair_p']*100:.1f}% &middot; {len(offers)} book{'s' if len(offers)!=1 else ''}</div></div>
   <div class="r"><div class="pp num">{html.escape(str(top['price']))}</div>
@@ -838,7 +858,7 @@ body.hasslip{padding-bottom:300px}
   <div class="gwhy">Grade {gl} &mdash; {html.escape(gw)}</div>
   {ladder(offers, top['fair_p'])}
   <button class="addbtn" onclick="event.stopPropagation();addLeg(this)"
-    data-fair="{top['fair_p']:.5f}" data-nm="{html.escape(pl)} {html.escape(say(pl,sd,ln,mk,lg))}"
+    data-fair="{top['fair_p']:.5f}" data-nm="{html.escape(pl)} {html.escape(say(pl,sd,ln,mk,lg,top.get('kind'),bet_type_of(top)))}"
     >+ add to slip</button>
   {form_block(top, mk, sd, ln)}""")
             if len(offers)>1:
