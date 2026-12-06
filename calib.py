@@ -140,6 +140,118 @@ def ref_pair(ev, odd_id):
     return None, None
 
 
+def all_book_pairs(ev, odd_id, exclude=None):
+    """Every book that prices both sides, devigged. The reference is one
+    opinion; thirty books are a market."""
+    odds = ev.get("odds") or {}
+    other = opposite(odd_id)
+    if not other:
+        return []
+    a_books = (odds.get(odd_id) or {}).get("byBookmaker") or {}
+    b_books = (odds.get(other) or {}).get("byBookmaker") or {}
+    out = []
+    for book, a in a_books.items():
+        if exclude and book == exclude:
+            continue
+        b = b_books.get(book)
+        if not (isinstance(a, dict) and isinstance(b, dict)):
+            continue
+        if not (a.get("odds") and b.get("odds")):
+            continue
+        la, lb = a.get("overUnder"), b.get("overUnder")
+        if la and lb and str(la) != str(lb):
+            continue
+        pa, pb = E.implied(a["odds"]), E.implied(b["odds"])
+        t = pa + pb
+        if t > 0:
+            out.append(pa / t)
+    return out
+
+
+def cmd_sources(a):
+    """Score the ways of pricing a bet against what actually happened.
+
+    The question is not which devig formula is right. It is whether beating
+    one reference book means anything when you picked the best of thirty
+    quotes -- selecting the most generous of many noisy prices finds upward
+    noise whether or not there is an edge in it."""
+    key = E.read_key(a.key)
+    picks, graded = L.load_graded()
+    by_event = collections.defaultdict(list)
+    for p, r in graded:
+        if r["outcome"] in ("win", "loss"):
+            by_event[p["event_id"]].append((p, r))
+
+    rows, missing = [], 0
+    for eid, items in by_event.items():
+        try:
+            payload = E.api(key, eventID=eid)
+        except RuntimeError as e:
+            print(f"  {eid}: {e}", file=sys.stderr)
+            missing += len(items)
+            continue
+        evs = payload.get("data") or []
+        if not evs:
+            missing += len(items)
+            continue
+        ev = evs[0]
+        odds = ev.get("odds") or {}
+        for p, r in items:
+            odd = odds.get(p["odd_id"]) or {}
+            logged = None
+            try:
+                logged = float(p["fair_prob"])
+            except (TypeError, ValueError):
+                pass
+            # consensus of every other book, leaving out the one we bet
+            peers = all_book_pairs(ev, p["odd_id"], exclude=p["venue"])
+            peers.sort()
+            consensus = peers[len(peers) // 2] if peers else None
+            ff = odd.get("fairOdds")
+            sgo = E.implied(ff) if ff else None
+            rows.append({
+                "outcome": 1.0 if r["outcome"] == "win" else 0.0,
+                "event_id": eid, "league": p["league"], "books": len(peers),
+                "pinnacle": logged, "consensus": consensus, "sgo_fair": sgo,
+            })
+
+    print(f"{len(rows)} scored, {missing} unavailable\n")
+    if not rows:
+        return 1
+
+    def brier(name):
+        pairs = [(r[name], r["outcome"]) for r in rows if r.get(name) is not None]
+        if not pairs:
+            return None, 0
+        return sum((p - o) ** 2 for p, o in pairs) / len(pairs), len(pairs)
+
+    base = sum(r["outcome"] for r in rows) / len(rows)
+    bb = sum((base - r["outcome"]) ** 2 for r in rows) / len(rows)
+    print(f"  {'base rate':24s} {bb:.4f}   always guess {base*100:.1f}%")
+    for name in ("pinnacle", "consensus", "sgo_fair"):
+        b, n = brier(name)
+        if b is not None:
+            pairs = [r for r in rows if r.get(name) is not None]
+            claim = sum(r[name] for r in pairs) / len(pairs)
+            hit = sum(r["outcome"] for r in pairs) / len(pairs)
+            print(f"  {name:24s} {b:.4f}   n={n:4d}  claimed "
+                  f"{claim*100:4.1f}%  hit {hit*100:4.1f}%")
+
+    print("\n  by how many books quoted both sides:")
+    for lo, hi in ((0, 3), (3, 8), (8, 15), (15, 99)):
+        sub = [r for r in rows if lo <= r["books"] < hi
+               and r["pinnacle"] is not None]
+        if len(sub) < 20:
+            continue
+        bp = sum((r["pinnacle"] - r["outcome"]) ** 2 for r in sub) / len(sub)
+        cl = sum(r["pinnacle"] for r in sub) / len(sub)
+        hitr = sum(r["outcome"] for r in sub) / len(sub)
+        print(f"    {lo}-{hi if hi < 99 else '+'} books  n={len(sub):4d}  "
+              f"pinnacle claimed {cl*100:4.1f}%  hit {hitr*100:4.1f}%  "
+              f"Brier {bp:.4f}")
+    return 0
+
+
 def summarise(rows, label):
     if not rows:
         print(f"{label:30s} nothing to score")
@@ -241,7 +353,7 @@ def cmd_forward(a):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
                                  formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["run", "forward"])
+    ap.add_argument("cmd", choices=["run", "forward", "sources"])
     ap.add_argument("--min-ev", type=float, default=2.0)
     ap.add_argument("--save")
     ap.add_argument("--key")
@@ -249,6 +361,8 @@ def main():
 
     if a.cmd == "forward":
         return cmd_forward(a)
+    if a.cmd == "sources":
+        return cmd_sources(a)
 
     key = E.read_key(a.key)
     picks, graded = L.load_graded()

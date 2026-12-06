@@ -27,3 +27,9 @@ jobs:
         env:
           SGO_KEY: ${{ secrets.SGO_KEY }}
         run: python3 calib.py run --min-ev "${{ inputs.min_ev }}"
+
+      - name: Score the pricing sources against the outcomes
+        if: always()
+        env:
+          SGO_KEY: ${{ secrets.SGO_KEY }}
+        run: python3 calib.py sources
