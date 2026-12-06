@@ -267,6 +267,24 @@ def cmd_scan(args, quiet=False):
     return len(windows)
 
 
+def _push(args):
+    """Hand off to notify.py. Never allowed to break the watch loop."""
+    try:
+        import importlib.util
+        spec = importlib.util.spec_from_file_location(
+            "notify", Path(__file__).parent / "notify.py")
+        m = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(m)
+        sys.argv = ["notify", "send", "--min-ev", str(args.push_min_ev)]
+        if args.push_mine_only:
+            sys.argv.append("--mine-only")
+        m.main()
+    except SystemExit:
+        pass
+    except Exception as e:
+        print(f"  push: {type(e).__name__}: {e}", file=sys.stderr)
+
+
 def cmd_watch(args):
     """Poll in one process instead of once per scheduled run.
 
@@ -284,6 +302,10 @@ def cmd_watch(args):
         try:
             n = cmd_scan(args, quiet=True)
             found += n
+            # Push inside the loop, not at the end of the job. A window that
+            # lives ten minutes is no use announced fifty minutes later.
+            if n and args.push:
+                _push(args)
         except Exception as e:
             print(f"  round {rounds}: {type(e).__name__}: {e}", file=sys.stderr)
         left = deadline - time.time()
@@ -366,6 +388,10 @@ def main():
                     help="how long `watch` keeps polling (default 50)")
     ap.add_argument("--every", type=float, default=75,
                     help="seconds between polls while watching (default 75)")
+    ap.add_argument("--push", action="store_true",
+                    help="push findings to your phone as they are found")
+    ap.add_argument("--push-min-ev", type=float, default=3.0)
+    ap.add_argument("--push-mine-only", action="store_true")
     a = ap.parse_args()
     if a.cmd == "watch":
         return cmd_watch(a)

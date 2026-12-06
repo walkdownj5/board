@@ -24,6 +24,10 @@ on:
         description: 'Seconds between polls'
         required: false
         default: '75'
+      min_ev:
+        description: 'Only push edges at least this big (percent)'
+        required: false
+        default: '3'
 
 permissions:
   contents: write
@@ -45,13 +49,18 @@ jobs:
       - name: Watch
         env:
           SGO_KEY: ${{ secrets.SGO_KEY }}
+          # Set either or both as repo secrets to get pushes. With neither,
+          # the watcher still works and simply says it has nowhere to push.
+          NTFY_TOPIC: ${{ secrets.NTFY_TOPIC }}
+          WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
         run: |
           python3 move.py watch \
             --leagues NFL,NBA,NHL,NCAAF,NCAAB \
             --minutes "${{ inputs.minutes || '50' }}" \
             --every "${{ inputs.every || '75' }}" \
             --max-events 12 \
-            --stake 10
+            --stake 10 \
+            --push --push-min-ev "${{ inputs.min_ev || '3' }}"
 
       - name: Commit what it caught
         if: always()
