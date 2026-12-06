@@ -143,8 +143,12 @@ def devig_shin(odds_a, odds_b, tol=1e-12):
     return shin_p(pa, z)
 
 
-def _two_sided(odds, odd_id):
-    """Every book pricing both sides of this market, devigged."""
+def _two_sided(odds, odd_id, line=None):
+    """Every book pricing both sides of this market, devigged.
+
+    `line` matters: a book quoting the same market at 22.5 agrees with
+    itself and still says nothing about a bet at 24.5. Without this the
+    consensus quietly mixes different bets together."""
     other = None
     for a, b in (("-over", "-under"), ("-under", "-over"),
                  ("-yes", "-no"), ("-no", "-yes")):
@@ -162,8 +166,13 @@ def _two_sided(odds, odd_id):
             continue
         if not (a.get("odds") and b.get("odds")):
             continue
-        la, lb = a.get("overUnder"), b.get("overUnder")
-        if la and lb and str(la) != str(lb):
+        la, lb = _f(a.get("overUnder") or a.get("spread")), _f(b.get("overUnder") or b.get("spread"))
+        if la is not None and lb is not None and abs(la - lb) > 1e-9:
+            continue
+        if line is not None:
+            if la is None or abs(la - line) > 1e-9:
+                continue
+        elif la is not None:
             continue
         pa, pb = implied(a["odds"]), implied(b["odds"])
         if pa + pb > 0:
@@ -171,17 +180,17 @@ def _two_sided(odds, odd_id):
     return out
 
 
-def _consensus(odds, odd_id, odd, exclude=None):
+def _consensus(odds, odd_id, odd, exclude=None, line=None):
     """Median of the other books. Leaving out the one being bet matters:
     including it is what turns the best of thirty noisy quotes into an
     apparent edge."""
-    vals = sorted(v for b, v in _two_sided(odds, odd_id).items()
+    vals = sorted(v for b, v in _two_sided(odds, odd_id, line).items()
                   if b != exclude)
     return vals[len(vals) // 2] if vals else None
 
 
-def _book_count(odds, odd_id):
-    return len(_two_sided(odds, odd_id))
+def _book_count(odds, odd_id, line=None):
+    return len(_two_sided(odds, odd_id, line))
 
 
 def _worst_ev(fair_p, shadow, price):
@@ -436,10 +445,10 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                     # consensus: the median two-sided devig across every
                     # other book, which is less noisy than any one of them.
                     # sgo_fair: the feed's own cross-book fair price.
-                    "fair_consensus": _consensus(odds, oid, odd, v),
+                    "fair_consensus": _consensus(odds, oid, odd, v, v_line),
                     "fair_sgo": (implied(odd["fairOdds"])
                                  if odd.get("fairOdds") else None),
-                    "n_books": _book_count(odds, oid),
+                    "n_books": _book_count(odds, oid, v_line),
                     "market": odd.get("statID", "?"), "side": odd.get("sideID", ""),
                     # The feed's own label. Authoritative: for NHL it is how we
                     # learned that statID "points" means goals, not points.

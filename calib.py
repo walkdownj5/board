@@ -140,7 +140,7 @@ def ref_pair(ev, odd_id):
     return None, None
 
 
-def all_book_pairs(ev, odd_id, exclude=None):
+def all_book_pairs(ev, odd_id, exclude=None, line=None):
     """Every book that prices both sides, devigged. The reference is one
     opinion; thirty books are a market."""
     odds = ev.get("odds") or {}
@@ -160,6 +160,9 @@ def all_book_pairs(ev, odd_id, exclude=None):
             continue
         la, lb = a.get("overUnder"), b.get("overUnder")
         if la and lb and str(la) != str(lb):
+            continue
+        # A book quoting 22.5 says nothing about a bet at 24.5.
+        if line not in (None, "") and str(la or "") != str(line):
             continue
         pa, pb = E.implied(a["odds"]), E.implied(b["odds"])
         t = pa + pb
@@ -204,7 +207,8 @@ def cmd_sources(a):
             except (TypeError, ValueError):
                 pass
             # consensus of every other book, leaving out the one we bet
-            peers = all_book_pairs(ev, p["odd_id"], exclude=p["venue"])
+            peers = all_book_pairs(ev, p["odd_id"], exclude=p["venue"],
+                                   line=p.get("line") or None)
             peers.sort()
             consensus = peers[len(peers) // 2] if peers else None
             ff = odd.get("fairOdds")
