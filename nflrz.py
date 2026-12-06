@@ -44,10 +44,17 @@ RED_ZONE = 20.0
 GOAL_LINE = 5.0
 
 OUT_COLS = ["date", "game_id", "season", "week", "player_id", "player",
-            "team", "opp", "home",
+            "position", "slot", "team", "opp", "home",
             "rz_targets", "rz_carries", "rz_touches", "rz_tds",
             "gl_targets", "gl_carries", "gl_touches", "gl_tds",
-            "tm_rz_plays", "rz_share"]
+            "of_touches", "tm_rz_plays", "tm_of_plays",
+            "rz_share", "of_share"]
+
+# Touchdowns a defence gives up, split by who scored them. This is step one
+# of the research path: find the position group a defence cannot cover, then
+# look for the player who owns that role.
+DEF_COLS = ["season", "defense", "slot", "tds_allowed", "games",
+            "per_game", "rank", "of_teams"]
 
 
 def fetch(url, dest):
@@ -66,15 +73,43 @@ def fetch(url, dest):
 
 
 def name_map():
-    """gsis id -> the player's full name, since play-by-play abbreviates."""
+    """gsis id -> (full name, position). Play-by-play abbreviates names and
+    carries no position at all."""
     p = fetch(PLAYERS, CACHE / "players.csv")
-    out = {}
+    names, pos = {}, {}
     with open(p, newline="", encoding="utf-8", errors="replace") as fh:
         for row in csv.DictReader(fh):
             gid = (row.get("gsis_id") or "").strip()
+            if not gid:
+                continue
             nm = (row.get("display_name") or "").strip()
-            if gid and nm:
-                out[gid] = nm
+            if nm:
+                names[gid] = nm
+            pp = (row.get("position") or "").strip().upper()
+            if pp:
+                pos[gid] = "SAF" if pp in ("FS", "SS") else pp
+    return names, pos
+
+
+# A defence is beaten by a role, not by a name: WR1 is whoever leads that
+# team in targets, and he is a different player on every roster.
+SLOT_POS = {"WR": 3, "TE": 2, "RB": 2}
+
+
+def depth_slots(season_use):
+    """(season, team, pid) usage -> that player's slot, e.g. WR1, RB2.
+
+    Ranked on the volume that defines the role: targets for receivers,
+    carries for backs."""
+    by_group = defaultdict(list)
+    for (season, team, pid), (pos, vol) in season_use.items():
+        if pos in SLOT_POS:
+            by_group[(season, team, pos)].append((vol, pid))
+    out = {}
+    for (season, team, pos), players in by_group.items():
+        players.sort(key=lambda x: (-x[0], x[1]))
+        for i, (_, pid) in enumerate(players[: SLOT_POS[pos]], start=1):
+            out[(season, team, pid)] = f"{pos}{i}"
     return out
 
 
@@ -86,10 +121,14 @@ def _f(v, default=None):
 
 
 def build(seasons):
-    names = name_map()
-    rows = {}            # (game_id, player_id) -> counters
-    team_rz = defaultdict(int)   # (game_id, team) -> red zone plays
-    meta = {}            # game_id -> (date, season, week, home, away)
+    names, positions = name_map()
+    rows = {}                      # (game_id, pid) -> counters
+    team_rz = defaultdict(int)     # (game_id, team) -> red zone plays
+    team_of = defaultdict(int)     # (game_id, team) -> plays outside the 20
+    season_use = {}                # (season, team, pid) -> (pos, volume)
+    tds = []                       # (season, defteam, pid)
+    def_games = defaultdict(set)   # (season, defteam) -> game ids
+    meta = {}
 
     for season in seasons:
         src = fetch(PBP.format(season=season), CACHE / f"pbp_{season}.csv.gz")
@@ -99,80 +138,131 @@ def build(seasons):
             for play in csv.DictReader(fh):
                 yl = _f(play.get("yardline_100"))
                 off, dfn = play.get("posteam"), play.get("defteam")
-                gid = play.get("game_id")
+                gid, sn = play.get("game_id"), str(play.get("season") or season)
                 if not (gid and off and dfn) or yl is None:
                     continue
                 if gid not in meta:
-                    meta[gid] = (str(play.get("game_date") or "")[:10],
-                                 play.get("season"), play.get("week"),
-                                 play.get("home_team"), play.get("away_team"))
+                    meta[gid] = (str(play.get("game_date") or "")[:10], sn,
+                                 play.get("week"), play.get("home_team"),
+                                 play.get("away_team"))
+                def_games[(sn, dfn)].add(gid)
 
                 rush = _f(play.get("rush_attempt"), 0) == 1
                 pas = _f(play.get("pass_attempt"), 0) == 1
                 if not (rush or pas):
                     continue
-                in_rz = yl <= RED_ZONE
-                in_gl = yl <= GOAL_LINE or _f(play.get("goal_to_go"), 0) == 1
-                if not in_rz:
-                    continue
-                team_rz[(gid, off)] += 1
-
                 pid = ((play.get("rusher_player_id") if rush
                         else play.get("receiver_player_id")) or "").strip()
+
+                in_rz = yl <= RED_ZONE
+                in_gl = yl <= GOAL_LINE or _f(play.get("goal_to_go"), 0) == 1
+                if in_rz:
+                    team_rz[(gid, off)] += 1
+                else:
+                    team_of[(gid, off)] += 1
+
+                if (_f(play.get("touchdown"), 0) == 1
+                        and (play.get("td_player_id") or "").strip()):
+                    tds.append((sn, dfn, play["td_player_id"].strip()))
+
                 if not pid:
                     continue
+                # season volume, for working out who is WR1 on this team
+                pos = positions.get(pid, "")
+                k = (sn, off, pid)
+                prev = season_use.get(k, (pos, 0))
+                season_use[k] = (pos, prev[1] + 1)
+
                 key = (gid, pid)
                 r = rows.get(key)
                 if r is None:
                     r = rows[key] = dict.fromkeys(
-                        ["rz_targets", "rz_carries", "rz_tds",
-                         "gl_targets", "gl_carries", "gl_tds"], 0)
-                    r["team"], r["opp"] = off, dfn
-                if rush:
-                    r["rz_carries"] += 1
-                    if in_gl:
-                        r["gl_carries"] += 1
+                        ["rz_targets", "rz_carries", "rz_tds", "gl_targets",
+                         "gl_carries", "gl_tds", "of_touches"], 0)
+                    r["team"], r["opp"], r["season"] = off, dfn, sn
+                if not in_rz:
+                    r["of_touches"] += 1
                 else:
-                    r["rz_targets"] += 1
-                    if in_gl:
-                        r["gl_targets"] += 1
-                if (_f(play.get("touchdown"), 0) == 1
-                        and (play.get("td_player_id") or "").strip() == pid):
-                    r["rz_tds"] += 1
-                    if in_gl:
-                        r["gl_tds"] += 1
+                    if rush:
+                        r["rz_carries"] += 1
+                        if in_gl:
+                            r["gl_carries"] += 1
+                    else:
+                        r["rz_targets"] += 1
+                        if in_gl:
+                            r["gl_targets"] += 1
+                    if (_f(play.get("touchdown"), 0) == 1
+                            and (play.get("td_player_id") or "").strip() == pid):
+                        r["rz_tds"] += 1
+                        if in_gl:
+                            r["gl_tds"] += 1
+
+    slots = depth_slots(season_use)
 
     out = []
     for (gid, pid), r in rows.items():
-        date, season, week, home, away = meta.get(gid, ("", "", "", "", ""))
-        tm = team_rz.get((gid, r["team"]), 0)
+        date, sn, week, home, away = meta.get(gid, ("", "", "", "", ""))
+        tm_rz = team_rz.get((gid, r["team"]), 0)
+        tm_of = team_of.get((gid, r["team"]), 0)
         touches = r["rz_targets"] + r["rz_carries"]
         out.append({
-            "date": date, "game_id": gid, "season": season, "week": week,
+            "date": date, "game_id": gid, "season": sn, "week": week,
             "player_id": pid, "player": names.get(pid, pid),
+            "position": positions.get(pid, ""),
+            "slot": slots.get((r["season"], r["team"], pid), ""),
             "team": r["team"], "opp": r["opp"],
             "home": 1 if r["team"] == home else 0,
             "rz_targets": r["rz_targets"], "rz_carries": r["rz_carries"],
             "rz_touches": touches, "rz_tds": r["rz_tds"],
             "gl_targets": r["gl_targets"], "gl_carries": r["gl_carries"],
             "gl_touches": r["gl_targets"] + r["gl_carries"],
-            "gl_tds": r["gl_tds"], "tm_rz_plays": tm,
-            "rz_share": round(touches / tm, 3) if tm else "",
+            "gl_tds": r["gl_tds"], "of_touches": r["of_touches"],
+            "tm_rz_plays": tm_rz, "tm_of_plays": tm_of,
+            "rz_share": round(touches / tm_rz, 3) if tm_rz else "",
+            "of_share": round(r["of_touches"] / tm_of, 3) if tm_of else "",
         })
     out.sort(key=lambda r: (r["date"], r["game_id"], -r["rz_touches"]))
-    return out
+
+    # --- what each defence gives up, by the role that scored on it
+    allowed = defaultdict(int)
+    for sn, dfn, pid in tds:
+        # a scorer's slot is defined on his own team, so find it
+        slot = next((slots[(s2, t2, p2)] for (s2, t2, p2) in [k for k in
+                     slots if k[2] == pid and k[0] == sn]), None)
+        if slot:
+            allowed[(sn, dfn, slot)] += 1
+    defrows = []
+    by_slot = defaultdict(list)
+    for (sn, dfn, slot), n in allowed.items():
+        g = len(def_games.get((sn, dfn), ())) or 1
+        by_slot[(sn, slot)].append((n / g, dfn, n, g))
+    for (sn, slot), items in by_slot.items():
+        items.sort(key=lambda x: (-x[0], x[1]))
+        for i, (per, dfn, n, g) in enumerate(items, start=1):
+            defrows.append({"season": sn, "defense": dfn, "slot": slot,
+                            "tds_allowed": n, "games": g,
+                            "per_game": round(per, 3), "rank": i,
+                            "of_teams": len(items)})
+    defrows.sort(key=lambda r: (r["season"], r["slot"], r["rank"]))
+    return out, defrows
 
 
-def save(rows):
-    LOGS.mkdir(parents=True, exist_ok=True)
-    path = LOGS / "NFL_rz.csv.gz"
+def _write(path, cols, rows):
     buf = io.StringIO()
-    w = csv.DictWriter(buf, fieldnames=OUT_COLS, extrasaction="ignore")
+    w = csv.DictWriter(buf, fieldnames=cols, extrasaction="ignore")
     w.writeheader()
     for r in rows:
         w.writerow(r)
     with gzip.open(path, "wt", newline="", encoding="utf-8") as fh:
         fh.write(buf.getvalue())
+    return path
+
+
+def save(rows, defrows=None):
+    LOGS.mkdir(parents=True, exist_ok=True)
+    path = _write(LOGS / "NFL_rz.csv.gz", OUT_COLS, rows)
+    if defrows:
+        _write(LOGS / "NFL_def.csv.gz", DEF_COLS, defrows)
     return path
 
 
@@ -211,6 +301,45 @@ def index():
     return _INDEX
 
 
+_DEF = None
+
+
+def defense():
+    """(season, defense, slot) -> how it ranks against that role."""
+    global _DEF
+    if _DEF is None:
+        path = LOGS / "NFL_def.csv.gz"
+        out = {}
+        if path.exists():
+            with gzip.open(path, "rt", newline="", encoding="utf-8") as fh:
+                for r in csv.DictReader(fh):
+                    out[(r["season"], r["defense"], r["slot"])] = r
+        _DEF = out
+    return _DEF
+
+
+def matchup(opp, slot, season=None):
+    """Where this defence ranks against the role the player plays.
+
+    Rank 1 is the softest: the defence giving up the most touchdowns a game
+    to that slot. This is step one of the research path, turned into one
+    number so the board can flag it without anyone going looking."""
+    if not (opp and slot):
+        return None
+    d = defense()
+    if season is None:
+        seasons = sorted({k[0] for k in d}, reverse=True)
+        season = seasons[0] if seasons else None
+    r = d.get((str(season), opp, slot))
+    if not r:
+        return None
+    return {"slot": slot, "opp": opp, "rank": int(r["rank"]),
+            "of_teams": int(r["of_teams"]),
+            "per_game": float(r["per_game"]),
+            "tds": int(r["tds_allowed"]),
+            "soft": int(r["rank"]) <= max(5, int(r["of_teams"]) // 4)}
+
+
 def usage(player, last=6, opp=None):
     """Red zone workload over recent games. None if we have nothing."""
     games = index().get(_norm(player))
@@ -235,6 +364,18 @@ def usage(player, last=6, opp=None):
     }
     shares = [num(r, "rz_share") for r in tail if r.get("rz_share") not in ("", None)]
     out["rz_share"] = round(sum(shares) / len(shares), 3) if shares else None
+    # The same player's share of the work outside the twenty. When these two
+    # diverge you are looking at a committee: the back who carries between
+    # the twenties is often not the one who gets it on the goal line.
+    of = [num(r, "of_share") for r in tail if r.get("of_share") not in ("", None)]
+    out["of_share"] = round(sum(of) / len(of), 3) if of else None
+    out["slot"] = next((r.get("slot") for r in reversed(tail) if r.get("slot")), "")
+    out["position"] = next((r.get("position") for r in reversed(tail)
+                            if r.get("position")), "")
+    out["team"] = tail[-1].get("team", "")
+    if opp and out["slot"]:
+        season = tail[-1].get("season")
+        out["matchup"] = matchup(opp, out["slot"], season)
     if opp:
         vs = [r for r in games if r.get("opp") == opp]
         if vs:
@@ -257,10 +398,13 @@ def main():
 
     if a.cmd == "build":
         seasons = [x.strip() for x in a.seasons.split(",") if x.strip()]
-        rows = build(seasons)
-        path = save(rows)
+        rows, defrows = build(seasons)
+        path = save(rows, defrows)
         games = len({r["game_id"] for r in rows})
-        print(f"{len(rows)} player-games across {games} games -> {path}")
+        slotted = sum(1 for r in rows if r["slot"])
+        print(f"{len(rows)} player-games across {games} games "
+              f"({slotted} in a depth slot) -> {path}")
+        print(f"{len(defrows)} defence-slot rows -> {LOGS / 'NFL_def.csv.gz'}")
     else:
         want = a.player.lower()
         mine = [r for r in load() if want in r["player"].lower()]

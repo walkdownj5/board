@@ -64,33 +64,6 @@ RZ_MARKETS = ("touchdowns", "firstTouchdown", "lastTouchdown",
               "rushing_attempts", "rushing_yards")
 
 
-def redzone_note(top, mk):
-    """One line of red zone usage, for NFL skill-position props."""
-    if NFLRZ is None or (top.get("league") or "").upper() != "NFL":
-        return ""
-    if mk not in RZ_MARKETS:
-        return ""
-    away, home_t = _matchup_sides(top.get("matchup"))
-    mine = STATS.team_of("NFL").get(top.get("player_id", ""), "") if STATS else ""
-    opp = (away if mine == home_t else home_t) if mine in (away, home_t) else None
-    try:
-        u = NFLRZ.usage(top.get("player") or "", last=6, opp=opp)
-    except Exception:
-        return ""
-    if not u or not u.get("games"):
-        return ""
-    plural = "" if u["rz_touches"] == 1 else "es"
-    bits = [f'{u["rz_touches"]:g} red zone touch{plural} a game']
-    if u.get("rz_share"):
-        bits.append(f'{u["rz_share"]*100:.0f}% of the team\'s')
-    if u.get("gl_touches"):
-        bits.append(f'{u["gl_touches"]:g} inside the 5')
-    bits.append(f'scored in {u["scored_in"]} of {u["games"]}')
-    if u.get("vs_opp_games"):
-        bits.append(f'{u["vs_opp_touches"]:g} vs this defence')
-    return f'<div class="fn rz">{" &middot; ".join(bits)}</div>' 
-
-
 def _matchup_sides(m):
     """'BOS @ DET' -> ('BOS', 'DET'). Away first, as the API writes it."""
     bits = [x.strip() for x in str(m or "").split("@")]
@@ -142,6 +115,53 @@ def _statname(stat):
         words = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", chunk.replace("_", " "))
         parts.append(STAT_WORDS.get(chunk, words.lower()))
     return " + ".join(parts)
+
+
+def redzone_note(top, mk):
+    """The research path in one line: which role the player is, how the
+    defence handles that role, and how much of the red zone work is his."""
+    if NFLRZ is None or (top.get("league") or "").upper() != "NFL":
+        return ""
+    if mk not in RZ_MARKETS:
+        return ""
+    away, home_t = _matchup_sides(top.get("matchup"))
+    mine = STATS.team_of("NFL").get(top.get("player_id", ""), "") if STATS else ""
+    opp = (away if mine == home_t else home_t) if mine in (away, home_t) else None
+    try:
+        u = NFLRZ.usage(top.get("player") or "", last=6, opp=opp)
+    except Exception:
+        return ""
+    if not u or not u.get("games"):
+        return ""
+
+    out = []
+    m = u.get("matchup")
+    if m:
+        # Step one of the path: find the role a defence cannot cover.
+        cls = " soft" if m["soft"] else ""
+        out.append(
+            f'<div class="fn rz{cls}">{html.escape(m["opp"])} allows the '
+            f'{_ordinal(m["rank"])}-most touchdowns to {html.escape(m["slot"])}s '
+            f'({m["per_game"]:.2f} a game, {m["tds"]} in all)'
+            f'{" &mdash; soft spot" if m["soft"] else ""}</div>')
+
+    plural = "" if u["rz_touches"] == 1 else "es"
+    bits = []
+    if u.get("slot"):
+        bits.append(html.escape(u["slot"]))
+    bits.append(f'{u["rz_touches"]:g} red zone touch{plural} a game')
+    if u.get("rz_share"):
+        share = f'{u["rz_share"]*100:.0f}% of the team\'s'
+        # A back can own the carries between the twenties and lose them at
+        # the goal line. Showing both is the point.
+        if u.get("of_share"):
+            share += f' ({u["of_share"]*100:.0f}% between the 20s)'
+        bits.append(share)
+    if u.get("gl_touches"):
+        bits.append(f'{u["gl_touches"]:g} inside the 5')
+    bits.append(f'scored in {u["scored_in"]} of {u["games"]}')
+    out.append(f'<div class="fn rz">{" &middot; ".join(bits)}</div>')
+    return "".join(out)
 
 
 def _hitcls(hit):
@@ -244,6 +264,8 @@ body{background:var(--ink);color:var(--bone);
 .form .fc .h.hot{color:var(--lime)} .form .fc .h.cold{color:var(--rose)}
 .form .fn{color:var(--slate);font-size:11.5px;margin-top:7px;line-height:1.5}
 .form .fn.rz{color:var(--gold);margin-top:4px}
+.form .fn.rz.soft{color:#101722;background:var(--gold);border-radius:4px;
+ padding:3px 8px;display:inline-block;font-weight:600}
 @media (max-width:420px){.form .fg{grid-template-columns:repeat(2,1fr)}}
 """
 
