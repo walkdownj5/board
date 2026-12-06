@@ -500,7 +500,11 @@ def is_elite(top, offers):
     show. A huge EV is capped out because at that size it is almost always a
     stale line or a mispriced market rather than value, and a lone quote
     with nothing to cross-check against does not qualify."""
-    if "2-sided" not in str(top.get("ref", "")):
+    # A consensus of several books is a better reference than the one book
+    # this used to insist on, so it qualifies. What does not is the
+    # one-sided fallback that still carries the vig.
+    ref = str(top.get("ref", ""))
+    if not ("consensus of" in ref or "2-sided" in ref):
         return False
     if len(offers) < ELITE_MIN_BOOKS:
         return False

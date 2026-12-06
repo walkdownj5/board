@@ -155,19 +155,25 @@ def devig_shin(odds_a, odds_b, tol=1e-12):
     return shin_p(pa, z)
 
 
-def _two_sided(odds, odd_id, line=None):
+def _two_sided(odds, odd_id, line=None, odd=None):
     """Every book pricing both sides of this market, devigged.
 
     `line` matters: a book quoting the same market at 22.5 agrees with
     itself and still says nothing about a bet at 24.5. Without this the
     consensus quietly mixes different bets together."""
-    other = None
-    for a, b in (("-over", "-under"), ("-under", "-over"),
-                 ("-yes", "-no"), ("-no", "-yes")):
-        if odd_id.endswith(a):
-            other = odd_id[: -len(a)] + b
-            break
+    # The feed names the other side for us, which matters for moneylines
+    # and spreads: their sides are -home and -away, not -over and -under,
+    # so guessing from the suffix found nothing and every game market fell
+    # back to the single-book reference.
+    other = (odd or {}).get("opposingOddID")
     if not other:
+        for a, b in (("-over", "-under"), ("-under", "-over"),
+                     ("-yes", "-no"), ("-no", "-yes"),
+                     ("-home", "-away"), ("-away", "-home")):
+            if odd_id.endswith(a):
+                other = odd_id[: -len(a)] + b
+                break
+    if not other or other not in odds:
         return {}
     a_books = (odds.get(odd_id) or {}).get("byBookmaker") or {}
     b_books = (odds.get(other) or {}).get("byBookmaker") or {}
@@ -196,13 +202,13 @@ def _consensus(odds, odd_id, odd, exclude=None, line=None):
     """Median of the other books. Leaving out the one being bet matters:
     including it is what turns the best of thirty noisy quotes into an
     apparent edge."""
-    vals = sorted(v for b, v in _two_sided(odds, odd_id, line).items()
+    vals = sorted(v for b, v in _two_sided(odds, odd_id, line, odd).items()
                   if b != exclude)
     return vals[len(vals) // 2] if vals else None
 
 
-def _book_count(odds, odd_id, line=None):
-    return len(_two_sided(odds, odd_id, line))
+def _book_count(odds, odd_id, line=None, odd=None):
+    return len(_two_sided(odds, odd_id, line, odd))
 
 
 def _worst_ev(fair_p, shadow, price):
@@ -497,7 +503,8 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                 # beat it on Brier and on realised ROI. Pinnacle is still
                 # in the median, and still logged on its own.
                 peers = sorted(pp for bk, pp in
-                               _two_sided(odds, oid, v_line).items() if bk != v)
+                               _two_sided(odds, oid, v_line, odd).items()
+                               if bk != v)
                 if len(peers) >= MIN_CONSENSUS_BOOKS:
                     fair_use = peers[len(peers) // 2]
                     ref_used = f"consensus of {len(peers)} books"
@@ -548,7 +555,7 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                     "fair_consensus": _consensus(odds, oid, odd, v, v_line),
                     "fair_sgo": (implied(odd["fairOdds"])
                                  if odd.get("fairOdds") else None),
-                    "n_books": _book_count(odds, oid, v_line),
+                    "n_books": _book_count(odds, oid, v_line, odd),
                     # Logged so the forward test can ask whether an edge
                     # against an old reference is worth anything.
                     "ref_age_min": (round(ref_age_out, 1)
