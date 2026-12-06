@@ -164,7 +164,9 @@ def cmd_scan(args):
                    "model_prob": _model_prob(r, lg),
                    "fair_consensus": _num(r.get("fair_consensus")),
                    "fair_sgo": _num(r.get("fair_sgo")),
-                   "n_books": r.get("n_books", "")}
+                   "n_books": r.get("n_books", ""),
+                   "ref_age_min": _num(r.get("ref_age_min"), 1),
+                   "venue_age_min": _num(r.get("venue_age_min"), 1)}
             if pick_key(row) not in existing:
                 existing.add(pick_key(row))
                 fresh.append(row)

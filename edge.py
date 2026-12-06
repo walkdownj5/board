@@ -284,6 +284,18 @@ def api(key, **params):
 
 # ------------------------------------------------------------------ the core
 
+def _age_minutes(book):
+    """How long ago this book last moved, in minutes. None if it won't say."""
+    ts = book.get("lastUpdatedAt") if isinstance(book, dict) else None
+    if not ts:
+        return None
+    try:
+        t = datetime.fromisoformat(str(ts).replace("Z", "+00:00"))
+    except (ValueError, TypeError):
+        return None
+    return (datetime.now(timezone.utc) - t).total_seconds() / 60
+
+
 def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                require_sharp=True, prob_lo=0.25, prob_hi=0.75):
     out = []
@@ -329,6 +341,7 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
 
             # --- establish the fair probability -----------------------------
             fair_p, ref_name, ref_line, shadow = None, None, None, None
+            ref_age_out = None
             for ref in REFERENCES:
                 rb = books.get(ref)
                 if not isinstance(rb, dict) or not rb.get("odds"):
@@ -342,8 +355,19 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                     opp_line = _f(opp_rb.get("overUnder") or opp_rb.get("spread"))
                     # both sides must be the same line for the devig to mean anything
                     if ref_line is None or opp_line is None or abs(ref_line - opp_line) < 1e-9:
+                        # Freshness was checked on the venue and never on
+                        # the reference. A stale reference against a fresh
+                        # venue is the edge backwards: the venue has moved
+                        # to the true price and the reference has not, so
+                        # betting it means taking the wrong side of a move
+                        # that already happened.
+                        ref_age = _age_minutes(rb)
+                        if max_stale and ref_age is not None and ref_age > max_stale:
+                            bump("dropped: reference price too stale")
+                            continue
                         fair_p = devig_pair(rb["odds"], opp_rb["odds"])
                         ref_name = f"{ref} (2-sided)"
+                        ref_age_out = ref_age
                         # Shadow only: the board still prices on
                         # proportional. These ride along so a forward test
                         # can score the methods without re-fetching odds.
@@ -449,6 +473,11 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                     "fair_sgo": (implied(odd["fairOdds"])
                                  if odd.get("fairOdds") else None),
                     "n_books": _book_count(odds, oid, v_line),
+                    # Logged so the forward test can ask whether an edge
+                    # against an old reference is worth anything.
+                    "ref_age_min": (round(ref_age_out, 1)
+                                    if ref_age_out is not None else None),
+                    "venue_age_min": (lambda a: round(a, 1) if a is not None else None)(_age_minutes(vb)),
                     "market": odd.get("statID", "?"), "side": odd.get("sideID", ""),
                     # The feed's own label. Authoritative: for NHL it is how we
                     # learned that statID "points" means goals, not points.
