@@ -1,0 +1,248 @@
+#!/usr/bin/env python3
+"""
+calib.py -- does a better devig actually price these bets better?
+
+Proportional devig, pa/(pa+pb), assumes a book spreads its vig evenly over
+both sides. Books don't: they load it onto the longshot. So proportional
+devig hands the longshot a fair probability that is too high, and the model
+buys longshots it should pass on. Today's settled plays show exactly that
+shape -- claimed 29.6% on the 25-33% bucket and hit 19.2%, claimed 54.6% on
+the 50-75% bucket and hit 80.5%.
+
+This re-prices every settled play from the reference's two-sided odds under
+three methods and scores them against what actually happened.
+
+    calib.py run              re-price and report
+    calib.py run --save out.json
+
+The odds are read back now rather than at log time, so they are closing-ish
+rather than the exact prices the scanner saw. Good enough to rank methods,
+not a substitute for a forward test.
+"""
+
+import argparse
+import collections
+import importlib.util
+import json
+import math
+import statistics
+import sys
+from pathlib import Path
+
+HERE = Path(__file__).parent
+
+
+def _load(name):
+    spec = importlib.util.spec_from_file_location(name, HERE / f"{name}.py")
+    m = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(m)
+    return m
+
+
+E = _load("edge")
+L = _load("log")
+
+REFERENCES = getattr(E, "REFERENCES", ["pinnacle", "circa"])
+
+
+# ----------------------------------------------------------------- the devigs
+
+def devig_proportional(pa, pb):
+    """What the board does now. Vig split in proportion to each side."""
+    t = pa + pb
+    return pa / t if t > 0 else None
+
+
+def devig_power(pa, pb, tol=1e-10):
+    """Find k with pa^k + pb^k = 1, return pa^k.
+
+    Raising both to a power pulls the favourite up and the longshot down,
+    which is the direction a book's vig actually leans."""
+    if not (0 < pa < 1 and 0 < pb < 1):
+        return None
+    lo, hi = 0.2, 6.0
+    for _ in range(200):
+        k = (lo + hi) / 2
+        s = pa ** k + pb ** k
+        if abs(s - 1.0) < tol:
+            break
+        # s falls as k rises
+        if s > 1.0:
+            lo = k
+        else:
+            hi = k
+    return pa ** k
+
+
+def devig_shin(pa, pb, tol=1e-12):
+    """Shin's method: solve for the share of money that is informed.
+
+    Models the book as protecting itself against insiders, which is why it
+    charges the longshot more. z is that insider share."""
+    s = pa + pb
+    if s <= 0 or not (0 < pa < 1 and 0 < pb < 1):
+        return None
+
+    def shin_p(p, z):
+        root = z * z + 4 * (1 - z) * p * p / s
+        if root < 0:
+            return None
+        return (math.sqrt(root) - z) / (2 * (1 - z))
+
+    lo, hi = 0.0, 0.99
+    for _ in range(300):
+        z = (lo + hi) / 2
+        a, b = shin_p(pa, z), shin_p(pb, z)
+        if a is None or b is None:
+            return None
+        tot = a + b
+        if abs(tot - 1.0) < tol:
+            break
+        if tot > 1.0:
+            lo = z
+        else:
+            hi = z
+    out = shin_p(pa, z)
+    return out
+
+
+METHODS = {"proportional": devig_proportional,
+           "power": devig_power,
+           "shin": devig_shin}
+
+
+# ------------------------------------------------------------------- plumbing
+
+def opposite(odd_id):
+    """The other side of the same market."""
+    for a, b in (("-over", "-under"), ("-under", "-over"),
+                 ("-yes", "-no"), ("-no", "-yes")):
+        if odd_id.endswith(a):
+            return odd_id[: -len(a)] + b
+    return None
+
+
+def ref_pair(ev, odd_id):
+    """(this side, other side) at the first reference that prices both."""
+    odds = ev.get("odds") or {}
+    other = opposite(odd_id)
+    if not other:
+        return None, None
+    for ref in REFERENCES:
+        a = ((odds.get(odd_id) or {}).get("byBookmaker") or {}).get(ref) or {}
+        b = ((odds.get(other) or {}).get("byBookmaker") or {}).get(ref) or {}
+        if a.get("odds") and b.get("odds"):
+            # Only compare like with like: the same line on both sides.
+            la, lb = a.get("overUnder"), b.get("overUnder")
+            if la and lb and str(la) != str(lb):
+                continue
+            return a["odds"], b["odds"]
+    return None, None
+
+
+def summarise(rows, label):
+    if not rows:
+        print(f"{label:30s} nothing to score")
+        return None
+    n = len(rows)
+    staked = sum(r["stake"] for r in rows)
+    pnl = sum(r["net"] for r in rows)
+    rets = [r["net"] / r["stake"] for r in rows]
+    se = statistics.pstdev(rets) / math.sqrt(n) * 100 if n > 1 else 0.0
+    hit = sum(r["won"] for r in rows) / n * 100
+    claimed = sum(r["fair"] for r in rows) / n * 100
+    roi = pnl / staked * 100
+    print(f"{label:30s} n={n:4d}  hit {hit:5.1f}%  claimed {claimed:5.1f}%  "
+          f"ROI {roi:+6.1f}% +/- {se:4.1f}  P&L {pnl:+8.2f}")
+    return dict(n=n, hit=hit, claimed=claimed, roi=roi, se=se, pnl=pnl)
+
+
+def main():
+    ap = argparse.ArgumentParser(description=__doc__,
+                                 formatter_class=argparse.RawDescriptionHelpFormatter)
+    ap.add_argument("cmd", choices=["run"])
+    ap.add_argument("--min-ev", type=float, default=2.0)
+    ap.add_argument("--save")
+    ap.add_argument("--key")
+    a = ap.parse_args()
+
+    key = E.read_key(a.key)
+    picks, graded = L.load_graded()
+    print(f"{len(graded)} settled plays across "
+          f"{len({p['event_id'] for p, _ in graded})} events\n")
+
+    by_event = collections.defaultdict(list)
+    for p, r in graded:
+        by_event[p["event_id"]].append((p, r))
+
+    scored, missing = [], 0
+    for eid, items in by_event.items():
+        try:
+            payload = E.api(key, eventID=eid)
+        except RuntimeError as e:
+            print(f"  {eid}: {e}", file=sys.stderr)
+            missing += len(items)
+            continue
+        evs = payload.get("data") or []
+        if not evs:
+            missing += len(items)
+            continue
+        ev = evs[0]
+        for p, r in items:
+            oa, ob = ref_pair(ev, p["odd_id"])
+            if not (oa and ob):
+                missing += 1
+                continue
+            pa, pb = E.implied(oa), E.implied(ob)
+            stake = float(p["stake"])
+            net = (stake * L.profit(p["price"]) if r["outcome"] == "win"
+                   else (-stake if r["outcome"] == "loss" else 0.0))
+            row = dict(stake=stake, net=net,
+                       won=1 if r["outcome"] == "win" else 0,
+                       price=p["price"], league=p["league"],
+                       logged_fair=float(p["fair_prob"]), fair={})
+            for name, fn in METHODS.items():
+                fp = fn(pa, pb)
+                row["fair"][name] = fp
+            scored.append(row)
+
+    print(f"re-priced {len(scored)}, could not price {missing}\n")
+    if not scored:
+        return 1
+
+    out = {}
+    print("=== every settled play, re-priced ===")
+    for name in METHODS:
+        rows = [dict(r, fair=r["fair"][name]) for r in scored
+                if r["fair"].get(name) is not None]
+        out[name] = {"all": summarise(rows, f"  {name}")}
+
+    print(f"\n=== only what each method would have bet (EV >= {a.min_ev}%) ===")
+    for name in METHODS:
+        keep = []
+        for r in scored:
+            fp = r["fair"].get(name)
+            if fp is None:
+                continue
+            ev_pct = (fp * (1 + L.profit(r["price"])) - 1) * 100
+            if ev_pct >= a.min_ev:
+                keep.append(dict(r, fair=fp))
+        out[name]["filtered"] = summarise(keep, f"  {name}")
+
+    print("\n=== calibration by claimed probability ===")
+    for name in METHODS:
+        print(f"  -- {name}")
+        for lo, hi in ((0, .25), (.25, .33), (.33, .40), (.40, .50), (.50, .75), (.75, 1.0)):
+            rows = [dict(r, fair=r["fair"][name]) for r in scored
+                    if r["fair"].get(name) is not None and lo <= r["fair"][name] < hi]
+            if rows:
+                summarise(rows, f"     claimed {lo*100:.0f}-{hi*100:.0f}%")
+
+    if a.save:
+        Path(a.save).write_text(json.dumps(out, indent=2), encoding="utf-8")
+        print(f"\nwrote {a.save}")
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main() or 0)

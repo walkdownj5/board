@@ -1,0 +1,29 @@
+name: Devig backtest
+
+# Re-prices every settled play under proportional, power and Shin devig and
+# scores them against what actually happened. Manual: this is a question you
+# ask, not something that needs to run on a schedule.
+
+on:
+  workflow_dispatch:
+    inputs:
+      min_ev:
+        description: 'EV threshold to apply when filtering each method'
+        required: false
+        default: '2.0'
+
+permissions:
+  contents: read
+
+jobs:
+  calib:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+      - name: Re-price the settled plays
+        env:
+          SGO_KEY: ${{ secrets.SGO_KEY }}
+        run: python3 calib.py run --min-ev "${{ inputs.min_ev }}"
