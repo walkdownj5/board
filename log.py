@@ -83,7 +83,9 @@ def _model_prob(row):
             spec = importlib.util.spec_from_file_location("sim", HERE / "sim.py")
             _SIM = importlib.util.module_from_spec(spec)
             spec.loader.exec_module(_SIM)
-        except Exception:
+        except Exception as e:
+            print(f"  sim.py would not load: {type(e).__name__}: {e}",
+                  file=sys.stderr)
             _SIM = False
             return ""
     try:
@@ -95,8 +97,17 @@ def _model_prob(row):
         p = _SIM.model_prob(row.get("league", ""), row.get("player_id", ""),
                             row.get("market", ""), float(ln),
                             row.get("side", "over"))
+        if p is None and not getattr(_model_prob, "_said_none", False):
+            _model_prob._said_none = True
+            print(f"  model: no probability for {row.get('league')} "
+                  f"{row.get('player_id')} {row.get('market')} {row.get('line')}",
+                  file=sys.stderr)
         return "" if p is None else round(p, 5)
-    except Exception:
+    except Exception as e:
+        if not getattr(_model_prob, "_said", False):
+            _model_prob._said = True
+            print(f"  model unavailable: {type(e).__name__}: {e}",
+                  file=sys.stderr)
         return ""
 
 
