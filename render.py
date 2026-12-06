@@ -117,6 +117,50 @@ def _statname(stat):
     return " + ".join(parts)
 
 
+POS_WORD = {"G": "guards", "F": "forwards", "C": "centres"}
+
+# Leagues where the odds feed gives positions and the box scores give the
+# stat, so a defence can be read by the position it struggles with.
+SCRIPT_LEAGUES = ("NBA", "NHL")
+
+
+def script_note(top, mk):
+    """What this defence concedes to the position the player plays.
+
+    The first move in the research path, for the leagues where it applies.
+    The feed only separates guards, forwards and centres, not PG from SG,
+    so this is the rank rather than a per-player number -- the group total
+    is not something one player's average can be set against."""
+    lg = (top.get("league") or "").upper()
+    if STATS is None or lg not in SCRIPT_LEAGUES:
+        return ""
+    pid = top.get("player_id") or ""
+    if not pid:
+        return ""
+    pos = STATS.bucket(STATS.positions(lg).get(pid, ""))
+    if not pos:
+        return ""
+    away, home_t = _matchup_sides(top.get("matchup"))
+    mine = STATS.team_of(lg).get(pid, "")
+    if mine not in (away, home_t):
+        return ""
+    opp = away if mine == home_t else home_t
+    try:
+        table = STATS.position_defense(lg, mk)
+    except Exception:
+        return ""
+    cell = table.get((opp, pos))
+    if not cell:
+        return ""
+    soft = cell["rank"] <= max(4, cell["of_teams"] // 4)
+    word = POS_WORD.get(pos, pos)
+    return (f'<div class="fn rz{" soft" if soft else ""}">'
+            f'{html.escape(opp)} concedes the {_ordinal(cell["rank"])}-most '
+            f'{html.escape(_statname(mk))} to {word} '
+            f'({cell["per_game"]:.1f} a game to the group)'
+            f'{" &mdash; soft spot" if soft else ""}</div>')
+
+
 def redzone_note(top, mk):
     """The research path in one line: which role the player is, how the
     defence handles that role, and how much of the red zone work is his."""
@@ -218,7 +262,7 @@ def _form_block(top, mk, sd, ln):
         notes.append(f'opponent allows the {ord_}-most {_statname(d["stat"])} '
                      f'({d["allowed"]:g}/gm)')
     note = (f'<div class="fn">{" &middot; ".join(notes)}</div>') if notes else ""
-    note += redzone_note(top, mk)
+    note += script_note(top, mk) + redzone_note(top, mk)
     return (f'<div class="form"><div class="fh">Form &mdash; '
             f'{html.escape(_statname(c["stat"]))}{" vs the " + f"{ln:g}" if ln is not None else ""}'
             f'</div><div class="fg">{chips}</div>{note}</div>')

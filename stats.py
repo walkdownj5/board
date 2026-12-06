@@ -168,6 +168,23 @@ def save_positions(league, rows):
     return path
 
 
+# The feed spells the same job several ways: G, SG, GF, G-F. For a matchup
+# all that matters is guard, forward or big, and a hybrid is read by what
+# is listed first, which is how the feed orders a primary role.
+_POS_BUCKET = {"PG": "G", "SG": "G", "G": "G", "GF": "G", "G-F": "G",
+               "SF": "F", "PF": "F", "F": "F", "FG": "F", "F-G": "F",
+               "FC": "F", "F-C": "F",
+               "C": "C", "CF": "C", "C-F": "C"}
+
+
+def bucket(pos):
+    """Guard, forward or centre. Empty when it is neither."""
+    p = str(pos or "").strip().upper().replace("/", "-")
+    if p in _POS_BUCKET:
+        return _POS_BUCKET[p]
+    return _POS_BUCKET.get(p[:1], "")
+
+
 def positions(league):
     """player_id -> position."""
     ck = (str(LOGS), league.upper(), "pos")
@@ -184,7 +201,16 @@ def positions(league):
     return out
 
 
-def position_defense(league, stat, since=None, min_games=3):
+def position_defense(league, stat, since=None, min_games=3, group=True):
+    ck = (str(LOGS), league.upper(), "posdef", stat, since, min_games, group)
+    if ck in _CACHE:
+        return _CACHE[ck]
+    out = _position_defense(league, stat, since, min_games, group)
+    _CACHE[ck] = out
+    return out
+
+
+def _position_defense(league, stat, since=None, min_games=3, group=True):
     """What each defence concedes to each position, per game, with a rank.
 
     Step one of the research path: find the position group a defence cannot
@@ -199,6 +225,8 @@ def position_defense(league, stat, since=None, min_games=3):
     games = defaultdict(set)
     for r in rows:
         p = pos.get(r.get("player_id", ""))
+        if group:
+            p = bucket(p)
         opp = r.get("opp_short") or r.get("opp")
         if not (p and opp):
             continue
