@@ -58,7 +58,13 @@ systemctl status board-watch          # is it alive
 | `board-logs` | box scores, positions, red zone, projections | daily 11:23 UTC |
 | `board-sync` | commit and push what accumulated | every 15 min |
 
-The watcher polls every 45 seconds. The GitHub workflows can stay enabled as
+The watcher polls every 20 seconds across five leagues at 25 events each:
+about 22,500 objects an hour, 540,000 a day. Your Pro plan allows unlimited
+objects a month, capped at 300,000 an hour and 3,000,000 a day, so that is
+roughly 7% of the hourly allowance. Requests run at 15 a minute against a
+limit of 300. Edit `--every` in
+`/etc/systemd/system/board-watch.service` and
+`systemctl daemon-reload && systemctl restart board-watch` to change it. The GitHub workflows can stay enabled as
 a backstop — they are harmless when they do fire, and the sync job rebases
 before pushing.
 

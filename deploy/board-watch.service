@@ -8,10 +8,17 @@ Type=simple
 User=board
 WorkingDirectory=/opt/board
 EnvironmentFile=/etc/board.env
-# minutes 0 means do not stop. This is the whole point of leaving CI.
+# minutes 0 means do not stop, which is the point of leaving CI.
+#
+# Twenty seconds across five leagues at 25 events each is about 22,500
+# objects an hour and 540,000 a day. The Pro plan allows unlimited objects
+# a month with ceilings of 300,000 an hour and 3,000,000 a day, so this
+# runs at roughly 7% of the hourly allowance and 18% of the daily one.
+# Requests are 15 a minute against a limit of 300. There is room to halve
+# the interval if it turns out to be worth it.
 ExecStart=/usr/bin/python3 /opt/board/move.py watch \
   --leagues NFL,NBA,NHL,NCAAF,NCAAB \
-  --minutes 0 --every 45 --max-events 14 --stake 10 \
+  --minutes 0 --every 20 --max-events 25 --stake 10 \
   --push --push-min-ev 3
 Restart=always
 RestartSec=20
