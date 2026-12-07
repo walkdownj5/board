@@ -2070,3 +2070,40 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-07T07:10:33+00:00,window,NHL,NJ @ NYR,Jack Hughes,assists,no,,caesars,+125,+125,0.4804,0.4574,-2.3,0.0,0.0292,0
 2026-12-07T07:11:48+00:00,opener,NBA,GSW @ NOP,Jeremiah Fears,points,under,4.5,fanduel,,+108,,0.5,,,0.04,0
 2026-12-07T07:11:48+00:00,opener,NBA,GSW @ NOP,Jeremiah Fears,points,under,4.5,hardrockbet,,+110,,0.5,,,0.05,0
+2026-12-07T13:07:20+00:00,window,NBA,CHA @ TOR,Brandon Miller,rebounds,under,3.5,hardrockbet,+115,+115,0.4296,0.5,7.04,0.0,0.075,0
+2026-12-07T13:07:20+00:00,window,NBA,BOS @ ATL,Kingston Flemings,rebounds+assists,over,7.5,ballybet,-114,-112,0.496,0.5541,5.81,-0.44,0.0489,0
+2026-12-07T13:07:20+00:00,window,NBA,BOS @ ATL,Kingston Flemings,rebounds+assists,over,7.5,sugarhouse,-114,-112,0.496,0.5541,5.81,-0.44,0.0489,0
+2026-12-07T13:07:20+00:00,window,NHL,COL @ NYI,COL @ NYI,points,under,5.5,1xbet,+124,+122,0.5238,0.4718,-5.19,0.4,0.0475,0
+2026-12-07T13:07:20+00:00,window,NHL,WSH @ VAN,Marco Rossi,assists,over,0.5,bet365,+182,+182,0.34,0.3818,4.18,0.0,0.0765,0
+2026-12-07T13:07:20+00:00,window,NBA,CHA @ TOR,Brandon Miller,points,under,4.5,hardrockbet,+105,+105,0.4615,0.5,3.85,0.0,0.025,0
+2026-12-07T13:07:20+00:00,window,NHL,COL @ NYI,Ben Hutton,points,yes,,bet365,+1000,+1000,0.0612,0.0985,3.73,0.0,0.0835,0
+2026-12-07T13:07:20+00:00,window,NHL,WSH @ VAN,Liam Ohgren,points,yes,,ballybet,+390,+380,0.1925,0.225,3.26,0.43,0.0801,0
+2026-12-07T13:07:20+00:00,window,NHL,WSH @ VAN,Liam Ohgren,points,yes,,betrivers,+390,+380,0.1925,0.225,3.26,0.43,0.0801,0
+2026-12-07T13:07:20+00:00,window,NBA,GSW @ NOP,Jeremiah Fears,points,over,4.5,bet365,+100,+100,0.5506,0.5203,-3.03,0.0,0.0406,0
+2026-12-07T13:07:20+00:00,window,NHL,CBJ @ TB,Valeri Nichushkin,points,over,0.5,fanduel,+400,+400,0.1795,0.2098,3.03,0.0,0.0489,0
+2026-12-07T13:07:20+00:00,window,NHL,CBJ @ TB,Valeri Nichushkin,points,yes,,fanduel,+400,+400,0.1795,0.2098,3.03,0.0,0.0489,0
+2026-12-07T13:07:20+00:00,window,NHL,CBJ @ TB,Valeri Nichushkin,points,yes,,bet365,+400,+390,0.1795,0.2098,3.03,0.41,0.0279,0
+2026-12-07T13:07:20+00:00,window,NHL,WSH @ VAN,Aliaksei Protas,points,over,0.5,fanduel,+280,+280,0.2426,0.2709,2.83,0.0,0.0293,0
+2026-12-07T13:07:20+00:00,window,NHL,WSH @ VAN,Aliaksei Protas,points,yes,,fanduel,+280,+280,0.2426,0.2709,2.83,0.0,0.0293,0
+2026-12-07T13:07:20+00:00,window,NHL,WSH @ VAN,Aliaksei Protas,assists,over,0.5,bet365,+170,+170,0.3614,0.3883,2.7,0.0,0.0485,0
+2026-12-07T13:07:20+00:00,window,NBA,CHA @ TOR,Collin Murray-Boyles,rebounds,under,4.5,fanduel,+122,+122,0.5,0.4747,-2.53,0.0,0.0538,0
+2026-12-07T13:07:20+00:00,window,NBA,CHA @ TOR,TOR,points,under,106.5,draftkings,+103,+103,0.481,0.5045,2.35,0.0,0.024,0
+2026-12-07T13:07:20+00:00,window,NFL,MIN @ NE,Mack Hollins,receiving_receptions,under,2.5,fanduel,+128,+128,0.4267,0.4492,2.25,0.0,0.0243,0
+2026-12-07T13:07:20+00:00,window,NFL,IND @ PHI,PHI,points,home,-3.5,draftkings,-102,-102,0.5,0.5217,2.17,0.0,0.0332,0
+2026-12-07T13:07:20+00:00,window,NFL,IND @ PHI,PHI,points,home,-3.5,gtbets,-104,-104,0.5,0.5217,2.17,0.0,0.0234,0
+2026-12-07T13:07:20+00:00,window,NFL,IND @ PHI,PHI,points,home,-3.5,novig,+104,+106,0.5,0.5217,2.17,-0.48,0.0748,1
+2026-12-07T13:07:20+00:00,window,NFL,IND @ PHI,PHI,points,home,-3.5,coolbet,-102,-103,0.5,0.5217,2.17,0.24,0.0283,0
+2026-12-07T13:07:20+00:00,window,NFL,IND @ PHI,PHI,points,home,-3.5,espnbet,+100,+100,0.5,0.5217,2.17,0.0,0.0435,0
+2026-12-07T13:07:20+00:00,window,NFL,IND @ PHI,PHI,points,home,-3.5,thescorebet,+100,+100,0.5,0.5217,2.17,0.0,0.0435,0
+2026-12-07T13:07:20+00:00,window,NBA,MIA @ IND,Kelly Oubre Jr.,threePointersMade,over,1.5,novig,+125,+125,0.4452,0.4669,2.17,0.0,0.0506,1
+2026-12-07T13:07:20+00:00,window,NBA,MIA @ IND,Kelly Oubre Jr.,threePointersMade,over,1.5,prophetexchange,+119,+121,0.4452,0.4669,2.17,-0.41,0.0319,1
+2026-12-07T13:07:20+00:00,window,NBA,MIA @ IND,Kelly Oubre Jr.,threePointersMade,over,1.5,kalshi,+119,+119,0.4452,0.4669,2.17,0.0,0.0226,1
+2026-12-07T13:07:20+00:00,window,NHL,CBJ @ TB,Cole Sillinger,points,over,0.5,fanduel,+575,+575,0.1462,0.1652,1.89,0.0,0.115,0
+2026-12-07T13:07:20+00:00,window,NHL,CBJ @ TB,Cole Sillinger,points,over,0.5,fanatics,+525,+525,0.1462,0.1652,1.89,0.0,0.0324,0
+2026-12-07T13:07:20+00:00,window,NHL,CBJ @ TB,Cole Sillinger,points,yes,,fanduel,+575,+575,0.1462,0.1652,1.89,0.0,0.115,0
+2026-12-07T13:07:20+00:00,window,NHL,CBJ @ TB,Cole Sillinger,points,yes,,fanatics,+525,+525,0.1462,0.1652,1.89,0.0,0.0324,0
+2026-12-07T13:07:20+00:00,window,NHL,NJ @ NYR,Will Cuylle,assists,over,0.5,novig,+208,+210,0.3513,0.3333,-1.79,-0.21,0.0333,1
+2026-12-07T13:07:20+00:00,window,NHL,NJ @ NYR,Will Cuylle,assists,yes,,novig,+208,+210,0.3513,0.3333,-1.79,-0.21,0.0333,1
+2026-12-07T13:07:20+00:00,window,NHL,WSH @ VAN,Martin Fehérváry,goals+assists,over,0.5,betrivers,+210,+215,0.34,0.3239,-1.61,-0.51,0.0202,0
+2026-12-07T13:07:20+00:00,window,NHL,WSH @ VAN,Martin Fehérváry,goals+assists,yes,,betrivers,+210,+215,0.34,0.3239,-1.61,-0.51,0.0202,0
+2026-12-07T13:07:20+00:00,window,NHL,WSH @ VAN,Marco Rossi,assists,yes,,bet365,+182,+182,0.3662,0.3818,1.56,0.0,0.0765,0
