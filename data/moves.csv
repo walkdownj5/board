@@ -3202,3 +3202,296 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-09T13:35:23+00:00,window,NHL,TOR @ DAL,Morgan Rielly,goals+assists,over,0.5,novig,+251,+251,0.3232,0.307,-1.62,0.0,0.0774,1
 2026-12-09T13:35:23+00:00,window,NHL,TOR @ DAL,Morgan Rielly,goals+assists,yes,,novig,+251,+251,0.3232,0.307,-1.62,0.0,0.0774,1
 2026-12-09T13:35:23+00:00,window,NHL,DET @ NJ,DET @ NJ,points,under,5.5,betrivers,+114,+112,0.539,0.5235,-1.55,0.44,0.1099,0
+2026-12-09T18:41:42+00:00,window,NFL,HOU @ WAS,HOU,points,away,-3.0,draftkings,+100,-101,0.4762,0.5376,6.14,0.25,0.0698,0
+2026-12-09T18:41:42+00:00,window,NFL,HOU @ WAS,HOU,points,away,-3.0,casumo,-105,-105,0.4762,0.5376,6.14,0.0,0.0495,0
+2026-12-09T18:41:42+00:00,window,NFL,HOU @ WAS,HOU,points,away,-3.0,betrivers,-107,-109,0.4762,0.5376,6.14,0.46,0.0308,0
+2026-12-09T18:41:42+00:00,window,NFL,HOU @ WAS,HOU,points,away,-3.0,hardrockbet,-105,-105,0.4762,0.5376,6.14,0.0,0.0495,0
+2026-12-09T18:41:42+00:00,window,NFL,HOU @ WAS,HOU,points,away,-3.0,tab,-105,-105,0.4762,0.5376,6.14,0.0,0.0495,0
+2026-12-09T18:41:42+00:00,window,NFL,HOU @ WAS,HOU,points,away,-3.0,betanysports,+100,+100,0.4762,0.5376,6.14,0.0,0.0751,0
+2026-12-09T18:41:42+00:00,window,NFL,HOU @ WAS,HOU,points,away,-3.0,matchbook,+104,+104,0.4762,0.5376,6.14,0.0,0.0966,0
+2026-12-09T18:41:42+00:00,window,NFL,HOU @ WAS,HOU,points,away,-3.0,bovada,+100,+100,0.4762,0.5376,6.14,0.0,0.0751,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,Justice Hill,receiving_receptions,under,3.5,bet365,-120,-120,0.5231,0.5752,5.21,0.0,0.0545,0
+2026-12-09T18:41:42+00:00,window,NHL,DET @ NJ,Evan Rodrigues,assists,over,0.5,betonline,+250,+250,0.2653,0.3122,4.69,0.0,0.0927,0
+2026-12-09T18:41:42+00:00,window,NHL,DET @ NJ,Evan Rodrigues,assists,yes,,betonline,+250,+250,0.2653,0.3122,4.69,0.0,0.0927,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,caesars,-105,-105,0.5023,0.5417,3.94,0.0,0.0576,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,draftkings,-108,-108,0.5023,0.5417,3.94,0.0,0.0433,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,1xbet,-108,-110,0.5023,0.5417,3.94,0.46,0.0341,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,playup,-109,-109,0.5023,0.5417,3.94,0.0,0.0387,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,casumo,-110,-110,0.5023,0.5417,3.94,0.0,0.0341,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,gtbets,-109,-109,0.5023,0.5417,3.94,0.0,0.0387,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,novig,+102,+100,0.5023,0.5417,3.94,0.5,0.0834,1
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,pointsbet,-111,-111,0.5023,0.5417,3.94,0.0,0.0297,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,fliff,-110,-110,0.5023,0.5417,3.94,0.0,0.0341,1
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,prophetexchange,+103,+103,0.5023,0.5417,3.94,0.0,0.0996,1
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,hardrockbet,-110,-110,0.5023,0.5417,3.94,0.0,0.0341,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,espnbet,-105,-105,0.5023,0.5417,3.94,0.0,0.0576,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,thescorebet,-105,-105,0.5023,0.5417,3.94,0.0,0.0576,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,betmgm,-108,-108,0.5023,0.5417,3.94,0.0,0.0433,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,matchbook,+100,+100,0.5023,0.5417,3.94,0.0,0.0834,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,fanatics,-110,-110,0.5023,0.5417,3.94,0.0,0.0341,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,betanysports,-110,-110,0.5023,0.5417,3.94,0.0,0.0341,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,everygame,-110,-110,0.5023,0.5417,3.94,0.0,0.0341,0
+2026-12-09T18:41:42+00:00,window,NFL,TB @ BAL,BAL,points,home,-2.5,mybookie,-110,-110,0.5023,0.5417,3.94,0.0,0.0341,0
+2026-12-09T18:41:42+00:00,window,NFL,MIN @ NE,Hunter Henry,receiving_receptions,under,3.5,bet365,-125,-125,0.5506,0.5894,3.89,0.0,0.0609,0
+2026-12-09T18:41:42+00:00,window,NHL,DET @ NJ,DET @ NJ,points,over,6.5,betrivers,+112,+110,0.4474,0.4862,3.88,0.45,0.0211,0
+2026-12-09T18:41:42+00:00,window,NHL,DET @ NJ,DET,points,away,,bet365,+205,+205,0.3147,0.3501,3.54,0.0,0.0678,0
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Miro Heiskanen,shots_onGoal,under,1.5,hardrockbet,+145,+145,0.3989,0.4248,2.59,0.0,0.0408,0
+2026-12-09T18:41:42+00:00,window,NCAAF,NAVY @ ARMY,Cale Hellums,passing_touchdowns,over,0.5,bovada,+230,+230,0.342,0.317,-2.5,0.0,0.046,0
+2026-12-09T18:41:42+00:00,window,NCAAF,NAVY @ ARMY,Cale Hellums,passing_touchdowns,yes,,bovada,+230,+230,0.342,0.317,-2.5,0.0,0.046,0
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Arttu Hyry,points,over,0.5,betonline,+500,+500,0.1584,0.1826,2.42,0.0,0.0957,0
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Arttu Hyry,points,over,0.5,draftkings,+500,+500,0.1584,0.1826,2.42,0.0,0.0957,0
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Arttu Hyry,points,yes,,bet365,+500,+500,0.1584,0.1826,2.42,0.0,0.0957,0
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Arttu Hyry,points,yes,,betonline,+500,+500,0.1584,0.1826,2.42,0.0,0.0957,0
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Arttu Hyry,points,yes,,draftkings,+500,+500,0.1584,0.1826,2.42,0.0,0.0957,0
+2026-12-09T18:41:42+00:00,window,NHL,SJ @ LA,Trevor Moore,points,over,0.5,novig,+426,+413,0.2333,0.21,-2.33,0.48,0.0772,1
+2026-12-09T18:41:42+00:00,window,NHL,SJ @ LA,Trevor Moore,points,yes,,novig,+426,+413,0.2333,0.21,-2.33,0.48,0.0772,1
+2026-12-09T18:41:42+00:00,window,NHL,DET @ NJ,Jack Hughes,powerPlay_goals+assists,over,0.5,bet365,+132,+132,0.4713,0.4484,-2.29,0.0,0.0404,0
+2026-12-09T18:41:42+00:00,window,NHL,DET @ NJ,Jack Hughes,powerPlay_goals+assists,yes,,bovada,+130,+130,0.4713,0.4484,-2.29,0.0,0.0314,0
+2026-12-09T18:41:42+00:00,window,NHL,DET @ NJ,Jack Hughes,powerPlay_goals+assists,yes,,bet365,+132,+132,0.4713,0.4484,-2.29,0.0,0.0404,0
+2026-12-09T18:41:42+00:00,window,NFL,IND @ PHI,Anthony Richardson Sr.,passing_interceptions,under,0.5,draftkings,+139,+139,0.4188,0.4404,2.16,0.0,0.0526,0
+2026-12-09T18:41:42+00:00,window,NFL,IND @ PHI,Anthony Richardson Sr.,passing_interceptions,under,0.5,hardrockbet,+135,+135,0.4188,0.4404,2.16,0.0,0.0349,0
+2026-12-09T18:41:42+00:00,window,NFL,IND @ PHI,Anthony Richardson Sr.,passing_interceptions,under,0.5,bovada,+135,+135,0.4188,0.4404,2.16,0.0,0.0349,0
+2026-12-09T18:41:42+00:00,window,NFL,IND @ PHI,Anthony Richardson Sr.,passing_interceptions,under,0.5,caesars,+134,+134,0.4188,0.4404,2.16,0.0,0.0305,0
+2026-12-09T18:41:42+00:00,window,NFL,IND @ PHI,Anthony Richardson Sr.,passing_interceptions,no,,draftkings,+139,+139,0.4188,0.4404,2.16,0.0,0.0526,0
+2026-12-09T18:41:42+00:00,window,NFL,IND @ PHI,Anthony Richardson Sr.,passing_interceptions,no,,hardrockbet,+135,+135,0.4188,0.4404,2.16,0.0,0.0349,0
+2026-12-09T18:41:42+00:00,window,NFL,IND @ PHI,Anthony Richardson Sr.,passing_interceptions,no,,bovada,+135,+135,0.4188,0.4404,2.16,0.0,0.0349,0
+2026-12-09T18:41:42+00:00,window,NFL,IND @ PHI,Anthony Richardson Sr.,passing_interceptions,no,,caesars,+134,+134,0.4188,0.4404,2.16,0.0,0.0305,0
+2026-12-09T18:41:42+00:00,window,NHL,SJ @ LA,LA,points,home,-1.5,novig,+127,+125,0.4335,0.4534,1.99,0.39,0.0202,1
+2026-12-09T18:41:42+00:00,window,NHL,SJ @ LA,Trevor Moore,assists,over,0.5,novig,+335,+335,0.2687,0.2491,-1.96,0.0,0.0835,1
+2026-12-09T18:41:42+00:00,window,NHL,SJ @ LA,Trevor Moore,assists,yes,,novig,+335,+335,0.2687,0.2491,-1.96,0.0,0.0835,1
+2026-12-09T18:41:42+00:00,window,NFL,DEN @ NYJ,Jaylen Waddle,receiving_yards,under,39.5,espnbet,+100,+100,0.5045,0.5235,1.9,0.0,0.0471,0
+2026-12-09T18:41:42+00:00,window,NFL,IND @ PHI,IND @ PHI,points,over,42.5,prophetexchange,+111,+110,0.4698,0.4882,1.84,0.23,0.0251,1
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Nick Paul,points,over,0.5,fanduel,+550,+550,0.1411,0.1584,1.73,0.0,0.0296,0
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Nick Paul,points,over,0.5,fanatics,+575,+575,0.1411,0.1584,1.73,0.0,0.0692,0
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Nick Paul,points,yes,,fanduel,+550,+550,0.1411,0.1584,1.73,0.0,0.0296,0
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Nick Paul,points,yes,,bet365,+575,+575,0.1411,0.1584,1.73,0.0,0.0692,0
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Nick Paul,points,yes,,fanatics,+575,+575,0.1411,0.1584,1.73,0.0,0.0692,0
+2026-12-09T18:41:42+00:00,window,NFL,ATL @ CLE,Shedeur Sanders,touchdowns,yes,,fanatics,+575,+550,0.1477,0.1648,1.71,0.57,0.0712,0
+2026-12-09T18:41:42+00:00,window,NFL,ATL @ CLE,Shedeur Sanders,touchdowns,yes,,espnbet,+550,+550,0.1477,0.1648,1.71,0.0,0.0712,0
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Esa Lindell,points,over,0.5,kalshi,+1074,+1074,0.0757,0.0926,1.69,0.0,0.0866,1
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Esa Lindell,points,yes,,kalshi,+1074,+1074,0.0757,0.0926,1.69,0.0,0.0866,1
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Justin Hryckowian,points,over,0.5,novig,+545,+525,0.1571,0.1728,1.57,0.5,0.08,1
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Justin Hryckowian,points,over,0.5,fanatics,+525,+525,0.1571,0.1728,1.57,0.0,0.08,0
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Justin Hryckowian,points,over,0.5,betonline,+500,+500,0.1571,0.1728,1.57,0.0,0.0368,0
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Justin Hryckowian,points,yes,,novig,+545,+525,0.1571,0.1728,1.57,0.5,0.08,1
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Justin Hryckowian,points,yes,,bet365,+500,+500,0.1571,0.1728,1.57,0.0,0.0368,0
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Justin Hryckowian,points,yes,,fanatics,+525,+525,0.1571,0.1728,1.57,0.0,0.08,0
+2026-12-09T18:41:42+00:00,window,NHL,TOR @ DAL,Justin Hryckowian,points,yes,,betonline,+500,+500,0.1571,0.1728,1.57,0.0,0.0368,0
+2026-12-09T18:41:42+00:00,window,NHL,DET @ NJ,Dougie Hamilton,points,over,0.5,fanatics,+575,+575,0.1419,0.1571,1.52,0.0,0.0603,0
+2026-12-09T18:41:42+00:00,window,NHL,DET @ NJ,Dougie Hamilton,points,over,0.5,draftkings,+550,+550,0.1419,0.1571,1.52,0.0,0.021,0
+2026-12-09T18:41:42+00:00,window,NHL,DET @ NJ,Dougie Hamilton,points,yes,,betrivers,+575,+575,0.1419,0.1571,1.52,0.0,0.0603,0
+2026-12-09T18:41:42+00:00,window,NHL,DET @ NJ,Dougie Hamilton,points,yes,,ballybet,+575,+575,0.1419,0.1571,1.52,0.0,0.0603,0
+2026-12-09T18:41:42+00:00,window,NHL,DET @ NJ,Dougie Hamilton,points,yes,,fanatics,+575,+575,0.1419,0.1571,1.52,0.0,0.0603,0
+2026-12-09T18:41:42+00:00,window,NHL,DET @ NJ,Dougie Hamilton,points,yes,,bet365,+625,+600,0.1419,0.1571,1.52,0.49,0.0996,0
+2026-12-09T18:41:42+00:00,window,NHL,DET @ NJ,Dougie Hamilton,points,yes,,draftkings,+550,+550,0.1419,0.1571,1.52,0.0,0.021,0
+2026-12-09T18:42:56+00:00,opener,NFL,MIN @ NE,Rhamondre Stevenson,rushing_yards,over,59.5,polymarket,,+121,,0.5,,,0.105,1
+2026-12-09T18:45:26+00:00,opener,NBA,TOR @ MIL,Ryan Rollins,assists,over,5.5,fanatics,,+105,,0.5,,,0.025,0
+2026-12-09T18:45:26+00:00,opener,NBA,TOR @ MIL,Ryan Rollins,assists,over,5.5,fliff,,+110,,0.5,,,0.05,1
+2026-12-09T18:45:26+00:00,opener,NBA,TOR @ MIL,Ja'Kobe Walter,threePointersMade,over,2.5,fliff,,+120,,0.5,,,0.1,1
+2026-12-09T18:45:26+00:00,opener,NBA,TOR @ MIL,Ja'Kobe Walter,threePointersMade,over,2.5,fanatics,,+130,,0.5,,,0.15,0
+2026-12-09T18:45:26+00:00,opener,NBA,TOR @ MIL,Kel'el Ware,threePointersMade,over,1.5,fliff,,+145,,0.5,,,0.225,1
+2026-12-09T18:45:26+00:00,opener,NBA,TOR @ MIL,Kel'el Ware,threePointersMade,over,1.5,fanatics,,+165,,0.5,,,0.325,0
+2026-12-09T18:45:26+00:00,opener,NBA,TOR @ MIL,Ryan Rollins,threePointersMade,under,1.5,fliff,,+110,,0.5,,,0.05,1
+2026-12-09T18:45:26+00:00,opener,NBA,TOR @ MIL,Ryan Rollins,threePointersMade,under,1.5,fanatics,,+130,,0.5,,,0.15,0
+2026-12-09T18:45:26+00:00,opener,NBA,TOR @ MIL,Scottie Barnes,threePointersMade,over,1.5,fliff,,+140,,0.5,,,0.2,1
+2026-12-09T18:45:26+00:00,opener,NBA,TOR @ MIL,Scottie Barnes,threePointersMade,over,1.5,fanatics,,+160,,0.5,,,0.3,0
+2026-12-09T18:46:41+00:00,opener,NFL,MIN @ NE,Eli Raridon,receiving_receptions,under,1.5,polymarket,,+121,,0.6008,,,0.32778,1
+2026-12-09T18:46:41+00:00,opener,NFL,MIN @ NE,Hunter Henry,receiving_yards,under,19.5,polymarket,,+103,,0.5384,,,0.09295,1
+2026-12-09T18:46:41+00:00,opener,NBA,TOR @ MIL,Scottie Barnes,assists,over,6.5,bet365,,+115,,0.5,,,0.075,0
+2026-12-09T18:46:41+00:00,opener,NBA,TOR @ MIL,Tyler Herro,threePointersMade,over,2.5,bet365,,+105,,0.5,,,0.025,0
+2026-12-09T18:46:41+00:00,opener,NBA,TOR @ MIL,Ja'Kobe Walter,threePointersMade,over,2.5,bet365,,+122,,0.5,,,0.11,0
+2026-12-09T18:49:11+00:00,opener,NFL,LAC @ LV,LAC,points,away,2.5,nordicbet,,+103,,0.50917,,,0.03361,0
+2026-12-09T18:50:26+00:00,opener,NFL,LAC @ LV,Justin Herbert,passing_attempts,under,29.5,fanduel,,-106,,0.52769,,,0.02551,0
+2026-12-09T18:50:26+00:00,window,NFL,MIN @ NE,Mack Hollins,receiving_yards,over,27.5,hardrockbet,-115,-115,0.5178,0.5471,2.93,0.0,0.0229,0
+2026-12-09T18:50:26+00:00,window,NFL,MIN @ NE,Mack Hollins,receiving_yards,over,27.5,draftkings,-115,-115,0.5178,0.5471,2.93,0.0,0.0229,0
+2026-12-09T18:50:26+00:00,window,NFL,MIN @ NE,Mack Hollins,receiving_yards,over,28.5,espnbet,-105,-105,0.5178,0.5471,2.93,0.0,0.0682,0
+2026-12-09T18:50:26+00:00,window,NFL,MIN @ NE,Mack Hollins,receiving_yards,over,24.5,betparx,-115,-115,0.5178,0.5471,2.93,0.0,0.0229,0
+2026-12-09T18:50:26+00:00,window,NFL,MIN @ NE,Mack Hollins,receiving_yards,over,24.5,sugarhouse,-115,-115,0.5178,0.5471,2.93,0.0,0.0229,0
+2026-12-09T18:51:41+00:00,opener,NFL,TEN @ DET,Xavier Restrepo,receiving_yards,over,0.5,draftkings,,+104,,0.5,,,0.02,0
+2026-12-09T18:51:41+00:00,opener,NBA,IND @ WAS,Tyrese Haliburton,rebounds,over,3.5,fanduel,,+116,,0.5,,,0.08,0
+2026-12-09T18:51:41+00:00,opener,NBA,IND @ WAS,Tyrese Haliburton,rebounds,over,3.5,fliff,,+115,,0.5,,,0.075,1
+2026-12-09T18:51:41+00:00,opener,NBA,IND @ WAS,Tyrese Haliburton,rebounds,over,3.5,hardrockbet,,+120,,0.5,,,0.1,0
+2026-12-09T18:51:41+00:00,opener,NHL,SJ @ LA,Erik Haula,goals+assists,over,0.5,kalshi,,+159,,0.39597,,,0.02556,1
+2026-12-09T18:51:41+00:00,opener,NHL,SJ @ LA,Erik Haula,goals+assists,yes,,kalshi,,+159,,0.39597,,,0.02556,1
+2026-12-09T18:51:41+00:00,window,NBA,NYK @ CHA,OG Anunoby,rebounds,over,5.5,hardrockbet,+115,+115,0.433,0.5,6.7,0.0,0.075,0
+2026-12-09T18:51:41+00:00,window,NBA,NYK @ CHA,OG Anunoby,rebounds,over,5.5,fanduel,+116,+116,0.4367,0.5,6.33,0.0,0.08,0
+2026-12-09T18:51:41+00:00,window,NCAAB,MICH @ RUTG,MICH,points,away,-5.5,prophetexchange,+102,+102,0.4923,0.51,1.77,0.0,0.0301,1
+2026-12-09T18:52:56+00:00,opener,NCAAB,WSU @ WEB,WEB,points,home,,betrivers,,+350,,0.22724,,,0.02259,0
+2026-12-09T18:52:56+00:00,opener,NCAAB,WSU @ WEB,WEB,points,home,,sugarhouse,,+350,,0.22724,,,0.02259,0
+2026-12-09T18:52:56+00:00,opener,NCAAB,WSU @ WEB,WEB,points,home,,hardrockbet,,+350,,0.22724,,,0.02259,0
+2026-12-09T18:54:11+00:00,opener,NBA,IND @ WAS,Tyrese Haliburton,points,over,15.5,hardrockbet,,+110,,0.5,,,0.05,0
+2026-12-09T18:55:26+00:00,opener,NFL,LAC @ LV,LAC,points,away,2.5,nordicbet,,+103,,0.50917,,,0.03361,0
+2026-12-09T18:57:56+00:00,opener,NBA,IND @ WAS,AJ Dybantsa,rebounds,over,7.5,fanduel,,+124,,0.5,,,0.12,0
+2026-12-09T18:57:56+00:00,opener,NBA,IND @ WAS,AJ Dybantsa,threePointersMade,over,1.5,fanduel,,+120,,0.5,,,0.1,0
+2026-12-09T18:57:56+00:00,window,NFL,MIN @ NE,Mack Hollins,receiving_yards,over,29.5,fanduel,-114,-114,0.5,0.5444,4.44,0.0,0.0219,0
+2026-12-09T18:59:11+00:00,opener,NFL,MIN @ NE,Aaron Jones Sr.,touchdowns,over,1.5,polymarket,,+698,,0.38936,,,2.10712,1
+2026-12-09T18:59:11+00:00,opener,NFL,TB @ BAL,Baker Mayfield,passing_completions,over,19.5,fanatics,,+105,,0.5,,,0.025,0
+2026-12-09T18:59:11+00:00,opener,NBA,IND @ WAS,Tyrese Haliburton,assists,under,6.5,hardrockbet,,+120,,0.5,,,0.1,0
+2026-12-09T18:59:11+00:00,opener,NBA,NYK @ CHA,Brandon Miller,threePointersMade,under,2.5,caesars,,+104,,0.5,,,0.02,0
+2026-12-09T18:59:11+00:00,opener,NBA,NYK @ CHA,OG Anunoby,threePointersMade,under,1.5,caesars,,+126,,0.5,,,0.13,0
+2026-12-09T18:59:11+00:00,window,NFL,MIN @ NE,DeMario Douglas,receiving_yards,under,27.5,draftkings,-111,-111,0.5,0.5384,3.84,0.0,0.0234,0
+2026-12-09T18:59:11+00:00,window,NFL,TB @ BAL,Justice Hill,receiving_receptions,over,3.5,caesars,+132,+132,0.4274,0.4473,1.99,0.0,0.0377,0
+2026-12-09T18:59:11+00:00,window,NFL,TB @ BAL,Justice Hill,receiving_receptions,over,3.5,fanatics,+130,+130,0.4274,0.4473,1.99,0.0,0.0287,0
+2026-12-09T19:00:26+00:00,opener,NHL,DET @ NJ,Marco Kasper,shots_onGoal,under,1.5,novig,,-115,,0.5835,,,0.09089,1
+2026-12-09T19:00:26+00:00,opener,NHL,DET @ NJ,Jonas Siegenthaler,goals+assists,over,0.5,fanatics,,+240,,0.31612,,,0.07482,0
+2026-12-09T19:00:26+00:00,opener,NHL,DET @ NJ,Jonas Siegenthaler,goals+assists,yes,,fanatics,,+240,,0.31612,,,0.07482,0
+2026-12-09T19:00:26+00:00,opener,NHL,DET @ NJ,Daniil Tarasov,goalie_saves,over,26.5,kalshi,,+124,,0.47539,,,0.06488,1
+2026-12-09T19:00:26+00:00,window,NFL,TB @ BAL,Jacoby Brissett,passing_touchdowns,no,,hardrockbet,+300,+300,0.2352,0.2621,2.69,0.0,0.0484,0
+2026-12-09T19:01:41+00:00,opener,NFL,MIN @ NE,Aaron Jones Sr.,rushing_yards,over,39.5,polymarket,,+112,,0.5,,,0.06,1
+2026-12-09T19:01:41+00:00,opener,NFL,TB @ BAL,Rashod Bateman,receiving_receptions,under,1.5,fanduel,,+128,,0.5,,,0.14,0
+2026-12-09T19:01:41+00:00,opener,NFL,LAC @ LV,Quentin Johnston,touchdowns,yes,,draftkings,,+550,,0.16256,,,0.05666,0
+2026-12-09T19:01:41+00:00,opener,NFL,LAC @ LV,Brock Bowers,receiving_yards,under,64.5,prophetexchange,,+108,,0.5,,,0.04,1
+2026-12-09T19:01:41+00:00,window,NFL,TB @ BAL,Cade Otton,receiving_yards,under,28.5,fanduel,-114,-114,0.5095,0.5648,5.54,0.0,0.0603,0
+2026-12-09T19:01:41+00:00,window,NFL,TB @ BAL,Rashod Bateman,receiving_receptions,under,2.5,bet365,-125,-125,0.5565,0.578,2.15,0.0,0.0404,0
+2026-12-09T19:02:56+00:00,opener,NFL,ATL @ CLE,Kyle Pitts Sr.,receiving_receptions,over,3.5,betmgm,,+130,,0.45645,,,0.04984,0
+2026-12-09T19:02:56+00:00,opener,NBA,NOP @ BKN,Julius Randle,assists,under,4.5,fanatics,,+105,,0.5,,,0.025,0
+2026-12-09T19:02:56+00:00,opener,NBA,NOP @ BKN,Julius Randle,rebounds,over,6.5,fanatics,,+110,,0.5,,,0.05,0
+2026-12-09T19:02:56+00:00,opener,NBA,NOP @ BKN,Julius Randle,threePointersMade,under,1.5,fanatics,,+110,,0.5,,,0.05,0
+2026-12-09T19:02:56+00:00,opener,NBA,NOP @ BKN,Jeremiah Fears,assists,under,5.5,fanatics,,+110,,0.5,,,0.05,0
+2026-12-09T19:02:56+00:00,opener,NBA,NOP @ BKN,Jeremiah Fears,threePointersMade,over,1.5,fanatics,,+125,,0.5,,,0.125,0
+2026-12-09T19:02:56+00:00,opener,NBA,NOP @ BKN,Mikel Brown Jr.,threePointersMade,over,2.5,fanatics,,+130,,0.5,,,0.15,0
+2026-12-09T19:02:56+00:00,opener,NBA,TOR @ MIL,Jaime Jaquez Jr.,threePointersMade,over,1.5,bet365,,+130,,0.5,,,0.15,0
+2026-12-09T19:02:56+00:00,opener,NBA,TOR @ MIL,Kel'el Ware,threePointersMade,over,1.5,bet365,,+160,,0.5,,,0.3,0
+2026-12-09T19:02:56+00:00,opener,NBA,TOR @ MIL,Scottie Barnes,threePointersMade,over,1.5,bet365,,+170,,0.5,,,0.35,0
+2026-12-09T19:02:56+00:00,window,NFL,TB @ BAL,Rashod Bateman,receiving_receptions,under,1.5,fanduel,+128,+128,0.5,0.4633,-3.67,0.0,0.0563,0
+2026-12-09T19:04:11+00:00,opener,NFL,MIN @ NE,DeMario Douglas,receiving_yards,under,25.5,fanatics,,+100,,0.5384,,,0.0768,0
+2026-12-09T19:04:11+00:00,opener,NBA,IND @ WAS,Pascal Siakam,assists,over,3.5,fanduel,,+124,,0.5,,,0.12,0
+2026-12-09T19:04:11+00:00,opener,NBA,IND @ WAS,Pascal Siakam,assists,over,3.5,fliff,,+125,,0.5,,,0.125,1
+2026-12-09T19:04:11+00:00,window,NCAAF,APY @ SFA,APY,points,away,,kalshi,+331,+331,0.2298,0.2519,2.21,0.0,0.0858,1
+2026-12-09T19:05:26+00:00,opener,NFL,MIN @ NE,Aaron Jones Sr.,rushing_yards,over,39.5,polymarket,,+112,,0.5,,,0.06,1
+2026-12-09T19:05:26+00:00,opener,NFL,MIN @ NE,Aaron Jones Sr.,receiving_yards,over,14.5,polymarket,,+143,,0.50843,,,0.23548,1
+2026-12-09T19:05:26+00:00,opener,NFL,TB @ BAL,Jacoby Brissett,touchdowns,yes,,draftkings,,+700,,0.12875,,,0.03002,0
+2026-12-09T19:05:26+00:00,opener,NFL,TB @ BAL,Jacoby Brissett,touchdowns,yes,,bovada,,+700,,0.12875,,,0.03002,0
+2026-12-09T19:05:26+00:00,opener,NFL,TB @ BAL,Jacoby Brissett,touchdowns,yes,,betmgm,,+775,,0.12875,,,0.12659,0
+2026-12-09T19:05:26+00:00,opener,NBA,CHI @ ORL,Matas Buzelis,points,over,17.5,fanatics,,+105,,0.5,,,0.025,0
+2026-12-09T19:05:26+00:00,opener,NBA,IND @ WAS,Trae Young,assists,over,8.5,fanduel,,+112,,0.5,,,0.06,0
+2026-12-09T19:05:26+00:00,opener,NBA,IND @ WAS,Trae Young,rebounds,over,2.5,bet365,,+110,,0.5,,,0.05,0
+2026-12-09T19:05:26+00:00,opener,NHL,TOR @ DAL,Arttu Hyry,goals+assists,over,0.5,fanatics,,+145,,0.5,,,0.225,0
+2026-12-09T19:05:26+00:00,opener,NHL,TOR @ DAL,Arttu Hyry,goals+assists,yes,,fanatics,,+145,,0.5,,,0.225,0
+2026-12-09T19:05:26+00:00,opener,NCAAB,WVU @ PITT,Finley Bizjack,threePointersMade,under,1.5,prophetexchange,,+120,,0.5,,,0.1,1
+2026-12-09T19:06:41+00:00,opener,NBA,IND @ WAS,AJ Dybantsa,rebounds,over,7.5,hardrockbet,,+120,,0.5,,,0.1,0
+2026-12-09T19:06:41+00:00,opener,NBA,TOR @ MIL,TOR @ MIL,points,under,224.5,prophetexchange,,+111,,0.5,,,0.055,1
+2026-12-09T19:06:41+00:00,window,NBA,IND @ WAS,AJ Dybantsa,threePointersMade,over,1.5,fanatics,+140,+140,0.5,0.4283,-7.17,0.0,0.0278,0
+2026-12-09T19:07:56+00:00,opener,NFL,MIN @ NE,Tommy DeVito,rushing_yards,under,9.5,polymarket,,+131,,0.5,,,0.155,1
+2026-12-09T19:07:56+00:00,opener,NFL,MIN @ NE,Eli Raridon,receiving_receptions,under,1.5,polymarket,,+121,,0.6008,,,0.32778,1
+2026-12-09T19:07:56+00:00,opener,NBA,IND @ WAS,Kyshawn George,threePointersMade,over,2.5,fanduel,,+134,,0.5,,,0.17,0
+2026-12-09T19:07:56+00:00,opener,NHL,TOR @ DAL,Nils Lundkvist,points,over,0.5,kalshi,,+1775,,0.05941,,,0.11391,1
+2026-12-09T19:07:56+00:00,opener,NHL,TOR @ DAL,Nils Lundkvist,points,yes,,kalshi,,+1775,,0.05941,,,0.11391,1
+2026-12-09T19:09:11+00:00,opener,NBA,TOR @ MIL,TOR @ MIL,points,under,224.5,polymarket,,+107,,0.5,,,0.035,1
+2026-12-09T19:11:41+00:00,window,NCAAB,RID @ GTWN,RID @ GTWN,points,over,145.5,fanduel,-110,-110,0.5,0.5351,3.51,0.0,0.0215,0
+2026-12-09T19:12:56+00:00,opener,NBA,IND @ WAS,Kyshawn George,assists,over,4.5,fanduel,,+130,,0.5,,,0.15,0
+2026-12-09T19:12:56+00:00,opener,NBA,IND @ WAS,Trae Young,assists,over,8.5,hardrockbet,,+110,,0.5,,,0.05,0
+2026-12-09T19:12:56+00:00,opener,NBA,IND @ WAS,AJ Dybantsa,rebounds+assists,over,10.5,fanduel,,+104,,0.5,,,0.02,0
+2026-12-09T19:12:56+00:00,opener,NBA,IND @ WAS,Trae Young,rebounds,over,2.5,fanduel,,+110,,0.5,,,0.05,0
+2026-12-09T19:12:56+00:00,window,NCAAF,IND @ BYU,Brock Schott,receiving_receptions,over,1.5,fanduel,+124,+124,0.5,0.4822,-1.78,0.0,0.08,0
+2026-12-09T19:12:56+00:00,window,NCAAF,IND @ BYU,Brock Schott,receiving_receptions,over,1.5,betonline,+128,+128,0.5,0.4822,-1.78,0.0,0.0993,0
+2026-12-09T19:12:56+00:00,window,NCAAF,IND @ BYU,Brock Schott,receiving_receptions,over,1.5,bovada,+128,+128,0.5,0.4822,-1.78,0.0,0.0993,0
+2026-12-09T19:14:11+00:00,opener,NCAAF,YSU @ SDKS,YSU,points,away,,betparx,,+410,,0.20392,,,0.03999,0
+2026-12-09T19:14:11+00:00,opener,NCAAF,YSU @ SDKS,YSU,points,away,,betrivers,,+410,,0.20392,,,0.03999,0
+2026-12-09T19:14:11+00:00,opener,NCAAF,YSU @ SDKS,YSU,points,away,,sugarhouse,,+410,,0.20392,,,0.03999,0
+2026-12-09T19:15:26+00:00,opener,NBA,IND @ WAS,Kyshawn George,assists,over,4.5,fliff,,+115,,0.5,,,0.075,1
+2026-12-09T19:15:26+00:00,opener,NBA,IND @ WAS,Trae Young,points+assists,over,25.5,hardrockbet,,+120,,0.5,,,0.1,0
+2026-12-09T19:15:26+00:00,opener,NBA,IND @ WAS,Trae Young,points+assists,over,25.5,fliff,,+105,,0.5,,,0.025,1
+2026-12-09T19:15:26+00:00,opener,NBA,IND @ WAS,Trae Young,rebounds,over,2.5,fanatics,,+115,,0.5,,,0.075,0
+2026-12-09T19:15:26+00:00,opener,NBA,IND @ WAS,Trae Young,rebounds,over,2.5,fliff,,+105,,0.5,,,0.025,1
+2026-12-09T19:15:26+00:00,opener,NBA,IND @ WAS,AJ Dybantsa,assists,over,3.5,fanatics,,+135,,0.5,,,0.175,0
+2026-12-09T19:15:26+00:00,opener,NBA,IND @ WAS,Pascal Siakam,assists,over,3.5,hardrockbet,,+130,,0.5,,,0.15,0
+2026-12-09T19:15:26+00:00,window,NCAAB,DEN @ SHSU,DEN,points,away,6.5,novig,+106,+108,0.5179,0.4933,-2.45,-0.47,0.0261,1
+2026-12-09T19:15:26+00:00,window,NCAAB,DEN @ SHSU,DEN,points,away,6.5,prophetexchange,+112,+112,0.5179,0.4933,-2.45,0.0,0.0458,1
+2026-12-09T19:16:41+00:00,opener,NFL,KC @ CIN,KC,points,away,-3.0,tab,,-105,,0.52816,,,0.03117,0
+2026-12-09T19:16:41+00:00,opener,NHL,TOR @ DAL,Auston Matthews,points,over,1.5,espnbet,,+800,,0.36665,,,2.29982,0
+2026-12-09T19:16:41+00:00,opener,NHL,TOR @ DAL,Jack Roslovic,points,over,1.5,espnbet,,+2500,,0.19879,,,4.16849,0
+2026-12-09T19:16:41+00:00,opener,NHL,TOR @ DAL,Jamie Benn,points,over,1.5,espnbet,,+2500,,0.17969,,,3.67199,0
+2026-12-09T19:16:41+00:00,opener,NHL,TOR @ DAL,Jason Robertson,points,over,1.5,espnbet,,+600,,0.41487,,,1.90412,0
+2026-12-09T19:16:41+00:00,opener,NHL,TOR @ DAL,John Tavares,points,over,1.5,espnbet,,+1800,,0.25953,,,3.93108,0
+2026-12-09T19:16:41+00:00,opener,NHL,TOR @ DAL,Kirill Marchenko,points,over,1.5,espnbet,,+1800,,0.25953,,,3.93108,0
+2026-12-09T19:16:41+00:00,opener,NHL,TOR @ DAL,Mikko Rantanen,points,over,1.5,espnbet,,+750,,0.38467,,,2.26966,0
+2026-12-09T19:16:41+00:00,opener,NHL,TOR @ DAL,Miro Heiskanen,points,over,1.5,espnbet,,+3000,,0.17626,,,4.46398,0
+2026-12-09T19:16:41+00:00,opener,NHL,TOR @ DAL,Roope Hintz,points,over,1.5,espnbet,,+1100,,0.31697,,,2.80367,0
+2026-12-09T19:16:41+00:00,opener,NHL,TOR @ DAL,Tyler Seguin,points,over,1.5,espnbet,,+2000,,0.21735,,,3.56441,0
+2026-12-09T19:16:41+00:00,opener,NHL,TOR @ DAL,William Nylander,points,over,1.5,espnbet,,+1500,,0.26697,,,3.27158,0
+2026-12-09T19:16:41+00:00,opener,NHL,TOR @ DAL,Wyatt Johnston,points,over,1.5,espnbet,,+700,,0.38272,,,2.06175,0
+2026-12-09T19:17:56+00:00,opener,NFL,MIN @ NE,Tommy DeVito,passing_touchdowns,over,1.5,polymarket,,+193,,0.65105,,,0.90758,1
+2026-12-09T19:19:11+00:00,opener,NFL,MIN @ NE,Aaron Jones Sr.,touchdowns,over,1.5,polymarket,,+698,,0.38936,,,2.10712,1
+2026-12-09T19:19:11+00:00,opener,NHL,TOR @ DAL,Jamie Benn,assists,over,0.5,bet365,,+330,,0.25591,,,0.10039,0
+2026-12-09T19:19:11+00:00,opener,NHL,TOR @ DAL,Jamie Benn,assists,yes,,bet365,,+330,,0.25591,,,0.10039,0
+2026-12-09T19:19:11+00:00,window,NFL,TB @ BAL,Rashod Bateman,receiving_receptions,under,1.5,fanduel,+128,+128,0.4328,0.5,6.72,0.0,0.14,0
+2026-12-09T19:20:26+00:00,window,NFL,TB @ BAL,Rashod Bateman,receiving_receptions,over,2.5,caesars,+155,+155,0.4435,0.4138,-2.97,0.0,0.0552,0
+2026-12-09T19:20:26+00:00,window,NFL,TB @ BAL,Rashod Bateman,receiving_receptions,under,2.5,bet365,-125,-125,0.5862,0.6087,2.25,0.0,0.0956,0
+2026-12-09T19:21:41+00:00,opener,NFL,MIN @ NE,Aaron Jones Sr.,receiving_yards,over,14.5,polymarket,,+143,,0.50843,,,0.23548,1
+2026-12-09T19:21:41+00:00,opener,NBA,IND @ WAS,Kyshawn George,assists,over,4.5,hardrockbet,,+125,,0.5,,,0.125,0
+2026-12-09T19:21:41+00:00,opener,NBA,IND @ WAS,AJ Dybantsa,rebounds+assists,over,10.5,hardrockbet,,+105,,0.5,,,0.025,0
+2026-12-09T19:21:41+00:00,opener,NBA,IND @ WAS,Kyshawn George,rebounds+assists,over,9.5,bet365,,+105,,0.5,,,0.025,0
+2026-12-09T19:21:41+00:00,opener,NBA,IND @ WAS,Kyshawn George,rebounds+assists,over,9.5,fliff,,+105,,0.5,,,0.025,1
+2026-12-09T19:21:41+00:00,opener,NBA,IND @ WAS,Anthony Davis,threePointersMade,over,0.5,fanatics,,+105,,0.5,,,0.025,0
+2026-12-09T19:21:41+00:00,opener,NBA,IND @ WAS,Anthony Davis,threePointersMade,yes,,fanatics,,+105,,0.5,,,0.025,0
+2026-12-09T19:21:41+00:00,opener,NBA,IND @ WAS,Kyshawn George,threePointersMade,over,2.5,hardrockbet,,+125,,0.5,,,0.125,0
+2026-12-09T19:21:41+00:00,opener,NBA,IND @ WAS,AJ Dybantsa,assists,over,3.5,hardrockbet,,+145,,0.5,,,0.225,0
+2026-12-09T19:21:41+00:00,opener,NBA,IND @ WAS,Trae Young,threePointersMade,over,2.5,fliff,,+130,,0.5,,,0.15,1
+2026-12-09T19:21:41+00:00,opener,NBA,IND @ WAS,Trae Young,threePointersMade,over,2.5,hardrockbet,,+145,,0.5,,,0.225,0
+2026-12-09T19:21:41+00:00,window,NFL,MIN @ NE,DeMario Douglas,receiving_receptions,over,3.5,prophetexchange,+164,+164,0.425,0.4088,-1.63,0.0,0.0791,1
+2026-12-09T19:22:56+00:00,window,NFL,TB @ BAL,Rashod Bateman,receiving_receptions,over,2.5,fanatics,+125,+125,0.3913,0.4675,7.62,0.0,0.0519,0
+2026-12-09T19:22:56+00:00,window,NFL,TB @ BAL,Rashod Bateman,receiving_receptions,over,2.5,bovada,+140,+140,0.4138,0.4675,5.37,0.0,0.1221,0
+2026-12-09T19:22:56+00:00,window,NFL,TB @ BAL,Rashod Bateman,receiving_receptions,over,2.5,fliff,+135,+135,0.4138,0.4675,5.37,0.0,0.0987,1
+2026-12-09T19:24:11+00:00,opener,NBA,IND @ WAS,AJ Dybantsa,assists,over,3.5,fanduel,,+146,,0.5,,,0.23,0
+2026-12-09T19:24:11+00:00,opener,NHL,TOR @ DAL,David Perron,points,over,0.5,novig,,+809,,0.1228,,,0.11622,1
+2026-12-09T19:24:11+00:00,opener,NHL,TOR @ DAL,David Perron,points,yes,,novig,,+809,,0.1228,,,0.11622,1
+2026-12-09T19:24:11+00:00,opener,NHL,SJ @ LA,Collin Graf,goals+assists,over,0.5,betrivers,,+225,,0.35437,,,0.15172,0
+2026-12-09T19:24:11+00:00,opener,NHL,SJ @ LA,Collin Graf,goals+assists,over,0.5,fanatics,,+230,,0.35437,,,0.16944,0
+2026-12-09T19:24:11+00:00,opener,NHL,SJ @ LA,Collin Graf,goals+assists,yes,,betrivers,,+225,,0.35437,,,0.15172,0
+2026-12-09T19:24:11+00:00,opener,NHL,SJ @ LA,Collin Graf,goals+assists,yes,,fanatics,,+230,,0.35437,,,0.16944,0
+2026-12-09T19:24:11+00:00,opener,NHL,SJ @ LA,Kiefer Sherwood,goals+assists,over,0.5,betrivers,,+188,,0.37126,,,0.06922,0
+2026-12-09T19:24:11+00:00,opener,NHL,SJ @ LA,Kiefer Sherwood,goals+assists,over,0.5,fanatics,,+200,,0.37126,,,0.11377,0
+2026-12-09T19:24:11+00:00,opener,NHL,SJ @ LA,Kiefer Sherwood,goals+assists,yes,,betrivers,,+188,,0.37126,,,0.06922,0
+2026-12-09T19:24:11+00:00,opener,NHL,SJ @ LA,Kiefer Sherwood,goals+assists,yes,,fanatics,,+200,,0.37126,,,0.11377,0
+2026-12-09T19:24:11+00:00,window,NHL,TOR @ DAL,David Perron,points,over,0.5,draftkings,+750,+750,0.1064,0.1228,1.64,0.0,0.0438,0
+2026-12-09T19:24:11+00:00,window,NHL,TOR @ DAL,David Perron,points,yes,,bet365,+750,+750,0.1064,0.1228,1.64,0.0,0.0438,0
+2026-12-09T19:24:11+00:00,window,NHL,TOR @ DAL,David Perron,points,yes,,draftkings,+750,+750,0.1064,0.1228,1.64,0.0,0.0438,0
+2026-12-09T19:25:26+00:00,opener,NFL,MIN @ NE,Tommy DeVito,rushing_longestRush,over,8.5,prophetexchange,,+103,,0.50405,,,0.02321,1
+2026-12-09T19:25:26+00:00,window,NBA,IND @ WAS,Tyrese Haliburton,rebounds,over,3.5,fanduel,+118,+118,0.4279,0.5,7.21,0.0,0.09,0
+2026-12-09T19:25:26+00:00,window,NBA,IND @ WAS,Tyrese Haliburton,rebounds,over,3.5,fliff,+115,+115,0.4283,0.5,7.17,0.0,0.075,1
+2026-12-09T19:25:26+00:00,window,NBA,IND @ WAS,Tyrese Haliburton,rebounds,over,3.5,hardrockbet,+120,+120,0.4283,0.5,7.17,0.0,0.1,0
+2026-12-09T19:26:41+00:00,opener,NFL,TB @ BAL,Matt Hibner,receiving_receptions,no,,hardrockbet,,+170,,0.45198,,,0.22034,0
+2026-12-09T19:26:41+00:00,opener,NBA,IND @ WAS,Kyshawn George,rebounds+assists,over,9.5,fliff,,+105,,0.5,,,0.025,1
+2026-12-09T19:26:41+00:00,opener,NBA,IND @ WAS,Kyshawn George,rebounds+assists,over,9.5,hardrockbet,,+120,,0.5,,,0.1,0
+2026-12-09T19:26:41+00:00,opener,NBA,OKC @ PHX,Devin Booker,threePointersMade,over,2.5,fanduel,,+140,,0.5,,,0.2,0
+2026-12-09T19:26:41+00:00,opener,NBA,OKC @ PHX,Devin Booker,assists,over,5.5,fanduel,,+110,,0.5,,,0.05,0
+2026-12-09T19:26:41+00:00,opener,NBA,OKC @ PHX,Ajay Mitchell,threePointersMade,over,1.5,fanduel,,+164,,0.5,,,0.32,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,3.0,fanduel,-110,-110,0.5092,0.5376,2.84,0.0,0.0263,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,3.0,lowvig,-110,-110,0.5092,0.5376,2.84,0.0,0.0263,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,2.5,playup,+100,+100,0.5092,0.5376,2.84,0.0,0.0751,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,2.5,1xbet,+107,+107,0.5092,0.5376,2.84,0.0,0.1128,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,2.5,ballybet,+105,+105,0.5092,0.5376,2.84,0.0,0.102,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,2.5,betparx,+105,+105,0.5092,0.5376,2.84,0.0,0.102,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,2.5,tabtouch,+104,+104,0.5092,0.5376,2.84,0.0,0.0966,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,2.5,unibet,+105,+105,0.5092,0.5376,2.84,0.0,0.102,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,2.5,sugarhouse,+105,+105,0.5092,0.5376,2.84,0.0,0.102,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,2.5,polymarket,+112,+112,0.5092,0.5376,2.84,0.0,0.1397,1
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,2.5,bet365,+111,+111,0.5092,0.5376,2.84,0.0,0.1343,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,2.5,pointsbet,+100,+100,0.5092,0.5376,2.84,0.0,0.0751,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,2.5,fliff,+105,+105,0.5092,0.5376,2.84,0.0,0.102,1
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,3.0,prophetexchange,-109,-109,0.5092,0.5376,2.84,0.0,0.0308,1
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,2.5,betsson,+103,+103,0.5092,0.5376,2.84,0.0,0.0913,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,2.5,nordicbet,+103,+103,0.5092,0.5376,2.84,0.0,0.0913,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,3.0,hardrockbet,-110,-110,0.5092,0.5376,2.84,0.0,0.0263,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,2.5,kalshi,+109,+109,0.5092,0.5376,2.84,0.0,0.1235,1
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,3.0,tab,-111,-111,0.5092,0.5376,2.84,0.0,0.0219,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,3.0,matchbook,-111,-111,0.5092,0.5376,2.84,0.0,0.0219,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,3.0,fanatics,-110,-110,0.5092,0.5376,2.84,0.0,0.0263,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,2.5,tipico,+100,+100,0.5092,0.5376,2.84,0.0,0.0751,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,3.0,everygame,-110,-110,0.5092,0.5376,2.84,0.0,0.0263,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,LAC,points,away,3.0,mybookie,-110,-110,0.5092,0.5376,2.84,0.0,0.0263,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,Mike Washington,touchdowns,yes,,bet365,+290,+290,0.254,0.2713,1.73,0.0,0.0581,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,Mike Washington,touchdowns,yes,,betmgm,+310,+310,0.254,0.2713,1.73,0.0,0.1124,0
+2026-12-09T19:26:41+00:00,window,NFL,LAC @ LV,Mike Washington,touchdowns,yes,,fanduel,+300,+300,0.254,0.2713,1.73,0.0,0.0852,0
+2026-12-09T19:27:56+00:00,opener,NFL,CHI @ MIA,CHI,points,over,30.5,polymarket,,+107,,0.49332,,,0.02117,1
+2026-12-09T19:27:56+00:00,window,NCAAB,JMU @ NCAT,NCAT,points,home,4.5,888sport,+100,+100,0.5022,0.5211,1.88,0.0,0.0421,0
+2026-12-09T19:27:56+00:00,window,NCAAB,JMU @ NCAT,NCAT,points,home,4.5,polymarket,-101,-101,0.5022,0.5211,1.88,0.0,0.037,1
+2026-12-09T19:27:56+00:00,window,NCAAB,JMU @ NCAT,NCAT,points,home,4.5,kalshi,+101,+101,0.5022,0.5211,1.88,0.0,0.0473,1
+2026-12-09T19:27:56+00:00,window,NBA,NYK @ CHA,Brandon Miller,threePointersMade,over,2.5,bet365,+100,+100,0.5043,0.5203,1.6,0.0,0.0406,0
+2026-12-09T19:29:11+00:00,window,NFL,DEN @ NYJ,Jaylen Waddle,receiving_yards,under,39.5,espnbet,+100,+100,0.5,0.5235,2.35,0.0,0.0471,0
+2026-12-09T19:30:26+00:00,opener,NFL,LAC @ LV,LAC,points,away,2.5,betanysports,,+100,,0.53245,,,0.06491,0
+2026-12-09T19:30:26+00:00,opener,NBA,OKC @ PHX,Dillon Brooks,threePointersMade,under,1.5,fliff,,+120,,0.5,,,0.1,1
+2026-12-09T19:30:26+00:00,opener,NBA,OKC @ PHX,Dillon Brooks,threePointersMade,under,1.5,fanduel,,+124,,0.5,,,0.12,0
+2026-12-09T19:30:26+00:00,window,NBA,OKC @ PHX,Jared McCain,threePointersMade,over,2.5,bet365,+125,+125,0.5,0.4759,-2.41,0.0,0.0708,0
+2026-12-09T19:30:26+00:00,window,NFL,CHI @ MIA,CHI @ MIA,points,under,40.5,polymarket,+103,+103,0.5089,0.5255,1.65,0.0,0.0667,1
