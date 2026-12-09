@@ -3180,3 +3180,25 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-09T05:21:29+00:00,opener,NHL,DET @ NJ,Luke Evangelista,points,yes,,draftkings,,+310,,0.26316,,,0.07895,0
 2026-12-09T05:21:29+00:00,opener,NHL,DET @ NJ,Timo Meier,points,yes,,draftkings,,+220,,0.34146,,,0.09268,0
 2026-12-09T05:22:44+00:00,window,NCAAB,MLR @ SHU,MLR @ SHU,points,under,150.5,bet365,-111,-111,0.4951,0.542,4.69,0.0,0.0303,0
+2026-12-09T13:35:23+00:00,window,NFL,KC @ CIN,Kenneth Walker III,receiving_yards,under,19.5,betparx,-114,-113,0.5,0.5506,5.06,-0.22,0.0378,0
+2026-12-09T13:35:23+00:00,window,NFL,KC @ CIN,Kenneth Walker III,receiving_yards,under,19.5,betrivers,-115,-114,0.5,0.5506,5.06,-0.22,0.0335,0
+2026-12-09T13:35:23+00:00,window,NFL,KC @ CIN,Ja'Marr Chase,receiving_receptions,under,6.5,bet365,+135,+135,0.4328,0.4692,3.63,0.0,0.1026,0
+2026-12-09T13:35:23+00:00,window,NFL,DEN @ NYJ,Jonah Coleman,receiving_receptions,under,2.5,bet365,-116,-116,0.5408,0.5752,3.44,0.0,0.071,0
+2026-12-09T13:35:23+00:00,window,NHL,TOR @ DAL,Jack Roslovic,assists,over,0.5,novig,+300,+300,0.3008,0.2709,-2.99,0.0,0.0835,1
+2026-12-09T13:35:23+00:00,window,NHL,TOR @ DAL,Jack Roslovic,assists,yes,,novig,+300,+300,0.3008,0.2709,-2.99,0.0,0.0835,1
+2026-12-09T13:35:23+00:00,window,NHL,SJ @ LA,SJ @ LA,points,under,6.0,betmgm,+100,+100,0.4892,0.5171,2.79,0.0,0.0342,0
+2026-12-09T13:35:23+00:00,window,NHL,DET @ NJ,Viktor Arvidsson,assists,over,0.5,hardrockbet,+190,+195,0.3276,0.3527,2.51,-0.58,0.0405,0
+2026-12-09T13:35:23+00:00,window,NHL,DET @ NJ,Viktor Arvidsson,assists,yes,,hardrockbet,+190,+195,0.3276,0.3527,2.51,-0.58,0.0405,0
+2026-12-09T13:35:23+00:00,window,NFL,NO @ CAR,Juwan Johnson,receiving_receptions,over,1.5,bet365,-105,-105,0.5,0.5231,2.31,0.0,0.0212,0
+2026-12-09T13:35:23+00:00,window,NHL,TOR @ DAL,Darren Raddysh,points,over,0.5,betonline,+600,+600,0.1277,0.1486,2.09,0.0,0.0402,0
+2026-12-09T13:35:23+00:00,window,NHL,TOR @ DAL,Darren Raddysh,points,over,0.5,draftkings,+650,+650,0.1277,0.1486,2.09,0.0,0.1146,0
+2026-12-09T13:35:23+00:00,window,NHL,TOR @ DAL,Darren Raddysh,points,yes,,bet365,+650,+650,0.1277,0.1486,2.09,0.0,0.1146,0
+2026-12-09T13:35:23+00:00,window,NHL,TOR @ DAL,Darren Raddysh,points,yes,,bovada,+600,+600,0.1277,0.1486,2.09,0.0,0.0402,0
+2026-12-09T13:35:23+00:00,window,NHL,TOR @ DAL,Darren Raddysh,points,yes,,betonline,+600,+600,0.1277,0.1486,2.09,0.0,0.0402,0
+2026-12-09T13:35:23+00:00,window,NHL,TOR @ DAL,Darren Raddysh,points,yes,,draftkings,+650,+650,0.1277,0.1486,2.09,0.0,0.1146,0
+2026-12-09T13:35:23+00:00,window,NFL,ATL @ CLE,Andy Dalton,passing_touchdowns,under,0.5,draftkings,+168,+168,0.4081,0.3896,-1.85,0.0,0.0442,0
+2026-12-09T13:35:23+00:00,window,NFL,ATL @ CLE,Andy Dalton,passing_touchdowns,no,,draftkings,+168,+168,0.4081,0.3896,-1.85,0.0,0.0442,0
+2026-12-09T13:35:23+00:00,window,NFL,DEN @ NYJ,Garrett Wilson,receiving_receptions,under,3.5,hardrockbet,+125,+125,0.4704,0.4541,-1.63,0.0,0.0218,0
+2026-12-09T13:35:23+00:00,window,NHL,TOR @ DAL,Morgan Rielly,goals+assists,over,0.5,novig,+251,+251,0.3232,0.307,-1.62,0.0,0.0774,1
+2026-12-09T13:35:23+00:00,window,NHL,TOR @ DAL,Morgan Rielly,goals+assists,yes,,novig,+251,+251,0.3232,0.307,-1.62,0.0,0.0774,1
+2026-12-09T13:35:23+00:00,window,NHL,DET @ NJ,DET @ NJ,points,under,5.5,betrivers,+114,+112,0.539,0.5235,-1.55,0.44,0.1099,0
