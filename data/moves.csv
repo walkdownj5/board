@@ -2956,3 +2956,30 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-08T20:13:27+00:00,opener,NBA,BOS @ ATL,Kingston Flemings,doubleDouble,yes,,fliff,,+3015,,0.04168,,,0.29827,1
 2026-12-08T20:13:27+00:00,opener,NBA,BOS @ ATL,Payton Pritchard,doubleDouble,yes,,fliff,,+2190,,0.04618,,,0.05746,1
 2026-12-08T20:13:27+00:00,opener,NBA,SAS @ MEM,Kris Murray,doubleDouble,yes,,fliff,,+2930,,0.03743,,,0.13422,1
+2026-12-09T01:17:12+00:00,window,NHL,SEA @ SJ,Mackie Samoskevich,shots_onGoal,under,1.5,betmgm,+165,+165,0.6244,0.3909,-23.35,0.0,0.036,0
+2026-12-09T01:17:12+00:00,window,NBA,SAS @ MEM,Julian Champagnie,points,under,7.5,fanatics,-105,-105,0.4797,0.5438,6.41,0.0,0.0618,0
+2026-12-09T01:17:12+00:00,window,NFL,DEN @ NYJ,DEN,points,away,-3.5,ballybet,+112,+112,0.4574,0.5069,4.94,0.0,0.0746,0
+2026-12-09T01:17:12+00:00,window,NFL,DEN @ NYJ,DEN,points,away,-3.5,betparx,+112,+112,0.4574,0.5069,4.94,0.0,0.0746,0
+2026-12-09T01:17:12+00:00,window,NFL,DEN @ NYJ,DEN,points,away,-3.5,tabtouch,+110,+110,0.4574,0.5069,4.94,0.0,0.0644,0
+2026-12-09T01:17:12+00:00,window,NFL,DEN @ NYJ,DEN,points,away,-3.5,unibet,+112,+112,0.4574,0.5069,4.94,0.0,0.0746,0
+2026-12-09T01:17:12+00:00,window,NFL,DEN @ NYJ,DEN,points,away,-3.5,sugarhouse,+112,+112,0.4574,0.5069,4.94,0.0,0.0746,0
+2026-12-09T01:17:12+00:00,window,NFL,IND @ PHI,PHI,points,under,21.5,novig,-115,-115,0.5048,0.5459,4.11,0.0,0.0206,1
+2026-12-09T01:17:12+00:00,window,NFL,IND @ PHI,PHI,points,under,21.5,fanduel,-115,-115,0.5048,0.5459,4.11,0.0,0.0206,0
+2026-12-09T01:17:12+00:00,window,NFL,MIN @ NE,Corey Kiner,rushing_yards,under,18.5,betmgm,-110,-110,0.4937,0.5343,4.06,0.0,0.02,0
+2026-12-09T01:17:12+00:00,window,NBA,SAS @ MEM,Isaiah Stewart,blocks,under,0.5,betrivers,+163,+165,0.3803,0.4167,3.64,-0.29,0.1042,0
+2026-12-09T01:17:12+00:00,window,NBA,SAS @ MEM,Isaiah Stewart,blocks,under,0.5,betparx,+163,+165,0.3803,0.4167,3.64,-0.29,0.1042,0
+2026-12-09T01:17:12+00:00,window,NBA,SAS @ MEM,Isaiah Stewart,blocks,no,,betrivers,+163,+165,0.3803,0.4167,3.64,-0.29,0.1042,0
+2026-12-09T01:17:12+00:00,window,NBA,SAS @ MEM,Isaiah Stewart,blocks,no,,betparx,+163,+165,0.3803,0.4167,3.64,-0.29,0.1042,0
+2026-12-09T01:17:12+00:00,window,NFL,ATL @ CLE,ATL,points,away,4.0,lowvig,-103,-105,0.5,0.5303,3.03,0.48,0.0354,0
+2026-12-09T01:17:12+00:00,window,NFL,ATL @ CLE,ATL,points,away,3.5,888sport,+100,+100,0.5,0.5303,3.03,0.0,0.0606,0
+2026-12-09T01:17:12+00:00,window,NFL,ATL @ CLE,ATL,points,away,4.0,bookmakereu,-108,-106,0.5,0.5303,3.03,-0.47,0.0306,0
+2026-12-09T01:17:12+00:00,window,NFL,ATL @ CLE,ATL,points,away,4.0,matchbook,-104,-106,0.5,0.5303,3.03,0.48,0.0306,0
+2026-12-09T01:17:12+00:00,window,NBA,SAS @ MEM,Keldon Johnson,points+rebounds,over,11.5,ballybet,+110,+110,0.4694,0.4899,2.05,0.0,0.0287,0
+2026-12-09T01:17:12+00:00,window,NBA,SAS @ MEM,Keldon Johnson,points+rebounds,over,11.5,betparx,+110,+110,0.4694,0.4899,2.05,0.0,0.0287,0
+2026-12-09T01:17:12+00:00,window,NBA,SAS @ MEM,Keldon Johnson,points+rebounds,over,11.5,betrivers,+110,+110,0.4694,0.4899,2.05,0.0,0.0287,0
+2026-12-09T01:17:12+00:00,window,NBA,SAS @ MEM,Keldon Johnson,points+rebounds,over,11.5,sugarhouse,+110,+110,0.4694,0.4899,2.05,0.0,0.0287,0
+2026-12-09T01:17:12+00:00,window,NFL,KC @ CIN,Kenneth Walker III,receiving_yards,under,19.5,betparx,-112,-114,0.5306,0.5506,2.0,0.44,0.0335,0
+2026-12-09T01:17:12+00:00,window,NFL,KC @ CIN,Kenneth Walker III,receiving_yards,under,19.5,betrivers,-113,-115,0.5306,0.5506,2.0,0.44,0.0293,0
+2026-12-09T01:17:12+00:00,window,NFL,KC @ CIN,Kenneth Walker III,receiving_yards,under,19.5,sugarhouse,-112,-114,0.5306,0.5506,2.0,0.44,0.0335,0
+2026-12-09T01:17:12+00:00,window,NBA,SAS @ MEM,Dylan Harper,points+rebounds+assists,over,29.5,kalshi,+119,+119,0.4535,0.4718,1.84,0.0,0.0333,1
+2026-12-09T01:17:12+00:00,window,NFL,KC @ CIN,Patrick Mahomes,passing_yards,under,269.5,fanduel,-114,-114,0.5386,0.5546,1.61,0.0,0.0412,0
