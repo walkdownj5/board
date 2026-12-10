@@ -933,6 +933,12 @@ def main():
                          "breaks when a season ends.")
     ap.add_argument("--sports", help="with --all-leagues, limit to these sportIDs, "
                                      "e.g. FOOTBALL,BASKETBALL,HOCKEY")
+    ap.add_argument("--skip-leagues", default="",
+                    help="leagues to drop after the list is settled, e.g. NHL. "
+                         "Applies to --all-leagues too, which is the point: "
+                         "discovery hands back everything the key can see, and "
+                         "a league the record says we should not be betting has "
+                         "to come back off somewhere.")
     ap.add_argument("--from-raw")
     ap.add_argument("--sleep", type=float, default=1.2,
                     help="seconds between API calls")
@@ -940,7 +946,9 @@ def main():
     args = ap.parse_args()
 
     E = load_edge()
-    leagues = [l.strip().upper() for l in args.leagues.split(",") if l.strip()]
+    skip = {l.strip().upper() for l in args.skip_leagues.split(",") if l.strip()}
+    leagues = [l.strip().upper() for l in args.leagues.split(",") if l.strip()
+               and l.strip().upper() not in skip]
 
     payloads = []
     if args.from_raw:
@@ -957,8 +965,10 @@ def main():
             sports = ({s.strip().upper() for s in args.sports.split(",")}
                       if args.sports else None)
             try:
-                leagues = E.discover(key, sports)
+                leagues = [l for l in E.discover(key, sports) if l not in skip]
                 print(f"  {len(leagues)} leagues on this key: {','.join(leagues)}")
+                if skip:
+                    print(f"  skipping: {','.join(sorted(skip))}")
             except Exception as e:
                 print(f"  league discovery failed ({e}); using the default list",
                       file=sys.stderr)
