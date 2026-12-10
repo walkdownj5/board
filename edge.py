@@ -99,9 +99,10 @@ def devig_pair(odds_a, odds_b):
     """Two-sided devig. Returns the fair probability of side A.
 
     Proportional: assumes the book spread its vig evenly over both sides.
-    This is what the board prices on. It is also the method most likely to
-    carry a favourite-longshot bias, so devig_all() records the alternatives
-    alongside it on every pick and calib.py scores them against results."""
+    No longer what the board prices on -- see DEVIG below. It carries a
+    favourite-longshot bias, measured at 2.8 points of overstated win
+    probability across 4,600 settled plays. Kept as the fallback and as a
+    shadow that calib.py still scores."""
     pa, pb = implied(odds_a), implied(odds_b)
     total = pa + pb
     return pa / total if total > 0 else None
@@ -194,7 +195,11 @@ def _two_sided(odds, odd_id, line=None, odd=None):
             continue
         pa, pb = implied(a["odds"]), implied(b["odds"])
         if pa + pb > 0:
-            out[book] = pa / (pa + pb)
+            # The consensus median is what most plays are actually priced
+            # against, so the devig used here is the one that matters most.
+            v = _devig(a["odds"], b["odds"])
+            if v is not None:
+                out[book] = v
     return out
 
 
@@ -226,6 +231,38 @@ def _worst_ev(fair_p, shadow, price):
     return min(p * pay - 1 for p in probs)
 
 
+# Which devig the board actually prices on. Proportional spreads the vig
+# evenly over both sides; books do not -- they load it onto the longshot, so
+# proportional hands the longshot a fair probability that is too high and the
+# board buys longshots that were never +EV. Measured over 4,600 settled plays:
+# proportional claimed 42.9% and hit 40.2%, shin claimed 40.0% and hit 40.9%.
+# A 2.8-point overstatement is most of the edge these bets are chasing.
+DEVIG = "shin"
+
+_DEVIG_FNS = {}
+
+
+def _devig(odds_a, odds_b):
+    """Fair probability of side A under the configured method.
+
+    Falls back to proportional if the chosen method fails to converge, which
+    shin can do on a badly crossed pair. Returning nothing there would drop
+    the play entirely; proportional is wrong in a known direction, which is
+    better than silently losing the market.
+    """
+    fn = _DEVIG_FNS.get(DEVIG, devig_pair)
+    try:
+        v = fn(odds_a, odds_b)
+    except Exception:
+        v = None
+    if v is None or not (0.0 < v < 1.0):
+        try:
+            v = devig_pair(odds_a, odds_b)
+        except Exception:
+            return None
+    return v
+
+
 def devig_all(odds_a, odds_b):
     """Every method, for the shadow columns. Cheap: it is arithmetic."""
     out = {}
@@ -236,6 +273,10 @@ def devig_all(odds_a, odds_b):
         except Exception:
             out[name] = None
     return out
+
+
+_DEVIG_FNS.update({"proportional": devig_pair, "power": devig_power,
+                   "shin": devig_shin})
 
 
 # ------------------------------------------------------------------ fetching
@@ -416,12 +457,12 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                         if max_stale and ref_age is not None and ref_age > max_stale:
                             bump("dropped: reference price too stale")
                             continue
-                        fair_p = devig_pair(rb["odds"], opp_rb["odds"])
+                        fair_p = _devig(rb["odds"], opp_rb["odds"])
                         ref_name = f"{ref} (2-sided)"
                         ref_age_out = ref_age
-                        # Shadow only: the board still prices on
-                        # proportional. These ride along so a forward test
-                        # can score the methods without re-fetching odds.
+                        # Shadow columns. The board now prices on DEVIG
+                        # (shin); these ride along so a forward test can keep
+                        # scoring the methods without re-fetching odds.
                         shadow = devig_all(rb["odds"], opp_rb["odds"])
                 if fair_p is None:
                     # Only one side of the reference exists, so there is no

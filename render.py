@@ -933,6 +933,12 @@ def main():
                          "breaks when a season ends.")
     ap.add_argument("--sports", help="with --all-leagues, limit to these sportIDs, "
                                      "e.g. FOOTBALL,BASKETBALL,HOCKEY")
+    ap.add_argument("--devig", default="shin",
+                    choices=["shin", "power", "proportional"],
+                    help="how to strip vig off the reference pair. shin is "
+                         "the default because proportional overstates "
+                         "longshots; proportional is kept to reproduce old "
+                         "numbers.")
     ap.add_argument("--skip-leagues", default="",
                     help="leagues to drop after the list is settled, e.g. NHL. "
                          "Applies to --all-leagues too, which is the point: "
@@ -946,6 +952,7 @@ def main():
     args = ap.parse_args()
 
     E = load_edge()
+    E.DEVIG = args.devig
     skip = {l.strip().upper() for l in args.skip_leagues.split(",") if l.strip()}
     leagues = [l.strip().upper() for l in args.leagues.split(",") if l.strip()
                and l.strip().upper() not in skip]
