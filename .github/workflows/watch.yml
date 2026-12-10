@@ -55,7 +55,7 @@ jobs:
           WEBHOOK_URL: ${{ secrets.WEBHOOK_URL }}
         run: |
           python3 move.py watch \
-            --leagues NFL,NBA,NCAAB \
+            --leagues NFL,NBA \
             --minutes "${{ inputs.minutes || '50' }}" \
             --every "${{ inputs.every || '75' }}" \
             --max-events 12 \
