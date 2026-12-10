@@ -3495,3 +3495,20 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-09T19:30:26+00:00,opener,NBA,OKC @ PHX,Dillon Brooks,threePointersMade,under,1.5,fanduel,,+124,,0.5,,,0.12,0
 2026-12-09T19:30:26+00:00,window,NBA,OKC @ PHX,Jared McCain,threePointersMade,over,2.5,bet365,+125,+125,0.5,0.4759,-2.41,0.0,0.0708,0
 2026-12-09T19:30:26+00:00,window,NFL,CHI @ MIA,CHI @ MIA,points,under,40.5,polymarket,+103,+103,0.5089,0.5255,1.65,0.0,0.0667,1
+2026-12-10T04:35:56+00:00,window,NFL,DEN @ NYJ,Geno Smith,passing_touchdowns,no,,novig,+229,+228,0.2744,0.3315,5.71,0.09,0.0873,1
+2026-12-10T04:35:56+00:00,window,NFL,DEN @ NYJ,Geno Smith,passing_touchdowns,no,,hardrockbet,+240,+240,0.2818,0.3315,4.97,0.0,0.1271,0
+2026-12-10T04:35:56+00:00,window,NFL,KC @ CIN,Samaje Perine,receiving_receptions,no,,hardrockbet,+170,+170,0.4376,0.3976,-4.0,0.0,0.0736,0
+2026-12-10T04:35:56+00:00,window,NFL,KC @ CIN,Ja'Marr Chase,receiving_receptions,under,6.5,fanduel,+128,+128,0.4346,0.4707,3.61,0.0,0.0733,0
+2026-12-10T04:35:56+00:00,window,NFL,KC @ CIN,Ja'Marr Chase,receiving_receptions,under,6.5,bet365,+135,+135,0.4346,0.4707,3.61,0.0,0.1063,0
+2026-12-10T04:35:56+00:00,window,NFL,MIN @ NE,Tommy DeVito,rushing_longestRush,over,8.5,novig,+120,+120,0.504,0.4694,-3.47,0.0,0.0327,1
+2026-12-10T04:35:56+00:00,window,NFL,NO @ CAR,Devaughn Vele,receiving_yards,under,30.5,fanduel,-114,-114,0.5222,0.5525,3.03,0.0,0.0371,0
+2026-12-10T04:35:56+00:00,window,NFL,DEN @ NYJ,Bo Nix,touchdowns,yes,,fanatics,+600,+575,0.1442,0.1634,1.92,0.53,0.1029,0
+2026-12-10T04:35:56+00:00,window,NFL,DEN @ NYJ,Bo Nix,touchdowns,yes,,espnbet,+550,+550,0.1442,0.1634,1.92,0.0,0.062,0
+2026-12-10T04:35:56+00:00,window,NFL,DEN @ NYJ,Bo Nix,touchdowns,yes,,fanduel,+550,+550,0.1442,0.1634,1.92,0.0,0.062,0
+2026-12-10T04:35:56+00:00,window,NFL,DEN @ NYJ,Bo Nix,touchdowns,yes,,betmgm,+550,+550,0.1442,0.1634,1.92,0.0,0.062,0
+2026-12-10T04:35:56+00:00,window,NFL,TEN @ DET,Calvin Ridley,receiving_receptions,over,1.5,novig,+115,+117,0.5,0.4817,-1.83,-0.43,0.0454,1
+2026-12-10T04:35:56+00:00,window,NFL,DEN @ NYJ,DEN,points,away,-3.0,draftkings,-102,-102,0.5125,0.5303,1.78,0.0,0.0502,0
+2026-12-10T04:35:56+00:00,window,NFL,DEN @ NYJ,DEN,points,away,-3.0,tab,-105,-105,0.5125,0.5303,1.78,0.0,0.0354,0
+2026-12-10T04:35:56+00:00,window,NFL,IND @ PHI,Jonathan Taylor,rushing_attempts,under,17.5,bet365,+100,+100,0.5286,0.5123,-1.63,0.0,0.0246,0
+2026-12-10T04:35:56+00:00,window,NFL,MIN @ NE,Aaron Jones Sr.,touchdowns,yes,,novig,+163,+160,0.3803,0.396,1.57,0.44,0.0295,1
+2026-12-10T04:35:56+00:00,window,NFL,TB @ BAL,Justice Hill,rushing_attempts,under,5.5,fanduel,+104,+104,0.4905,0.5061,1.55,0.0,0.0324,0
