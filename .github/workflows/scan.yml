@@ -40,8 +40,7 @@ jobs:
         run: |
           mkdir -p docs
           python3 render.py \
-            --all-leagues \
-            --skip-leagues NHL \
+            --leagues NFL,NBA \
             --max-events 12 \
             --out docs/index.html \
             --unit 10 \
