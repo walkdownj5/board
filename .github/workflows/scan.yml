@@ -41,6 +41,7 @@ jobs:
           mkdir -p docs
           python3 render.py \
             --all-leagues \
+            --skip-leagues NHL \
             --max-events 12 \
             --out docs/index.html \
             --unit 10 \
