@@ -201,6 +201,79 @@ def find_stat(ev, player_id, stat_id):
     return None
 
 
+def team_scores(ev):
+    """(home, away) final score, however this event spells it."""
+    res = (ev.get("results") or {}).get("game") or {}
+    teams = ev.get("teams") or {}
+    out = {}
+    for side in ("home", "away"):
+        v = None
+        blob = res.get(side)
+        if isinstance(blob, dict):
+            v = blob.get("points")
+        if v in (None, ""):
+            v = (teams.get(side) or {}).get("score")
+        try:
+            out[side] = float(v)
+        except (TypeError, ValueError):
+            return None, None
+    return out["home"], out["away"]
+
+
+def settle_game_market(ev, pick):
+    """Grade a moneyline, spread or total off the final score.
+
+    The prop rule cannot do these. It asks whether a number beat a line and
+    treats anything that is not "over" or "yes" as an under -- but a
+    moneyline's sides are home and away, so every one of them was graded as
+    an under on a line it does not have, and every spread was graded as
+    "was the score below the handicap". Atlanta +6.5 was scored as a loss
+    for having scored 12. One of twenty-three won."""
+    bits = str(pick.get("odd_id") or "").split("-")
+    if len(bits) < 2:
+        return None
+    bet, side = bits[-2].lower(), str(pick.get("side") or "").lower()
+    home, away = team_scores(ev)
+    if home is None:
+        return None
+
+    if bet == "ml":
+        if side not in ("home", "away"):
+            return None
+        mine, theirs = (home, away) if side == "home" else (away, home)
+        if mine == theirs:
+            return ("push", mine)
+        return ("win" if mine > theirs else "loss", mine)
+
+    if bet == "sp":
+        if side not in ("home", "away") or pick.get("line") in ("", None):
+            return None
+        try:
+            spread = float(pick["line"])
+        except ValueError:
+            return None
+        mine, theirs = (home, away) if side == "home" else (away, home)
+        margin = mine + spread - theirs      # the handicap is on our side
+        if abs(margin) < 1e-9:
+            return ("push", margin)
+        return ("win" if margin > 0 else "loss", margin)
+
+    if bet == "ou":
+        if pick.get("line") in ("", None):
+            return None
+        try:
+            total_line = float(pick["line"])
+        except ValueError:
+            return None
+        total = home + away
+        if total == total_line:
+            return ("push", total)
+        over = total > total_line
+        return ("win" if over == (side == "over") else "loss", total)
+
+    return None
+
+
 def cmd_settle(args):
     E = load_edge()
     key = E.read_key(args.key)
@@ -233,6 +306,19 @@ def cmd_settle(args):
             continue
         odds = ev.get("odds") or {}
         for r in rows:
+            # Game markets are settled off the scoreboard, not off a stat
+            # line. Do this before anything else: the prop path gets them
+            # wrong rather than failing, which is how it went unnoticed.
+            if str(r["odd_id"]).split("-")[1].lower() in ("all", "home", "away"):
+                g = settle_game_market(ev, r)
+                if g is None:
+                    unresolved += 1
+                    continue
+                outcome, actual = g
+                out.append({"event_id": eid, "odd_id": r["odd_id"],
+                            "venue": r["venue"], "settled_at": now,
+                            "actual": actual, "outcome": outcome})
+                continue
             odd = odds.get(r["odd_id"]) or {}
             actual = None
             if odd.get("score") is not None:
