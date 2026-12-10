@@ -32,9 +32,17 @@ DATA = HERE / "data"
 PICKS = DATA / "picks.csv"
 RESULTS = DATA / "results.csv"
 
+# Must match the header already on disk, field for field. These last five
+# were dropped from this list at some point while the header kept them, so
+# every row written since was 20 fields against a 25-field header: 4,133 of
+# them. csv.DictReader pads short rows with None instead of raising, so
+# nothing ever failed -- the consensus price, the feed's fair price, the book
+# count and both staleness ages simply stopped being recorded. They are the
+# inputs the forward test needs, so they go back.
 PICK_COLS = ["logged_at","event_id","odd_id","league","matchup","player","market",
              "side","line","venue","price","fair_prob","ev","mine","stake","ref",
-             "fair_power","fair_shin","player_id","model_prob"]
+             "fair_power","fair_shin","player_id","model_prob",
+             "fair_consensus","fair_sgo","n_books","ref_age_min","venue_age_min"]
 RESULT_COLS = ["event_id","odd_id","venue","settled_at","actual","outcome"]
 
 
