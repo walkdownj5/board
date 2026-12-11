@@ -33,7 +33,7 @@ jobs:
           SGO_KEY: ${{ secrets.SGO_KEY }}
         run: |
           python3 move.py scan \
-            --leagues NFL,NBA,NCAAF \
+            --leagues NFL,NBA \
             --max-events 10 \
             --stake 10
 
