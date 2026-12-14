@@ -44,6 +44,9 @@ PICK_COLS = ["logged_at","event_id","odd_id","league","matchup","player","market
              "fair_power","fair_shin","player_id","model_prob",
              "fair_consensus","fair_sgo","n_books","ref_age_min","venue_age_min"]
 RESULT_COLS = ["event_id","odd_id","venue","settled_at","actual","outcome"]
+CLOSING = DATA / "closing.csv"
+CLOSING_COLS = ["event_id","odd_id","line","starts_at","captured_at",
+                "close_fair","close_ref"]
 
 
 def load_edge():
@@ -371,6 +374,114 @@ def cmd_settle(args):
     return 0
 
 
+# ---------------------------------------------------------------------- close
+
+def cmd_close(args):
+    """Capture the closing fair price: the last two-sided sharp devig before
+    kickoff.
+
+    This is the fast read on whether an edge was real. ROI needs hundreds of
+    settled bets to separate a signal from variance, because it carries the
+    whole outcome distribution. CLV carries none of it: a play whose edge
+    survives being re-priced against the closing sharp line was genuinely
+    mispriced, and one whose edge evaporates was priced off a reference that
+    was simply behind. You know which the moment the game starts, win or
+    lose.
+
+    Every run re-captures and overwrites, so the last capture before kickoff
+    is the close. That is deliberate: a scheduled job on a shared runner
+    lands ten to thirty minutes late, and a single shot at "30 minutes out"
+    would miss it. Overwriting means lateness costs precision, not the
+    reading.
+
+    One request per league, not one per event. This runs every quarter hour
+    and most of those runs find nothing in the window, so discovering that
+    has to be cheap -- the league call carries startsAt and the odds
+    together, so there is no second round trip.
+    """
+    E = load_edge()
+    key = E.read_key(args.key)
+    picks = read_csv(PICKS, PICK_COLS)
+    settled = {(r["event_id"], r["odd_id"], r["venue"])
+               for r in read_csv(RESULTS, RESULT_COLS)}
+    have = {(r["event_id"], r["odd_id"]): r
+            for r in read_csv(CLOSING, CLOSING_COLS)}
+
+    by_event, leagues = {}, []
+    for r in picks:
+        if (r["event_id"], r["odd_id"], r["venue"]) in settled:
+            continue
+        by_event.setdefault(r["event_id"], []).append(r)
+        if r["league"] and r["league"] not in leagues:
+            leagues.append(r["league"])
+    if not by_event:
+        print("nothing open to price")
+        return 0
+    if args.leagues:
+        leagues = [l.strip().upper() for l in args.leagues.split(",") if l.strip()]
+
+    now = datetime.now(timezone.utc)
+    stamp = now.isoformat(timespec="seconds")
+    captured = in_window = 0
+    for lg in leagues:
+        try:
+            payload = E.api(key, leagueID=lg, oddsAvailable="true",
+                            limit=str(args.max_events))
+        except RuntimeError as e:
+            print(f"  {lg}: {e}", file=sys.stderr)
+            continue
+        for ev in (payload.get("data") or []):
+            eid = ev.get("eventID")
+            rows = by_event.get(eid)
+            if not rows:
+                continue
+            st = ev.get("status") or {}
+            if st.get("started") or st.get("ended") or st.get("completed"):
+                continue
+            starts = str(st.get("startsAt") or "")
+            try:
+                mins = (datetime.fromisoformat(starts.replace("Z", "+00:00"))
+                        - now).total_seconds() / 60.0
+            except (ValueError, TypeError):
+                continue
+            if not (0 <= mins <= args.before):
+                continue
+            in_window += 1
+            odds = ev.get("odds") or {}
+            seen = set()
+            for r in rows:
+                oid = r["odd_id"]
+                if oid in seen:
+                    continue
+                seen.add(oid)
+                line = None if r["line"] in ("", None) else float(r["line"])
+                two = E._two_sided(odds, oid, line, odds.get(oid) or {})
+                fair = ref = None
+                for cand in E.REFERENCES:
+                    if cand in two:
+                        fair, ref = two[cand], f"{cand} (2-sided)"
+                        break
+                if fair is None:
+                    continue
+                have[(eid, oid)] = {"event_id": eid, "odd_id": oid,
+                                    "line": r["line"], "starts_at": starts,
+                                    "captured_at": stamp,
+                                    "close_fair": round(fair, 5),
+                                    "close_ref": ref}
+                captured += 1
+        time.sleep(args.sleep)
+
+    DATA.mkdir(exist_ok=True)
+    with open(CLOSING, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, CLOSING_COLS)
+        w.writeheader()
+        for row in have.values():
+            w.writerow({c: row.get(c, "") for c in CLOSING_COLS})
+    print(f"{in_window} event(s) inside {args.before:.0f} min of kickoff; "
+          f"captured {captured} prices; {len(have)} on file")
+    return 0
+
+
 # --------------------------------------------------------------------- report
 
 def profit(price):
@@ -654,6 +765,85 @@ def cmd_page(args):
     return 0
 
 
+def clv_rows(per_price=False):
+    """Every settled play that has a closing price, with what it was worth
+    at the close.
+
+    Beating the close means the price you took implied a lower probability
+    than the sharp line finally settled on -- which is the same statement as
+    the play still carrying positive EV when re-priced against the close.
+    So closing EV is the metric, and its sign is the beat-the-close test.
+    """
+    picks, graded = load_graded(per_price)
+    close = {(r["event_id"], r["odd_id"]): r
+             for r in read_csv(CLOSING, CLOSING_COLS)}
+    out = []
+    for p, res in graded:
+        c = close.get((p["event_id"], p["odd_id"]))
+        if not c:
+            continue
+        try:
+            cf = float(c["close_fair"])
+            dec = 1.0 + profit(p["price"])
+            lf = float(p["fair_prob"])
+        except (TypeError, ValueError, KeyError):
+            continue
+        breakeven = 1.0 / dec
+        out.append(dict(pick=p, res=res, close_fair=cf, logged_fair=lf,
+                        breakeven=breakeven,
+                        close_ev=cf * (dec - 1.0) - (1.0 - cf),
+                        logged_ev=lf * (dec - 1.0) - (1.0 - lf),
+                        clv_pts=cf - breakeven,
+                        drift=cf - lf))
+    return out
+
+
+def cmd_clv(args):
+    rows = clv_rows(args.per_price)
+    print("=" * 62)
+    print(f"  CLOSING LINE VALUE   {len(rows)} settled plays with a close")
+    print("=" * 62)
+    if not rows:
+        print("\n  No closing prices captured yet. `log.py close` records them")
+        print("  in the 90 minutes before kickoff; it needs to have run while")
+        print("  these games were still upcoming, so the record starts now.")
+        return 0
+    beat = sum(1 for r in rows if r["close_ev"] > 0)
+    avg_clv = sum(r["clv_pts"] for r in rows) / len(rows)
+    avg_close_ev = sum(r["close_ev"] for r in rows) / len(rows)
+    avg_logged_ev = sum(r["logged_ev"] for r in rows) / len(rows)
+    stake = sum(float(r["pick"]["stake"]) for r in rows)
+    pnl = sum(0.0 if r["res"]["outcome"] == "push"
+              else (float(r["pick"]["stake"]) * profit(r["pick"]["price"])
+                    if r["res"]["outcome"] == "win"
+                    else -float(r["pick"]["stake"])) for r in rows)
+    print(f"\n  beat the close      {beat}/{len(rows)}  ({beat/len(rows)*100:.1f}%)")
+    print(f"  average CLV         {avg_clv*100:+.2f} points of probability")
+    print(f"  EV claimed at bet   {avg_logged_ev*100:+.2f}%")
+    print(f"  EV against close    {avg_close_ev*100:+.2f}%")
+    print(f"  realised ROI        {pnl/stake*100:+.2f}%" if stake else "")
+    held = avg_close_ev / avg_logged_ev if avg_logged_ev else 0.0
+    print(f"\n  the close kept {held*100:.0f}% of the claimed edge")
+    if avg_close_ev > 0.005:
+        print("  VERDICT: the edge survives the close. It was real mispricing.")
+    elif avg_close_ev > -0.005:
+        print("  VERDICT: the edge vanishes at the close. You are getting fair\n"
+              "  prices, not good ones -- break even before costs.")
+    else:
+        print("  VERDICT: negative at the close. The reference was behind the\n"
+              "  market and these were the wrong side of a move.")
+    print("\n  BY LEAGUE")
+    lg = {}
+    for r in rows:
+        lg.setdefault(r["pick"]["league"], []).append(r)
+    for k, v in sorted(lg.items(), key=lambda kv: -len(kv[1])):
+        b = sum(1 for x in v if x["close_ev"] > 0)
+        print(f"    {k:<10} n={len(v):<5} beat {b/len(v)*100:5.1f}%   "
+              f"CLV {sum(x['clv_pts'] for x in v)/len(v)*100:+.2f} pts   "
+              f"EV at close {sum(x['close_ev'] for x in v)/len(v)*100:+.2f}%")
+    return 0
+
+
 def cmd_report(args):
     picks, graded = load_graded(args.per_price)
 
@@ -718,7 +908,8 @@ def cmd_daily(args):
 def main():
     ap = argparse.ArgumentParser(description=__doc__,
             formatter_class=argparse.RawDescriptionHelpFormatter)
-    ap.add_argument("cmd", choices=["scan","settle","report","page","daily"])
+    ap.add_argument("cmd", choices=["scan","settle","close","clv",
+                                    "report","page","daily"])
     ap.add_argument("--leagues", help="default: every league your key has")
     ap.add_argument("--min-ev", type=float, default=2.0)
     ap.add_argument("--per-price", action="store_true",
@@ -733,13 +924,16 @@ def main():
     ap.add_argument("--max-stale", type=float, default=45.0)
     ap.add_argument("--max-events", type=int, default=12)
     ap.add_argument("--max-events-settle", type=int, default=40)
+    ap.add_argument("--before", type=float, default=90.0,
+                    help="capture closing prices for games starting "
+                         "within this many minutes")
     ap.add_argument("--stake", type=float, default=10.0)
     ap.add_argument("--sleep", type=float, default=1.2)
     ap.add_argument("--key")
     ap.add_argument("--out", default="docs/results.html",
                     help="where `page` writes the paper record")
     a = ap.parse_args()
-    return {"scan":cmd_scan,"settle":cmd_settle,"report":cmd_report,
+    return {"scan":cmd_scan,"settle":cmd_settle,"close":cmd_close,"clv":cmd_clv,"report":cmd_report,
             "page":cmd_page,"daily":cmd_daily}[a.cmd](a)
 
 

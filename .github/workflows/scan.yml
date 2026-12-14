@@ -68,6 +68,9 @@ jobs:
           # The record as a page. A CSV in a repo is not a record anyone reads.
           python3 log.py page --out docs/results.html \
             || echo "::warning title=paper log::page failed"
+          # Printed, not committed: the closing-line read is the thing to
+          # look at in this log once a few slates have gone through.
+          python3 log.py clv || echo "::warning title=clv::clv failed"
 
       - name: Commit if anything changed
         run: |
