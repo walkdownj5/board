@@ -1,0 +1,59 @@
+name: Closing prices
+
+# CLV is the fast read on whether an edge was real, and it only exists if
+# somebody wrote down what the sharp line said at kickoff. Nothing else in
+# this repo does that, so this runs on its own clock.
+#
+# Four times an hour, and most of those runs find nothing: the job exists to
+# be there in the last 90 minutes before a game. Each run overwrites what it
+# captured before, so the final capture before kickoff is the close. A
+# scheduled run on a shared runner lands ten to thirty minutes late, which
+# this absorbs -- lateness costs precision, not the reading.
+
+on:
+  schedule:
+    - cron: '3,18,33,48 * * * *'
+  workflow_dispatch:
+    inputs:
+      before:
+        description: 'Capture games starting within this many minutes'
+        required: false
+        default: '90'
+
+permissions:
+  contents: write
+
+concurrency:
+  group: close
+  cancel-in-progress: true      # a superseded capture is worthless
+
+jobs:
+  close:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.12'
+
+      - name: Capture the closing fair price
+        env:
+          SGO_KEY: ${{ secrets.SGO_KEY }}
+        run: |
+          python3 log.py close \
+            --leagues NFL \
+            --max-events 12 \
+            --before "${{ inputs.before || '90' }}"
+
+      - name: Commit what it caught
+        run: |
+          git config user.name  "scanner"
+          git config user.email "scanner@users.noreply.github.com"
+          git add -A data/closing.csv || true
+          if git diff --staged --quiet; then
+            echo "nothing in the window"
+          else
+            git pull --rebase -q || true
+            git commit -m "closing prices $(date -u '+%Y-%m-%d %H:%M UTC')"
+            git push
+          fi
