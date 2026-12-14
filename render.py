@@ -919,6 +919,11 @@ def main():
         default="NFL,NBA,NHL,NCAAF,EPL,BUNDESLIGA,MLS,UFC,NCAAB")
     ap.add_argument("--out", default=str(Path.home() / "plays.html"))
     ap.add_argument("--min-ev", type=float, default=2.0)
+    ap.add_argument("--markets", choices=["both", "props", "game"],
+                    default="both",
+                    help="player props, game markets, or both")
+    ap.add_argument("--two-sided-only", action="store_true",
+                    help="only plays priced off a two-sided devig of Pinnacle or Circa")
     ap.add_argument("--max-ev", type=float, default=15.0)
     ap.add_argument("--max-stale", type=float, default=45.0)
     ap.add_argument("--max-events", type=int, default=12,
@@ -1001,7 +1006,9 @@ def main():
         tgt = E.TX_VENUES if args.mine else ["all"]
         for r in E.find_edges(p, tgt, args.min_ev / 100.0,
                               args.max_ev / 100.0, args.max_stale,
-                              None, True, 0.25, 0.75):
+                              None, True, 0.25, 0.75,
+                              markets=args.markets,
+                              two_sided_only=args.two_sided_only):
             side = str(r["side"]).lower()
             ln = r["line"]
             if side in ("yes", "over") and (ln is None or abs(ln - 0.5) < 1e-9):

@@ -150,7 +150,9 @@ def cmd_scan(args):
         n = 0
         for r in E.find_edges(payload, ["all"], args.min_ev/100.0,
                               args.max_ev/100.0, args.max_stale,
-                              None, True, 0.25, 0.75):
+                              None, True, 0.25, 0.75,
+                              markets=args.markets,
+                              two_sided_only=args.two_sided_only):
             scanned += 1
             row = {"logged_at": now, "event_id": r["event_id"], "odd_id": r["odd_id"],
                    "league": lg, "matchup": r.get("matchup",""), "player": r["player"],
@@ -680,6 +682,11 @@ def main():
     ap.add_argument("cmd", choices=["scan","settle","report","page","daily"])
     ap.add_argument("--leagues", help="default: every league your key has")
     ap.add_argument("--min-ev", type=float, default=2.0)
+    ap.add_argument("--markets", choices=["both", "props", "game"],
+                    default="both",
+                    help="player props, game markets, or both")
+    ap.add_argument("--two-sided-only", action="store_true",
+                    help="only plays priced off a two-sided devig of Pinnacle or Circa")
     ap.add_argument("--max-ev", type=float, default=15.0)
     ap.add_argument("--max-stale", type=float, default=45.0)
     ap.add_argument("--max-events", type=int, default=12)
