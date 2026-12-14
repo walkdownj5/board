@@ -40,7 +40,9 @@ jobs:
         run: |
           mkdir -p docs
           python3 render.py \
-            --leagues NFL,NBA \
+            --leagues NFL \
+            --markets props \
+            --two-sided-only \
             --max-events 12 \
             --out docs/index.html \
             --unit 10 \
@@ -54,7 +56,10 @@ jobs:
           # These were each masked with `|| true`, so when log.py scan started
           # crashing on a missing function the board kept publishing and
           # nothing was logged for hours. Still non-fatal, but it says so now.
-          python3 log.py scan   --stake 10 || echo "::warning title=paper log::scan failed"
+          # The log used to scan every league on the key, which is why the
+          # paper record is full of NHL and soccer the board never showed.
+          python3 log.py scan --leagues NFL --markets props --two-sided-only \
+            --stake 10 || echo "::warning title=paper log::scan failed"
           python3 log.py settle          || echo "::warning title=paper log::settle failed"
           python3 log.py report          || echo "::warning title=paper log::report failed"
           # The record as a page. A CSV in a repo is not a record anyone reads.

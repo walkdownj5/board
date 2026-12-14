@@ -384,7 +384,8 @@ def classify(oid, odd):
 
 
 def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
-               require_sharp=True, prob_lo=0.25, prob_hi=0.75, markets="both"):
+               require_sharp=True, prob_lo=0.25, prob_hi=0.75, markets="both",
+               two_sided_only=False):
     out = []
     F = funnel if funnel is not None else {}
     def bump(k, n=1):
@@ -482,6 +483,13 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
 
             if fair_p is not None:
                 bump(f"reference: {ref_name.split(' ')[0]}")
+            # Counted one row per distinct bet instead of once per book, the
+            # settled record says only a true two-sided devig of the sharp
+            # reference makes money: +15.9% over 295 NFL prop bets, against
+            # -5.9% consensus-only and -2.6% on the one-sided fallback.
+            if two_sided_only and not str(ref_name or "").endswith("(2-sided)"):
+                bump("dropped: no two-sided sharp reference")
+                continue
             if fair_p is None:
                 if require_sharp:
                     bump("dropped: no Pinnacle/Circa price")
@@ -546,7 +554,13 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                 peers = sorted(pp for bk, pp in
                                _two_sided(odds, oid, v_line, odd).items()
                                if bk != v)
-                if len(peers) >= MIN_CONSENSUS_BOOKS:
+                if two_sided_only and fair_p is not None:
+                    # Never let the peer median overwrite a sharp two-sided
+                    # price. That override is what quietly turned this into a
+                    # consensus board, and the consensus rows are the losses.
+                    fair_use = fair_p
+                    ref_used = ref_name
+                elif len(peers) >= MIN_CONSENSUS_BOOKS:
                     fair_use = peers[len(peers) // 2]
                     ref_used = f"consensus of {len(peers)} books"
                 elif fair_p is not None:
