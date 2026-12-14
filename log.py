@@ -300,6 +300,11 @@ def cmd_settle(args):
     print(f"{len(open_picks)} open across {len(by_event)} events")
 
     out, unresolved = [], 0
+    # A leg logged at three prices is still one leg with one outcome.
+    # Appending a row per logged quote is what put 1,196 duplicate rows
+    # into results.csv and let the page claim more settled plays than
+    # it had ever logged.
+    settled_legs = set()
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
     for eid, rows in list(by_event.items())[:args.max_events_settle]:
         try:
@@ -353,6 +358,10 @@ def cmd_settle(args):
             else:
                 won = (actual > line) == str(r["side"]).lower().startswith(("over","yes"))
                 outcome = "win" if won else "loss"
+            leg = (eid, r["odd_id"], r["venue"])
+            if leg in settled_legs:
+                continue
+            settled_legs.add(leg)
             out.append({"event_id": eid, "odd_id": r["odd_id"], "venue": r["venue"],
                         "settled_at": now, "actual": actual, "outcome": outcome})
         time.sleep(args.sleep)
@@ -380,23 +389,50 @@ def ref_class(p):
     return "unrecorded"
 
 
-def load_graded():
-    """Every settled play paired with its result.
+def load_graded(per_price=False):
+    """Every settled bet paired with its result, counted once each.
 
-    One bet can be logged several times at different prices, and each is a
-    separate play. Keying on event+odd+venue alone silently threw the cheaper
-    ones away -- 172 of 1,272 at the time this was found."""
+    Two things were double-counting. The result file can hold several rows
+    for one leg, and this walked those rows, so a pick was graded once per
+    duplicate -- which is how the page came to report more settled plays
+    than it had ever logged.
+
+    The one that mattered: the same bet is logged at every book quoting it,
+    2.7 of them on average, and scoring each as its own play multiplied
+    both the volume and the swing. You can only take one. So the record now
+    keeps one row per distinct bet, at the best price among the books that
+    had it, which is the bet you would actually have made. On the settled
+    plays that is the difference between -2.5% and -4.3%, and between a
+    sharp-priced slice that looks like +8.0% and one that is really +0.5%.
+
+    per_price=True restores the old row-per-quote view.
+    """
     picks = read_csv(PICKS, PICK_COLS)
     by_leg = {}
     for r in picks:
         by_leg.setdefault((r["event_id"], r["odd_id"], r["venue"]), []).append(r)
-    graded = []
+
+    # One result per leg. A duplicate is the same stat graded twice, and
+    # where two disagree it is because the venue moved its line under the
+    # same oddID -- the leg key cannot see the line, so take the first.
+    result_of = {}
     for res in read_csv(RESULTS, RESULT_COLS):
-        # The result is the same stat whatever price you got it at, so it
-        # grades every play on that leg.
-        for p in by_leg.get((res["event_id"], res["odd_id"], res["venue"]), []):
+        result_of.setdefault(
+            (res["event_id"], res["odd_id"], res["venue"]), res)
+
+    graded = []
+    for leg, res in result_of.items():
+        for p in by_leg.get(leg, []):
             graded.append((p, res))
-    return picks, graded
+    if per_price:
+        return picks, graded
+
+    best = {}
+    for p, res in graded:
+        k = (p["event_id"], p["odd_id"])
+        if k not in best or profit(p["price"]) > profit(best[k][0]["price"]):
+            best[k] = (p, res)
+    return picks, list(best.values())
 
 
 def tally(graded):
@@ -471,7 +507,7 @@ def cmd_page(args):
     """The paper record as a page, because a CSV in a repo is not a record
     you will ever actually look at."""
     import html as H
-    picks, graded = load_graded()
+    picks, graded = load_graded(args.per_price)
     t = tally(graded)
 
     try:
@@ -517,7 +553,9 @@ def cmd_page(args):
                'family=Barlow+Condensed:wght@500;600&display=swap" rel=stylesheet>')
     out.append(f"<style>{RESULTS_CSS}</style></head><body><div class=wrap>")
     out.append('<h1>Paper record</h1>')
-    out.append(f'<div class=sub>{t["n"]} settled of {len(picks)} logged '
+    mode = ("row per quote" if args.per_price
+            else "one row per bet, at the best price")
+    out.append(f'<div class=sub>{t["n"]} settled &middot; {mode} '
                f'&middot; flat ${int(float(picks[0]["stake"])) if picks else 10} units '
                f'&middot; {datetime.now(timezone.utc).strftime("%Y-%m-%d %H:%M")} UTC '
                f'&middot; <a href="index.html">back to the board</a></div>')
@@ -617,10 +655,11 @@ def cmd_page(args):
 
 
 def cmd_report(args):
-    picks, graded = load_graded()
+    picks, graded = load_graded(args.per_price)
 
     print("=" * 60)
-    print(f"  PAPER RECORD   {len(picks)} logged   {len(graded)} settled")
+    mode = "row per quote" if args.per_price else "one row per bet, best price"
+    print(f"  PAPER RECORD   {len(graded)} settled   ({mode})")
     print("=" * 60)
     if not graded:
         print("\nNothing settled yet. Run `settle` after games finish.")
@@ -682,6 +721,9 @@ def main():
     ap.add_argument("cmd", choices=["scan","settle","report","page","daily"])
     ap.add_argument("--leagues", help="default: every league your key has")
     ap.add_argument("--min-ev", type=float, default=2.0)
+    ap.add_argument("--per-price", action="store_true",
+                    help="score every logged quote separately, inflating "
+                         "volume by the number of books (old behaviour)")
     ap.add_argument("--markets", choices=["both", "props", "game"],
                     default="both",
                     help="player props, game markets, or both")
