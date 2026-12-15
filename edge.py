@@ -435,6 +435,7 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
             # --- establish the fair probability -----------------------------
             fair_p, ref_name, ref_line, shadow = None, None, None, None
             ref_age_out = None
+            ref_px = ref_px_opp = None
             for ref in REFERENCES:
                 rb = books.get(ref)
                 if not isinstance(rb, dict) or not rb.get("odds"):
@@ -460,6 +461,10 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                             continue
                         fair_p = _devig(rb["odds"], opp_rb["odds"])
                         ref_name = f"{ref} (2-sided)"
+                        # The two raw quotes the fair price was devigged
+                        # from. The percentage alone cannot be checked
+                        # against a screen; these can.
+                        ref_px, ref_px_opp = str(rb["odds"]), str(opp_rb["odds"])
                         ref_age_out = ref_age
                         # Shadow columns. The board now prices on DEVIG
                         # (shin); these ride along so a forward test can keep
@@ -623,6 +628,7 @@ def find_edges(payload, venues, min_ev, max_ev, max_stale, funnel=None,
                     "line": v_line, "venue": v, "price": str(price),
                     "mine": v in MINE,
                     "fair_p": fair_use, "ref": ref_used,
+                    "ref_px": ref_px, "ref_px_opp": ref_px_opp,
                     # Pinnacle on its own, kept so the two can keep being
                     # compared now that it is no longer what we price on.
                     "fair_pinnacle": fair_p,

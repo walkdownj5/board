@@ -312,6 +312,11 @@ body{background:var(--ink);color:var(--bone);
 .form .fn.rz.soft{color:#101722;background:var(--gold);border-radius:4px;
  padding:3px 8px;display:inline-block;font-weight:600}
 @media (max-width:420px){.form .fg{grid-template-columns:repeat(2,1fr)}}
+
+.hero .refpx{color:var(--ice);font-size:11.5px;margin-top:4px;
+ font-variant-numeric:tabular-nums}
+.row .t3{color:var(--ice);font-size:10.5px;margin-top:2px;
+ font-variant-numeric:tabular-nums}
 """
 
 JS = """
@@ -436,6 +441,19 @@ SPORT = {"NFL":"NFL","NCAAF":"College FB","NBA":"NBA","NCAAB":"College BB",
 def implied(odds):
     o=float(str(odds).replace("+",""))
     return abs(o)/(abs(o)+100.0) if o<0 else 100.0/(o+100.0)
+
+
+def ref_px_label(top):
+    """The reference's own two quotes, as odds.
+
+    The fair percentage is derived and cannot be checked against anything on
+    a screen. These are the numbers Pinnacle is actually showing, so the
+    price you are taking can be put beside the price it is judged against."""
+    a, b = top.get("ref_px"), top.get("ref_px_opp")
+    if not a or not b:
+        return ""
+    book = str(top.get("ref", "")).split(" ")[0] or "reference"
+    return f"{book} {a} / {b} other side"
 
 
 def bet_type_of(top):
@@ -777,6 +795,7 @@ body.hasslip{padding-bottom:300px}
   <div class="gm">{html.escape(SPORT.get(top.get('league',''),top.get('league','')))}
     &middot; {html.escape(top.get('matchup',''))}
     &middot; {len(offers)} book{'s' if len(offers)!=1 else ''}</div>
+  <div class="refpx">{html.escape(ref_px_label(top))}</div>
   {ladder(offers, top['fair_p'])}
   <div class="take"><span class="ev num">+{ev:.1f}%</span>
     <span class="gr gr{gcls}">{gl}</span>
@@ -824,7 +843,12 @@ body.hasslip{padding-bottom:300px}
 .exp{padding:2px 0 14px;border-bottom:1px solid rgba(30,42,56,.55)}
 </style>""")
 
-    rest=groups[HERO:]
+    # Not groups[HERO:]. The heroes come from the elite subset, so slicing
+    # the full list by the same count skips the top-ranked non-elite plays
+    # instead of the ones already shown. With 7 bets and 1 elite that hid
+    # three plays, the best edge on the board among them.
+    _shown={k for k,_ in heroes}
+    rest=[g for g in groups if g[0] not in _shown]
     bysport={}
     for g in rest:
         bysport.setdefault(g[1][0].get("league","?"),[]).append(g)
@@ -855,7 +879,8 @@ body.hasslip{padding-bottom:300px}
   <div class="t"><div class="t1">{html.escape(pl)} &middot;
      {html.escape(say(pl,sd,ln,mk,lg,top.get('kind'),bet_type_of(top)))}</div>
     <div class="t2">{html.escape(top.get('matchup',''))} &middot; fair
-      {top['fair_p']*100:.1f}% &middot; {len(offers)} book{'s' if len(offers)!=1 else ''}</div></div>
+      {top['fair_p']*100:.1f}% &middot; {len(offers)} book{'s' if len(offers)!=1 else ''}</div>
+    <div class="t3">{html.escape(ref_px_label(top))}</div></div>
   <div class="r"><div class="pp num">{html.escape(str(top['price']))}</div>
     <div class="bb">{star} {html.escape(top['venue'])}</div></div>
 </div>
