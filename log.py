@@ -24,7 +24,7 @@ import json
 import os
 import sys
 import time
-from datetime import datetime, timezone
+from datetime import datetime, timedelta, timezone
 from pathlib import Path
 
 HERE = Path(__file__).parent
@@ -300,7 +300,27 @@ def cmd_settle(args):
     by_event = {}
     for r in open_picks:
         by_event.setdefault(r["event_id"], []).append(r)
-    print(f"{len(open_picks)} open across {len(by_event)} events")
+
+    # Newest first. This used to walk events in the order their picks were
+    # logged and stop after --max-events-settle, so a backlog of old games
+    # sat permanently in front of the queue: 83 events open, last night's
+    # game 83rd, and every run spent its whole budget on stale NHL and
+    # soccer from before the board was narrowed. New games never graded,
+    # the paper record stopped growing, and CLV had nothing to join to.
+    #
+    # Events past --max-age-days are abandoned rather than retried forever.
+    # An event that has not graded in three weeks is not going to.
+    def _last_seen(rows):
+        return max((r.get("logged_at") or "") for r in rows)
+
+    cutoff = (datetime.now(timezone.utc)
+              - timedelta(days=args.max_age_days)).isoformat()
+    queue = [(eid, rows) for eid, rows in by_event.items()
+             if _last_seen(rows) >= cutoff]
+    stale = len(by_event) - len(queue)
+    queue.sort(key=lambda kv: _last_seen(kv[1]), reverse=True)
+    print(f"{len(open_picks)} open across {len(by_event)} events"
+          + (f"; {stale} older than {args.max_age_days}d left alone" if stale else ""))
 
     out, unresolved = [], 0
     # A leg logged at three prices is still one leg with one outcome.
@@ -309,7 +329,7 @@ def cmd_settle(args):
     # it had ever logged.
     settled_legs = set()
     now = datetime.now(timezone.utc).isoformat(timespec="seconds")
-    for eid, rows in list(by_event.items())[:args.max_events_settle]:
+    for eid, rows in queue[:args.max_events_settle]:
         try:
             payload = E.api(key, eventID=eid)
         except RuntimeError:
@@ -924,6 +944,8 @@ def main():
     ap.add_argument("--max-stale", type=float, default=45.0)
     ap.add_argument("--max-events", type=int, default=12)
     ap.add_argument("--max-events-settle", type=int, default=40)
+    ap.add_argument("--max-age-days", type=float, default=21.0,
+                    help="stop retrying events older than this")
     ap.add_argument("--before", type=float, default=90.0,
                     help="capture closing prices for games starting "
                          "within this many minutes")

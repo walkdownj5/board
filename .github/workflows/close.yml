@@ -1,57 +1,78 @@
 name: Closing prices
 
 # CLV is the fast read on whether an edge was real, and it only exists if
-# somebody wrote down what the sharp line said at kickoff. Nothing else in
-# this repo does that, so this runs on its own clock.
+# somebody wrote down what the sharp line said at kickoff.
 #
-# Four times an hour, and most of those runs find nothing: the job exists to
-# be there in the last 90 minutes before a game. Each run overwrites what it
-# captured before, so the final capture before kickoff is the close. A
-# scheduled run on a shared runner lands ten to thirty minutes late, which
-# this absorbs -- lateness costs precision, not the reading.
+# This was a */15 cron. It fired zero times in eleven hours while every
+# other workflow in this repo ran: GitHub drops sub-hourly schedules on
+# shared runners, and the only capture that ever happened was triggered by
+# hand. So it triggers once an hour and does its own polling inside the
+# job, the same shape as watch.yml, which has never missed.
+#
+# Each pass overwrites what it captured before, so the last pass before
+# kickoff is the close. Nothing is committed until the loop ends, which
+# keeps one commit an hour instead of twenty.
 
 on:
   schedule:
-    - cron: '3,18,33,48 * * * *'
+    - cron: '7 * * * *'
   workflow_dispatch:
     inputs:
       before:
         description: 'Capture games starting within this many minutes'
         required: false
         default: '90'
+      minutes:
+        description: 'How long to keep polling'
+        required: false
+        default: '50'
 
 permissions:
   contents: write
 
 concurrency:
   group: close
-  cancel-in-progress: true      # a superseded capture is worthless
+  cancel-in-progress: true
 
 jobs:
   close:
     runs-on: ubuntu-latest
+    timeout-minutes: 58
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: '3.12'
 
-      - name: Capture the closing fair price
+      - name: Capture through the hour
         env:
           SGO_KEY: ${{ secrets.SGO_KEY }}
+          BEFORE: ${{ inputs.before || '90' }}
+          MINUTES: ${{ inputs.minutes || '50' }}
         run: |
-          python3 log.py close \
-            --leagues NFL \
-            --max-events 12 \
-            --before "${{ inputs.before || '90' }}"
+          END=$(( $(date +%s) + MINUTES * 60 ))
+          PASS=0
+          while [ "$(date +%s)" -lt "$END" ]; do
+            PASS=$((PASS + 1))
+            echo "--- pass $PASS at $(date -u '+%H:%M:%S UTC') ---"
+            # One request per league. A pass that finds nothing in the
+            # window is the normal case and costs almost nothing.
+            python3 log.py close \
+              --leagues NFL \
+              --max-events 12 \
+              --before "$BEFORE" \
+              || echo "::warning title=close::pass $PASS failed"
+            sleep 180
+          done
 
       - name: Commit what it caught
+        if: always()        # a cancelled or timed-out loop still has prices
         run: |
           git config user.name  "scanner"
           git config user.email "scanner@users.noreply.github.com"
           git add -A data/closing.csv || true
           if git diff --staged --quiet; then
-            echo "nothing in the window"
+            echo "nothing in the window this hour"
           else
             git pull --rebase -q || true
             git commit -m "closing prices $(date -u '+%Y-%m-%d %H:%M UTC')"
