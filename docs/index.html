@@ -56,13 +56,13 @@ body{background:var(--ink);color:var(--bone);
   <div class="brand">Beat<span class="b">The</span>Books</div>
   <div class="tag">Where the books disagree with Pinnacle. Fair prices devigged
    two-sided from the sharpest line in the world.</div>
-  <div class="when"><b>&#9679;</b> Monday 14 December, 11:07 PM
+  <div class="when"><b>&#9679;</b> Tuesday 15 December, 5:00 AM
    &middot; <a href="results.html">how the settled plays did &rarr;</a></div>
   <div class="strip num">
-    <div><div class="v">7</div><div class="k">bets</div></div>
-    <div><div class="v">8</div><div class="k">prices</div></div>
-    <div class="l"><div class="v">7</div><div class="k">Texas</div></div>
-    <div class="g"><div class="v">5.5%</div><div class="k">best edge</div></div>
+    <div><div class="v">0</div><div class="k">bets</div></div>
+    <div><div class="v">0</div><div class="k">prices</div></div>
+    <div class="l"><div class="v">0</div><div class="k">Texas</div></div>
+    <div class="g"><div class="v">0.0%</div><div class="k">best edge</div></div>
   </div>
 </div></div>
 <style>
@@ -85,12 +85,15 @@ body{background:var(--ink);color:var(--bone);
 .chips button.on{background:var(--gold);border-color:var(--gold);color:#101722}
 .chips .sep{width:1px;background:var(--rule);margin:2px 4px}
 </style>
-<div class="wrap"><div class="chips"><button class="on" aria-pressed="true" onclick="filt('elite',this)">&#9889; Elite 1</button><button aria-pressed="false" onclick="filt('all',this)">All 7</button><button aria-pressed="false" onclick="filt('mine',this)">&#9733; Texas 7</button><i class="sep"></i>
-<button aria-pressed="false" onclick="filt('lg:NFL',this)">NFL 7</button>
+<div class="wrap"><div class="chips"><button class="on" aria-pressed="true" onclick="filt('elite',this)">&#9889; Elite 0</button><button aria-pressed="false" onclick="filt('all',this)">All 0</button><button aria-pressed="false" onclick="filt('mine',this)">&#9733; Texas 0</button><i class="sep"></i>
 <i class="sep"></i>
-<button aria-pressed="false" onclick="filt('novig',this)">novig</button>
-<button aria-pressed="false" onclick="filt('polymarket',this)">polymarket</button>
 </div></div>
+<div class="wrap"><div style="border:1px solid var(--rule);
+        border-radius:5px;padding:50px 24px;text-align:center;color:var(--slate);
+        line-height:1.8"><b style="display:block;color:var(--bone);
+        font:600 20px Barlow Condensed,sans-serif;margin-bottom:8px">
+        No mispriced bets right now</b>That is the normal result most of the time.<br>
+        Nothing here is a reason to lower the bar.</div></div>
 <style>
 .sect{font:600 13px Barlow Condensed,sans-serif;letter-spacing:.12em;
  text-transform:uppercase;color:var(--dim);margin:26px 0 10px;
@@ -167,27 +170,6 @@ body{background:var(--ink);color:var(--bone);
 body.hasslip{padding-bottom:300px}
 
 </style>
-<div class="wrap"><div class="sect">Best on the board</div>
-<div class="hero" data-elite="1" data-mine="1" data-books="|novig|polymarket|"
-   data-lg="NFL">
-  <div class="nm">Travis Hunter</div>
-  <div class="bet">over 1.5 receptions</div>
-  <div class="gm">NFL
-    &middot; PIT @ JAX
-    &middot; 2 books</div>
-  <div class="trk" role="img" aria-label="book prices against a fair mark of 54.1 percent"><i class="zone" style="width:90.2%"></i><i class="fair" style="left:90.2%"></i><i class="dot" style="left:24.1%" title="polymarket -109"></i><i class="dot best" style="left:16.3%" title="novig -108"></i></div><div class="trkl num"><span>51.9%</span><span class="fl">fair 54.1%</span></div>
-  <div class="take"><span class="ev num">+4.2%</span>
-    <span class="gr grB">B</span>
-    <span class="px num">-108</span>
-    <span class="at">at <b>&#9733; novig</b>
-      &middot; stake $10</span></div>
-  <div class="gwhy">Solid, ordinary edge</div>
-  <div class="form"><div class="fh">Form &mdash; receptions vs the 1.5</div><div class="fg"><div class="fc"><div class="k">L5</div><div class="v num">1.2</div><div class="h cold">2/5</div></div><div class="fc"><div class="k">L10</div><div class="v num">1.33</div><div class="h cold">3/9</div></div><div class="fc"><div class="k">L20</div><div class="v num">1.33</div><div class="h cold">3/9</div></div><div class="fc"><div class="k">SZN 9</div><div class="v num">1.33</div><div class="h cold">3/9</div></div></div><div class="fn">1.6 at home</div><div class="fn rz">0 red zone touches a game &middot; scored in 0 of 6</div></div>
-<div class="more"><div class="h">same bet elsewhere</div>
-<div>&#9733; polymarket</div><div class="p num">-109 &middot; +3.7%</div>
-</div>
-</div>
-</div>
 <style>
 .grp{margin-top:22px}
 .ghd{display:flex;align-items:baseline;justify-content:space-between;
@@ -211,79 +193,6 @@ body.hasslip{padding-bottom:300px}
  letter-spacing:.05em}
 .exp{padding:2px 0 14px;border-bottom:1px solid rgba(30,42,56,.55)}
 </style>
-<div class="wrap"><div class="sect">Everything else</div>
-<div class="grp"><div class="ghd"><span class="n">NFL</span><span class="c">3 bets</span></div>
-<div class="row lo" data-mine="1"
-   data-books="|novig|" data-lg="NFL"
-   data-elite="0"
-   data-fair="0.45683" data-px="+127"
-   data-nm="Darnell Washington over 1.5 receptions"
-   onclick="pop('xNFL0')">
-  <div><span class="gr grC">C</span></div>
-  <div class="e num">+3.7%</div>
-  <div class="t"><div class="t1">Darnell Washington &middot;
-     over 1.5 receptions</div>
-    <div class="t2">PIT @ JAX &middot; fair
-      45.7% &middot; 1 book</div></div>
-  <div class="r"><div class="pp num">+127</div>
-    <div class="bb">&#9733; novig</div></div>
-</div>
-<div class="exp" id="xNFL0" hidden>
-  <div class="gwhy">Grade C &mdash; Thin. Fine in volume, skip if choosing</div>
-  <div class="trk" role="img" aria-label="book prices against a fair mark of 45.7 percent"><i class="zone" style="width:89.4%"></i><i class="fair" style="left:89.4%"></i><i class="dot best" style="left:17.6%" title="novig +127"></i></div><div class="trkl num"><span>44.1%</span><span class="fl">fair 45.7%</span></div>
-  <button class="addbtn" onclick="event.stopPropagation();addLeg(this)"
-    data-fair="0.45683" data-nm="Darnell Washington over 1.5 receptions"
-    >+ add to slip</button>
-  <div class="form"><div class="fh">Form &mdash; receptions vs the 1.5</div><div class="fg"><div class="fc"><div class="k">L5</div><div class="v num">1.8</div><div class="h cold">2/5</div></div><div class="fc"><div class="k">L10</div><div class="v num">2.2</div><div class="h hot">6/10</div></div><div class="fc"><div class="k">L20</div><div class="v num">2.15</div><div class="h hot">13/20</div></div><div class="fc"><div class="k">SZN 21</div><div class="v num">2.24</div><div class="h hot">14/21</div></div></div><div class="fn">2 on the road</div><div class="fn rz soft">JAX allows the 3rd-most touchdowns to TE2s (0.25 a game, 3 in all) &mdash; soft spot</div><div class="fn rz">TE2 &middot; 0.8 red zone touches a game &middot; 7% of the team's (5% between the 20s) &middot; 0.8 inside the 5 &middot; scored in 2 of 6</div></div>
-</div>
-<div class="row lo" data-mine="1"
-   data-books="|novig|" data-lg="NFL"
-   data-elite="0"
-   data-fair="0.60404" data-px="-141"
-   data-nm="Cam Little over 1.5 fieldGoals made"
-   onclick="pop('xNFL1')">
-  <div><span class="gr grC">C</span></div>
-  <div class="e num">+3.2%</div>
-  <div class="t"><div class="t1">Cam Little &middot;
-     over 1.5 fieldGoals made</div>
-    <div class="t2">PIT @ JAX &middot; fair
-      60.4% &middot; 1 book</div></div>
-  <div class="r"><div class="pp num">-141</div>
-    <div class="bb">&#9733; novig</div></div>
-</div>
-<div class="exp" id="xNFL1" hidden>
-  <div class="gwhy">Grade C &mdash; Thin. Fine in volume, skip if choosing</div>
-  <div class="trk" role="img" aria-label="book prices against a fair mark of 60.4 percent"><i class="zone" style="width:90.2%"></i><i class="fair" style="left:90.2%"></i><i class="dot best" style="left:16.3%" title="novig -141"></i></div><div class="trkl num"><span>58.5%</span><span class="fl">fair 60.4%</span></div>
-  <button class="addbtn" onclick="event.stopPropagation();addLeg(this)"
-    data-fair="0.60404" data-nm="Cam Little over 1.5 fieldGoals made"
-    >+ add to slip</button>
-  <div class="form"><div class="fh">Form &mdash; field goals made vs the 1.5</div><div class="fg"><div class="fc"><div class="k">L5</div><div class="v num">3.2</div><div class="h hot">4/5</div></div><div class="fc"><div class="k">L10</div><div class="v num">2.2</div><div class="h hot">6/10</div></div><div class="fc"><div class="k">L20</div><div class="v num">2.15</div><div class="h hot">14/20</div></div><div class="fc"><div class="k">SZN 26</div><div class="v num">2.08</div><div class="h hot">18/26</div></div></div><div class="fn">1.46 at home &middot; opponent allows the 4th-most field goals made (2.2/gm)</div></div>
-</div>
-<div class="row lo" data-mine="1"
-   data-books="|novig|" data-lg="NFL"
-   data-elite="0"
-   data-fair="0.34005" data-px="+203"
-   data-nm="Jaylen Warren to record anytime TD"
-   onclick="pop('xNFL2')">
-  <div><span class="gr grD">D</span></div>
-  <div class="e num">+3.0%</div>
-  <div class="t"><div class="t1">Jaylen Warren &middot;
-     to record anytime TD</div>
-    <div class="t2">PIT @ JAX &middot; fair
-      34.0% &middot; 1 book</div></div>
-  <div class="r"><div class="pp num">+203</div>
-    <div class="bb">&#9733; novig</div></div>
-</div>
-<div class="exp" id="xNFL2" hidden>
-  <div class="gwhy">Grade D &mdash; Marginal. Only worth it at scale</div>
-  <div class="trk" role="img" aria-label="book prices against a fair mark of 34.0 percent"><i class="zone" style="width:85.4%"></i><i class="fair" style="left:85.4%"></i><i class="dot best" style="left:24.4%" title="novig +203"></i></div><div class="trkl num"><span>33.0%</span><span class="fl">fair 34.0%</span></div>
-  <button class="addbtn" onclick="event.stopPropagation();addLeg(this)"
-    data-fair="0.34005" data-nm="Jaylen Warren to record anytime TD"
-    >+ add to slip</button>
-  
-</div>
-</div>
-</div>
 <style>
 .rules{margin-top:36px;border-top:2px solid var(--gold);padding-top:17px;
  color:var(--slate);font-size:13px;line-height:1.65;max-width:62ch}
@@ -305,7 +214,7 @@ your screen shows worse than the board, the edge has already gone.</p>
 other. A price can be real for $200 and gone after. Type your stake in and watch
 whether the number holds before you confirm.</p>
 <div class="stamp num">BeatTheBooks &middot; built
-14 Dec 2026, 11:07 PM &middot; fair prices from Pinnacle and Circa,
+15 Dec 2026, 5:00 AM &middot; fair prices from Pinnacle and Circa,
 two-sided devigged &middot; not advice</div>
 </div></div>
 <div id="slip" hidden><div class="in">
