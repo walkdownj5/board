@@ -6014,3 +6014,15 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-16T01:43:34+00:00,opener,NBA,LAC @ CHA,Moussa Diabate,rebounds+assists,under,12.5,novig,,+100,,0.52168,,,0.04336,1
 2026-12-16T01:43:34+00:00,opener,NBA,UTA @ CHI,UTA,points,away,1.5,novig,,+106,,0.5,,,0.03,1
 2026-12-16T01:43:34+00:00,opener,NBA,UTA @ CHI,CHI,points,over,119.5,draftkings,,+104,,0.51786,,,0.05643,0
+2026-12-16T05:13:14+00:00,window,NFL,SF @ LAC,SF,points,over,31.5,kalshi,+101,+101,0.4628,0.5285,6.58,0.0,0.0624,1
+2026-12-16T05:13:14+00:00,window,NFL,CHI @ BUF,Dalton Kincaid,receiving_yards,over,42.5,novig,+106,+108,0.4489,0.5,5.11,-0.47,0.04,1
+2026-12-16T05:13:14+00:00,window,NFL,SF @ LAC,Omarion Hampton,rushing_yards,under,59.5,draftkings,-110,-110,0.5,0.5349,3.49,0.0,0.0211,0
+2026-12-16T05:13:14+00:00,window,NBA,WAS @ BOS,WAS @ BOS,points,over,216.5,1xbet,-108,-108,0.5067,0.5399,3.32,0.0,0.0398,0
+2026-12-16T05:13:14+00:00,window,NBA,WAS @ BOS,WAS @ BOS,points,over,216.5,bet365,-112,-111,0.5067,0.5399,3.32,-0.22,0.0263,0
+2026-12-16T05:13:14+00:00,window,NBA,PHX @ DET,Dejounte Murray,rebounds,over,4.5,bet365,+135,+135,0.4212,0.4467,2.55,0.0,0.0498,0
+2026-12-16T05:13:14+00:00,window,NFL,SEA @ PHI,Joe Milton III,passing_interceptions,under,0.5,draftkings,+177,+177,0.3525,0.3753,2.27,0.0,0.0395,0
+2026-12-16T05:13:14+00:00,window,NFL,SEA @ PHI,Joe Milton III,passing_interceptions,under,0.5,bovada,+175,+175,0.3525,0.3753,2.27,0.0,0.0319,0
+2026-12-16T05:13:14+00:00,window,NFL,SEA @ PHI,Joe Milton III,passing_interceptions,no,,draftkings,+177,+177,0.3525,0.3753,2.27,0.0,0.0395,0
+2026-12-16T05:13:14+00:00,window,NFL,SEA @ PHI,Joe Milton III,passing_interceptions,no,,bovada,+175,+175,0.3525,0.3753,2.27,0.0,0.0319,0
+2026-12-16T05:13:14+00:00,window,NBA,PHX @ DET,Jalen Duren,rebounds,under,6.5,fanduel,+118,+116,0.5,0.4783,-2.17,0.42,0.0332,0
+2026-12-16T05:13:14+00:00,window,NBA,PHX @ DET,Khaman Maluach,points+rebounds,under,14.5,fanduel,-102,-102,0.5,0.5182,1.82,0.0,0.0262,0
