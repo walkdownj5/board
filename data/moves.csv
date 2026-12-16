@@ -6418,3 +6418,35 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-16T12:53:55+00:00,window,NBA,SAS @ TOR,Ja'Kobe Walter,steals,over,1.5,fliff,+165,+165,0.3247,0.3849,6.02,0.0,0.02,1
 2026-12-16T12:53:55+00:00,window,NBA,SAS @ TOR,Ja'Kobe Walter,steals,over,1.5,novig,+182,+178,0.3336,0.3849,5.13,0.51,0.07,1
 2026-12-16T12:53:55+00:00,window,NBA,SAS @ TOR,Ja'Kobe Walter,steals,over,1.5,hardrockbet,+175,+175,0.3336,0.3849,5.13,0.0,0.0585,0
+2026-12-16T16:17:46+00:00,window,NBA,UTA @ CHI,Keyonte George,assists,over,7.5,fanatics,+110,+110,0.4422,0.5458,10.36,0.0,0.1462,0
+2026-12-16T16:17:46+00:00,window,NBA,LAC @ CHA,Dennis Schröder,points+assists,under,9.5,betparx,-141,-143,0.5326,0.6093,7.67,0.34,0.0353,0
+2026-12-16T16:17:46+00:00,window,NBA,LAC @ CHA,Dennis Schröder,points+assists,under,9.5,betrivers,-141,-143,0.5326,0.6093,7.67,0.34,0.0353,0
+2026-12-16T16:17:46+00:00,window,NFL,MIA @ GB,Savion Williams,rushing_yards,under,8.5,fanduel,-114,-114,0.5108,0.5782,6.73,0.0,0.0853,0
+2026-12-16T16:17:46+00:00,window,NBA,DAL @ BKN,Daniel Gafford,points+rebounds,under,22.5,betparx,-121,-120,0.5217,0.5823,6.06,-0.21,0.0675,0
+2026-12-16T16:17:46+00:00,window,NBA,DAL @ BKN,Daniel Gafford,points+rebounds,under,22.5,betrivers,-121,-120,0.5217,0.5823,6.06,-0.21,0.0675,0
+2026-12-16T16:17:46+00:00,window,NBA,WAS @ BOS,Anthony Davis,blocks+steals,over,2.5,bet365,+160,+160,0.375,0.4326,5.76,0.0,0.1247,0
+2026-12-16T16:17:46+00:00,window,NBA,SAS @ TOR,Scottie Barnes,blocks+steals,over,2.5,bet365,+140,+140,0.413,0.4689,5.59,0.0,0.1253,0
+2026-12-16T16:17:46+00:00,window,NBA,GSW @ IND,Brandin Podziemski,points,over,3.5,fanduel,+116,+116,0.45,0.5,5.0,0.0,0.08,0
+2026-12-16T16:17:46+00:00,window,NBA,WAS @ BOS,Kyshawn George,points,under,13.5,fanatics,-105,-105,0.4868,0.5282,4.14,0.0,0.0312,0
+2026-12-16T16:17:46+00:00,window,NBA,GSW @ IND,Brandin Podziemski,points,over,3.5,espnbet,+115,+115,0.45,0.4892,3.92,0.0,0.0517,0
+2026-12-16T16:17:46+00:00,window,NBA,UTA @ CHI,Lauri Markkanen,steals,under,0.5,hardrockbet,+150,+150,0.3723,0.4115,3.92,0.0,0.0287,0
+2026-12-16T16:17:46+00:00,window,NBA,UTA @ CHI,Lauri Markkanen,steals,no,,hardrockbet,+150,+150,0.3723,0.4115,3.92,0.0,0.0287,0
+2026-12-16T16:17:46+00:00,window,NBA,SAS @ TOR,TOR,points,home,,1xbet,+102,+103,0.4742,0.5113,3.71,-0.24,0.038,0
+2026-12-16T16:17:46+00:00,window,NFL,BAL @ PIT,Mason Rudolph,passing_touchdowns,no,,novig,+233,+233,0.2709,0.3063,3.54,0.0,0.02,1
+2026-12-16T16:17:46+00:00,window,NBA,LAC @ CHA,Coby White,points,over,4.5,hardrockbet,+105,+105,0.4655,0.5,3.45,0.0,0.025,0
+2026-12-16T16:17:46+00:00,window,NFL,SF @ LAC,Brock Purdy,passing_attempts,under,30.5,bet365,+100,+100,0.5635,0.5295,-3.4,0.0,0.0589,0
+2026-12-16T16:17:46+00:00,window,NBA,PHX @ DET,Khaman Maluach,points+assists,over,9.5,bet365,+110,+110,0.4897,0.5217,3.2,0.0,0.0955,0
+2026-12-16T16:17:46+00:00,window,NBA,NYK @ NOP,NOP,points,over,109.5,kalshi,+101,+101,0.4793,0.511,3.17,0.0,0.0271,1
+2026-12-16T16:17:46+00:00,window,NFL,BAL @ PIT,BAL @ PIT,points,over,40.5,espnbet,-105,-105,0.4956,0.5255,2.99,0.0,0.0259,0
+2026-12-16T16:17:46+00:00,window,NFL,BAL @ PIT,BAL @ PIT,points,over,40.5,thescorebet,-105,-105,0.4956,0.5255,2.99,0.0,0.0259,0
+2026-12-16T16:17:46+00:00,window,NBA,LAC @ CHA,Moussa Diabate,blocks,no,,hardrockbet,+120,+120,0.5,0.4723,-2.77,0.0,0.039,0
+2026-12-16T16:17:46+00:00,window,NBA,PHX @ DET,Dejounte Murray,points,over,14.5,bet365,+130,+130,0.4649,0.491,2.61,0.0,0.1292,0
+2026-12-16T16:17:46+00:00,window,NFL,SEA @ PHI,Zach Charbonnet,receiving_yards,over,14.5,espnbet,+105,+105,0.5331,0.5081,-2.5,0.0,0.0416,0
+2026-12-16T16:17:46+00:00,window,NBA,UTA @ CHI,Ace Bailey,rebounds,over,4.5,bet365,-125,-125,0.5433,0.5674,2.41,0.0,0.0214,0
+2026-12-16T16:17:46+00:00,window,NBA,UTA @ CHI,Isaac Okoro,threePointersMade,over,1.5,novig,+156,+156,0.4234,0.4008,-2.26,0.0,0.026,1
+2026-12-16T16:17:46+00:00,window,NBA,SAC @ OKC,De'Andre Hunter,points+rebounds,over,19.5,bet365,+110,+110,0.5108,0.4892,-2.16,0.0,0.0273,0
+2026-12-16T16:17:46+00:00,window,NFL,CHI @ BUF,Kalif Raymond,receiving_receptions,under,3.5,bet365,+120,+120,0.4791,0.5,2.09,0.0,0.1,0
+2026-12-16T16:17:46+00:00,window,NBA,PHX @ DET,Dillon Brooks,steals,no,,hardrockbet,+120,+120,0.4797,0.4979,1.82,0.0,0.0953,0
+2026-12-16T16:17:46+00:00,window,NBA,NYK @ NOP,OG Anunoby,points+rebounds+assists,over,24.5,novig,+111,+113,0.4723,0.4891,1.68,-0.45,0.0417,1
+2026-12-16T16:17:46+00:00,window,NBA,SAS @ TOR,Jakob Poeltl,assists,under,1.5,novig,+130,+133,0.4674,0.4522,-1.52,-0.56,0.0537,1
+2026-12-16T16:17:46+00:00,window,NBA,DAL @ BKN,Daniel Gafford,steals,under,1.5,hardrockbet,-175,-175,0.6374,0.6524,1.5,0.0,0.0252,0
