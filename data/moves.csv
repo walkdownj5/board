@@ -6514,3 +6514,14 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-16T23:14:30+00:00,window,NBA,SAS @ TOR,Victor Wembanyama,blocks,over,3.5,novig,+160,+163,0.3778,0.3935,1.57,-0.44,0.035,1
 2026-12-16T23:14:30+00:00,window,NBA,SAS @ TOR,Jakob Poeltl,assists,under,1.5,novig,+133,+135,0.4522,0.4367,-1.56,-0.37,0.0261,1
 2026-12-16T23:14:30+00:00,window,NFL,CLE @ NYG,Malik Nabers,receiving_receptions,over,5.5,novig,+133,+136,0.4555,0.44,-1.55,-0.55,0.0384,1
+2026-12-17T03:30:02+00:00,window,NFL,SEA @ PHI,Zach Charbonnet,receiving_receptions,under,1.5,betmgm,+170,+170,0.583,0.3782,-20.48,0.0,0.0211,0
+2026-12-17T03:30:02+00:00,window,NFL,SF @ LAC,Brock Purdy,rushing_attempts,under,3.5,hardrockbet,+100,+100,0.4177,0.5672,14.94,0.0,0.1344,0
+2026-12-17T03:30:02+00:00,window,NFL,MIA @ GB,Jordan Love,passing_yards,under,286.5,fanduel,-114,-114,0.5,0.588,8.8,0.0,0.1037,0
+2026-12-17T03:30:02+00:00,window,NFL,SF @ LAC,Keenan Allen,receiving_yards,over,35.5,draftkings,-113,-111,0.5,0.5737,7.37,-0.45,0.0906,0
+2026-12-17T03:30:02+00:00,window,NFL,SEA @ PHI,Saquon Barkley,receiving_receptions,under,0.5,bet365,+160,+160,0.5,0.4274,-7.26,0.0,0.1113,0
+2026-12-17T03:30:02+00:00,window,NFL,SF @ LAC,Quentin Johnston,receiving_receptions,over,2.5,bet365,+110,+110,0.4745,0.543,6.86,0.0,0.1404,0
+2026-12-17T03:30:02+00:00,window,NFL,CHI @ BUF,Luther Burden III,receiving_yards,over,57.5,hardrockbet,-115,-115,0.5,0.553,5.3,0.0,0.0338,0
+2026-12-17T03:30:02+00:00,window,NFL,MIA @ GB,Josh Jacobs,receiving_longestReception,over,9.5,betparx,+120,+118,0.4783,0.5,2.17,0.42,0.09,0
+2026-12-17T03:30:02+00:00,window,NFL,MIA @ GB,Josh Jacobs,receiving_longestReception,over,9.5,betrivers,+120,+118,0.4783,0.5,2.17,0.42,0.09,0
+2026-12-17T03:30:02+00:00,window,NFL,MIA @ GB,Josh Jacobs,receiving_longestReception,over,9.5,sugarhouse,+120,+118,0.4783,0.5,2.17,0.42,0.09,0
+2026-12-17T03:30:02+00:00,window,NFL,SEA @ PHI,Joe Milton III,passing_yards,over,174.5,kalshi,+105,+105,0.4783,0.498,1.97,0.0,0.0209,1
