@@ -6634,3 +6634,29 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-17T10:06:43+00:00,opener,NFL,SF @ LAC,SF,points,under,10.5,polymarket,,+3079,,0.46721,,,13.85266,1
 2026-12-17T10:06:43+00:00,opener,NBA,POR @ IND,Andrew Nembhard,assists,under,5.5,polymarket,,+193,,0.56102,,,0.64378,1
 2026-12-17T10:06:43+00:00,opener,NBA,POR @ IND,Ivica Zubac,rebounds,over,11.5,kalshi,,+129,,0.4585,,,0.04995,1
+2026-12-17T10:29:35+00:00,window,NBA,ATL @ DEN,Nickeil Alexander-Walker,points+rebounds,under,26.5,fanduel,-125,-125,0.5217,0.6326,11.09,0.0,0.1386,0
+2026-12-17T10:29:35+00:00,window,NBA,ATL @ DEN,Nickeil Alexander-Walker,points+rebounds,under,26.5,betparx,-127,-127,0.5217,0.6326,11.09,0.0,0.1307,0
+2026-12-17T10:29:35+00:00,window,NBA,ATL @ DEN,Nickeil Alexander-Walker,points+rebounds,under,26.5,betrivers,-127,-127,0.5217,0.6326,11.09,0.0,0.1307,0
+2026-12-17T10:29:35+00:00,window,NFL,SF @ LAC,Justin Herbert,passing_completions,over,20.5,fanduel,-110,-108,0.4935,0.5936,10.01,-0.46,0.1432,0
+2026-12-17T10:29:35+00:00,window,NBA,DAL @ PHI,Cooper Flagg,assists,over,8.5,betparx,+105,+105,0.4381,0.5282,9.01,0.0,0.0827,0
+2026-12-17T10:29:35+00:00,window,NBA,DAL @ PHI,Cooper Flagg,assists,over,8.5,betrivers,+105,+105,0.4381,0.5282,9.01,0.0,0.0827,0
+2026-12-17T10:29:35+00:00,window,NBA,DAL @ PHI,Cooper Flagg,assists,over,8.5,sugarhouse,+105,+105,0.4381,0.5282,9.01,0.0,0.0827,0
+2026-12-17T10:29:35+00:00,window,NBA,POR @ IND,Robert Williams III,blocks,under,0.5,fliff,+135,+135,0.38,0.45,6.99,0.0,0.0574,1
+2026-12-17T10:29:35+00:00,window,NBA,POR @ IND,Robert Williams III,blocks,no,,fliff,+135,+135,0.38,0.45,6.99,0.0,0.0574,1
+2026-12-17T10:29:35+00:00,window,NBA,POR @ IND,Robert Williams III,blocks,under,0.5,hardrockbet,+140,+140,0.3823,0.45,6.77,0.0,0.0799,0
+2026-12-17T10:29:35+00:00,window,NBA,POR @ IND,Robert Williams III,blocks,no,,hardrockbet,+140,+140,0.3823,0.45,6.77,0.0,0.0799,0
+2026-12-17T10:29:35+00:00,window,NBA,POR @ IND,Toumani Camara,points,over,14.5,caesars,-103,-103,0.47,0.5241,5.41,0.0,0.0329,0
+2026-12-17T10:29:35+00:00,window,NBA,DAL @ PHI,Naji Marshall,threePointersMade,no,,fanatics,+175,+175,0.368,0.4065,3.85,0.0,0.1178,0
+2026-12-17T10:29:35+00:00,window,NBA,DAL @ PHI,Tyrese Maxey,steals,over,1.5,bet365,+160,+160,0.3723,0.4091,3.68,0.0,0.0636,0
+2026-12-17T10:29:35+00:00,window,NFL,CIN @ CAR,Tetairoa McMillan,receiving_receptions,under,4.5,fanduel,+128,+128,0.4494,0.4708,2.14,0.0,0.0734,0
+2026-12-17T10:29:35+00:00,window,NFL,CIN @ CAR,Tetairoa McMillan,receiving_receptions,under,4.5,betmgm,+125,+125,0.4494,0.4708,2.14,0.0,0.0593,0
+2026-12-17T10:29:35+00:00,window,NBA,POR @ IND,Andrew Nembhard,rebounds,under,2.5,betparx,+104,+104,0.4791,0.5,2.09,0.0,0.02,0
+2026-12-17T10:29:35+00:00,window,NBA,POR @ IND,Andrew Nembhard,rebounds,under,2.5,betrivers,+104,+104,0.4791,0.5,2.09,0.0,0.02,0
+2026-12-17T10:29:35+00:00,window,NBA,POR @ IND,Andrew Nembhard,rebounds,under,2.5,sugarhouse,+104,+104,0.4791,0.5,2.09,0.0,0.02,0
+2026-12-17T10:29:35+00:00,window,NBA,ATL @ DEN,Trevon Brazile,rebounds,under,5.5,fanduel,+118,+118,0.4814,0.5,1.86,0.0,0.09,0
+2026-12-17T10:29:35+00:00,window,NBA,ATL @ DEN,Trevon Brazile,rebounds,under,5.5,fanatics,+115,+115,0.4814,0.5,1.86,0.0,0.075,0
+2026-12-17T10:29:35+00:00,window,NBA,ATL @ DEN,Trevon Brazile,rebounds,under,5.5,kalshi,+105,+105,0.4814,0.5,1.86,0.0,0.025,1
+2026-12-17T10:29:35+00:00,window,NBA,DAL @ PHI,Jaylen Brown,assists,over,2.5,ballybet,-120,-120,0.5439,0.56,1.61,0.0,0.0267,0
+2026-12-17T10:29:35+00:00,window,NBA,DAL @ PHI,Jaylen Brown,assists,over,2.5,betparx,-118,-118,0.5439,0.56,1.61,0.0,0.0346,0
+2026-12-17T10:29:35+00:00,window,NBA,DAL @ PHI,Jaylen Brown,assists,over,2.5,betrivers,-118,-118,0.5439,0.56,1.61,0.0,0.0346,0
+2026-12-17T10:29:35+00:00,window,NBA,DAL @ PHI,Jaylen Brown,assists,over,2.5,sugarhouse,-118,-118,0.5439,0.56,1.61,0.0,0.0346,0
