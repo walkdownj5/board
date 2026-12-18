@@ -7959,3 +7959,71 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-18T19:28:02+00:00,window,NBA,OKC @ CHA,Jared McCain,steals,yes,,novig,-147,-144,0.5848,0.6072,2.24,-0.5,0.0288,1
 2026-12-18T19:28:02+00:00,window,NBA,OKC @ CHA,Shai Gilgeous-Alexander,steals,over,1.5,novig,+186,+186,0.375,0.3922,1.72,0.0,0.1218,1
 2026-12-18T19:28:02+00:00,window,NBA,OKC @ CHA,Shai Gilgeous-Alexander,steals,over,1.5,kalshi,+181,+181,0.375,0.3922,1.72,0.0,0.1022,1
+2026-12-18T22:25:00+00:00,window,NFL,JAX @ HOU,Brian Thomas Jr.,receiving_receptions,under,0.5,fanduel,+188,+188,0.5,0.3906,-10.94,0.0,0.1251,0
+2026-12-18T22:25:00+00:00,window,NFL,BAL @ PIT,Rico Dowdle,rushing_yards,under,30.5,fanduel,-114,-114,0.5,0.6003,10.03,0.0,0.1268,0
+2026-12-18T22:25:00+00:00,window,NFL,JAX @ HOU,Jawhar Jordan,rushing_yards,under,29.5,fanduel,-114,-114,0.5,0.6002,10.02,0.0,0.1267,0
+2026-12-18T22:25:00+00:00,window,NFL,CIN @ CAR,Andrei Iosivas,receiving_yards,under,9.5,betonline,-108,-108,0.4783,0.5592,8.09,0.0,0.077,0
+2026-12-18T22:25:00+00:00,window,NFL,BAL @ PIT,Jaylen Warren,rushing_attempts,under,13.5,kalshi,+119,+119,0.553,0.472,-8.09,0.0,0.0338,1
+2026-12-18T22:25:00+00:00,window,NFL,MIA @ GB,Jordan Love,passing_completions,under,21.5,fanduel,+100,+102,0.4655,0.5458,8.03,-0.5,0.1025,0
+2026-12-18T22:25:00+00:00,window,NFL,NO @ TB,Travis Etienne Jr.,rushing_yards,under,46.5,novig,-127,-127,0.5,0.5791,7.91,0.0,0.0351,1
+2026-12-18T22:25:00+00:00,window,NFL,BAL @ PIT,Michael Pittman Jr.,receiving_yards,under,10.5,fanatics,-120,-120,0.4933,0.5711,7.78,0.0,0.0471,0
+2026-12-18T22:25:00+00:00,window,NFL,CHI @ BUF,D'Andre Swift,rushing_longestRush,under,13.5,betparx,-130,-130,0.5183,0.5951,7.68,0.0,0.0529,0
+2026-12-18T22:25:00+00:00,window,NFL,CHI @ BUF,D'Andre Swift,rushing_longestRush,under,13.5,betrivers,-132,-132,0.5183,0.5951,7.68,0.0,0.0459,0
+2026-12-18T22:25:00+00:00,window,NFL,CHI @ BUF,D'Andre Swift,rushing_longestRush,under,13.5,sugarhouse,-130,-130,0.5183,0.5951,7.68,0.0,0.0529,0
+2026-12-18T22:25:00+00:00,window,NBA,LAL @ MIN,Bones Hyland,assists,under,3.5,hardrockbet,+125,+125,0.4235,0.5,7.65,0.0,0.125,0
+2026-12-18T22:25:00+00:00,window,NFL,CIN @ CAR,Andrei Iosivas,receiving_yards,under,9.5,kalshi,-103,-103,0.4869,0.5592,7.23,0.0,0.1021,1
+2026-12-18T22:25:00+00:00,window,NFL,NO @ TB,Travis Etienne Jr.,rushing_yards,under,46.5,fanduel,-114,-114,0.5092,0.5791,6.99,0.0,0.0871,0
+2026-12-18T22:25:00+00:00,window,NFL,BAL @ PIT,Ja'Kobi Lane,receiving_longestReception,over,13.5,bet365,-116,-116,0.5152,0.5849,6.98,0.0,0.0892,0
+2026-12-18T22:25:00+00:00,window,NBA,LAL @ MIN,Rudy Gobert,points,over,9.5,kalshi,+114,+114,0.4674,0.5371,6.97,0.0,0.1495,1
+2026-12-18T22:25:00+00:00,window,NFL,BAL @ PIT,Germie Bernard,receiving_longestReception,over,12.5,hardrockbet,-125,-125,0.5207,0.5871,6.64,0.0,0.0568,0
+2026-12-18T22:25:00+00:00,window,NFL,NO @ TB,Travis Etienne Jr.,rushing_yards,under,43.5,betonline,-118,-120,0.513,0.5791,6.61,0.42,0.0617,0
+2026-12-18T22:25:00+00:00,window,NFL,BAL @ PIT,Germie Bernard,receiving_longestReception,over,12.5,fanduel,-118,-120,0.5217,0.5871,6.54,0.42,0.0764,0
+2026-12-18T22:25:00+00:00,window,NBA,ORL @ BKN,Goga Bitadze,points,under,10.5,fanduel,-130,-128,0.5568,0.6198,6.3,-0.38,0.1041,0
+2026-12-18T22:25:00+00:00,window,NBA,ORL @ BKN,Tristan da Silva,points,over,13.5,betparx,-105,-106,0.4744,0.5372,6.28,0.24,0.0441,0
+2026-12-18T22:25:00+00:00,window,NBA,ORL @ BKN,Tristan da Silva,points,over,13.5,betrivers,-105,-106,0.4744,0.5372,6.28,0.24,0.0441,0
+2026-12-18T22:25:00+00:00,window,NBA,GSW @ TOR,Allen Graves,blocks+steals,over,1.5,bet365,+115,+115,0.4303,0.4897,5.94,0.0,0.0528,0
+2026-12-18T22:25:00+00:00,window,NBA,OKC @ CHA,Naz Reid,blocks,over,0.5,ballybet,+108,+107,0.442,0.5,5.8,0.23,0.035,0
+2026-12-18T22:25:00+00:00,window,NBA,OKC @ CHA,Naz Reid,blocks,over,0.5,sugarhouse,+108,+107,0.442,0.5,5.8,0.23,0.035,0
+2026-12-18T22:25:00+00:00,window,NBA,OKC @ CHA,Naz Reid,blocks,yes,,ballybet,+108,+107,0.442,0.5,5.8,0.23,0.035,0
+2026-12-18T22:25:00+00:00,window,NBA,OKC @ CHA,Naz Reid,blocks,yes,,sugarhouse,+108,+107,0.442,0.5,5.8,0.23,0.035,0
+2026-12-18T22:25:00+00:00,window,NBA,OKC @ CHA,Brandon Miller,points+rebounds+assists,under,29.5,fanatics,-105,-105,0.4807,0.5371,5.64,0.0,0.0487,0
+2026-12-18T22:25:00+00:00,window,NFL,CIN @ CAR,Jalen Coker,receiving_yards,under,60.5,caesars,-108,-108,0.5,0.5531,5.31,0.0,0.0652,0
+2026-12-18T22:25:00+00:00,window,NBA,PHX @ MIL,Oso Ighodaro,points,under,4.5,kalshi,+114,+114,0.4783,0.5302,5.19,0.0,0.1346,1
+2026-12-18T22:25:00+00:00,window,NFL,SEA @ PHI,Zach Charbonnet,rushing_yards,under,71.5,hardrockbet,-115,-115,0.5,0.5479,4.79,0.0,0.0243,0
+2026-12-18T22:25:00+00:00,window,NFL,SEA @ PHI,Zach Charbonnet,rushing_attempts,under,18.5,bet365,+100,+100,0.5,0.5463,4.63,0.0,0.0926,0
+2026-12-18T22:25:00+00:00,window,NBA,ORL @ BKN,Danny Wolf,blocks,over,0.5,bet365,+165,+165,0.3548,0.3998,4.5,0.0,0.0594,0
+2026-12-18T22:25:00+00:00,window,NBA,ORL @ BKN,Danny Wolf,blocks,yes,,bet365,+165,+165,0.3548,0.3998,4.5,0.0,0.0594,0
+2026-12-18T22:25:00+00:00,window,NBA,LAL @ MIN,Jonathan Kuminga,steals,under,0.5,kalshi,+124,+124,0.4138,0.4583,4.45,0.0,0.0267,1
+2026-12-18T22:25:00+00:00,window,NBA,LAL @ MIN,Jonathan Kuminga,steals,no,,kalshi,+124,+124,0.4138,0.4583,4.45,0.0,0.0267,1
+2026-12-18T22:25:00+00:00,window,NFL,JAX @ HOU,Jakobi Meyers,receiving_longestReception,over,15.5,espnbet,-105,-105,0.4795,0.5236,4.41,0.0,0.0223,0
+2026-12-18T22:25:00+00:00,window,NBA,OKC @ CHA,Bennett Stirtz,steals,under,0.5,betparx,+130,+132,0.4248,0.4689,4.4,-0.37,0.0878,0
+2026-12-18T22:25:00+00:00,window,NBA,OKC @ CHA,Bennett Stirtz,steals,under,0.5,betrivers,+130,+132,0.4248,0.4689,4.4,-0.37,0.0878,0
+2026-12-18T22:25:00+00:00,window,NFL,SEA @ PHI,AJ Barner,receiving_yards,under,20.5,betmgm,-111,-111,0.5108,0.5536,4.28,0.0,0.0524,0
+2026-12-18T22:25:00+00:00,window,NBA,OKC @ CHA,Bennett Stirtz,steals,no,,betparx,+130,+132,0.4248,0.4651,4.03,-0.37,0.0791,0
+2026-12-18T22:25:00+00:00,window,NBA,OKC @ CHA,Bennett Stirtz,steals,no,,betrivers,+130,+132,0.4248,0.4651,4.03,-0.37,0.0791,0
+2026-12-18T22:25:00+00:00,window,NBA,UTA @ BOS,Sam Hauser,points,over,6.5,hardrockbet,+115,+115,0.4456,0.485,3.95,0.0,0.0428,0
+2026-12-18T22:25:00+00:00,window,NFL,ATL @ WAS,Jahan Dotson,receiving_longestReception,over,16.5,fanduel,-108,-108,0.5065,0.5457,3.92,0.0,0.051,0
+2026-12-18T22:25:00+00:00,window,NFL,IND @ TEN,Joey Slye,fieldGoals_made,under,1.5,hardrockbet,+115,+115,0.4567,0.4892,3.25,0.0,0.0517,0
+2026-12-18T22:25:00+00:00,window,NBA,ORL @ BKN,Goga Bitadze,points+rebounds+assists,over,19.5,bet365,-116,-116,0.5217,0.5492,2.76,0.0,0.0227,0
+2026-12-18T22:25:00+00:00,window,NBA,GSW @ TOR,Charles Bassey,blocks,over,0.5,kalshi,-175,-175,0.6264,0.6538,2.74,0.0,0.0275,1
+2026-12-18T22:25:00+00:00,window,NBA,UTA @ BOS,Derrick White,blocks+steals,over,1.5,betparx,-112,-113,0.5823,0.5561,-2.62,0.22,0.0482,0
+2026-12-18T22:25:00+00:00,window,NBA,UTA @ BOS,Derrick White,blocks+steals,over,1.5,betrivers,-112,-113,0.5823,0.5561,-2.62,0.22,0.0482,0
+2026-12-18T22:25:00+00:00,window,NBA,OKC @ CHA,Moussa Diabate,rebounds,over,10.5,prophetexchange,+121,+121,0.447,0.4723,2.53,0.0,0.0438,1
+2026-12-18T22:25:00+00:00,window,NFL,SEA @ PHI,Makai Lemon,receiving_receptions,under,3.5,prophetexchange,-121,-121,0.5349,0.5601,2.52,0.0,0.0229,1
+2026-12-18T22:25:00+00:00,window,NFL,CLE @ NYG,Malik Nabers,touchdowns,no,,novig,-208,-208,0.6713,0.6952,2.39,0.0,0.0294,1
+2026-12-18T22:25:00+00:00,window,NFL,SEA @ PHI,Makai Lemon,receiving_receptions,under,3.5,bet365,-116,-116,0.5372,0.5601,2.28,0.0,0.0429,0
+2026-12-18T22:25:00+00:00,window,NFL,NO @ TB,Chase McLaughlin,fieldGoals_made,under,1.5,hardrockbet,+145,+145,0.398,0.4196,2.16,0.0,0.028,0
+2026-12-18T22:25:00+00:00,window,NBA,ORL @ BKN,Desmond Bane,points,under,19.5,kalshi,+105,+105,0.4904,0.5106,2.02,0.0,0.0468,1
+2026-12-18T22:25:00+00:00,window,NFL,SEA @ PHI,Saquon Barkley,receiving_receptions,under,0.5,fanduel,+194,+194,0.3553,0.3754,2.01,0.0,0.1036,0
+2026-12-18T22:25:00+00:00,window,NFL,SEA @ PHI,Saquon Barkley,receiving_receptions,under,0.5,prophetexchange,+200,+200,0.3553,0.3754,2.01,0.0,0.1261,1
+2026-12-18T22:25:00+00:00,window,NBA,LAC @ MIA,Brandon Ingram,points+rebounds+assists,over,31.5,draftkings,-106,-105,0.5101,0.5302,2.01,-0.24,0.0352,0
+2026-12-18T22:25:00+00:00,window,NBA,OKC @ CHA,Ajay Mitchell,threePointersMade,over,1.5,novig,+190,+186,0.3416,0.3606,1.89,0.48,0.0312,1
+2026-12-18T22:25:00+00:00,window,NFL,JAX @ HOU,Bhayshul Tuten,receiving_yards,under,9.5,espnbet,+110,+110,0.514,0.4957,-1.83,0.0,0.0409,0
+2026-12-18T22:25:00+00:00,window,NFL,BAL @ PIT,Rico Dowdle,rushing_longestRush,over,10.5,espnbet,+105,+105,0.5065,0.5248,1.83,0.0,0.0759,0
+2026-12-18T22:25:00+00:00,window,NBA,ORL @ BKN,Egor Demin,threePointersMade,under,1.5,prophetexchange,+105,+105,0.4881,0.5055,1.73,0.0,0.0362,1
+2026-12-18T22:25:00+00:00,window,NFL,CLE @ NYG,Harold Fannin Jr.,receiving_receptions,over,5.5,fanatics,+145,+145,0.4375,0.4203,-1.71,0.0,0.0298,0
+2026-12-18T22:25:00+00:00,window,NBA,NYK @ WAS,Anthony Davis,points+rebounds+assists,over,39.5,bet365,+120,+120,0.4939,0.5101,1.62,0.0,0.1223,0
+2026-12-18T22:25:00+00:00,window,NBA,ORL @ BKN,Julius Randle,points+rebounds+assists,under,29.5,kalshi,+134,+134,0.5061,0.4899,-1.62,0.0,0.1463,1
+2026-12-18T22:25:00+00:00,window,NFL,IND @ TEN,Xavier Restrepo,receiving_receptions,over,3.5,novig,+111,+113,0.495,0.4793,-1.57,-0.45,0.0209,1
+2026-12-18T22:25:00+00:00,window,NBA,LAL @ MIN,Jake LaRavia,rebounds,over,4.5,novig,+127,+130,0.4674,0.4522,-1.51,-0.57,0.0401,1
+2026-12-18T22:25:00+00:00,window,NBA,LAL @ MIN,Jake LaRavia,rebounds,over,4.5,prophetexchange,+130,+130,0.4674,0.4522,-1.51,0.0,0.0401,1
