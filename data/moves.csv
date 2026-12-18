@@ -6788,3 +6788,27 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-18T00:58:34+00:00,window,NFL,SEA @ PHI,Makai Lemon,receiving_receptions,under,3.5,betrivers,-107,-106,0.5217,0.5368,1.51,-0.23,0.0432,0
 2026-12-18T00:58:34+00:00,window,NFL,SEA @ PHI,Makai Lemon,receiving_receptions,under,3.5,sugarhouse,-107,-106,0.5217,0.5368,1.51,-0.23,0.0432,0
 2026-12-18T00:58:34+00:00,window,NFL,BAL @ PIT,Mason Rudolph,passing_touchdowns,no,,hardrockbet,+260,+260,0.2965,0.3116,1.5,0.0,0.1216,0
+2026-12-18T06:29:44+00:00,window,NFL,BAL @ PIT,Jaylen Warren,rushing_yards,under,62.5,betparx,-114,-114,0.4989,0.5813,8.24,0.0,0.0913,0
+2026-12-18T06:29:44+00:00,window,NFL,BAL @ PIT,Jaylen Warren,rushing_yards,under,62.5,betrivers,-114,-114,0.4989,0.5813,8.24,0.0,0.0913,0
+2026-12-18T06:29:44+00:00,window,NFL,BAL @ PIT,Jaylen Warren,rushing_yards,under,62.5,sugarhouse,-114,-114,0.4989,0.5813,8.24,0.0,0.0913,0
+2026-12-18T06:29:44+00:00,window,NBA,CLE @ DET,John Collins,rebounds,under,5.5,sugarhouse,-113,-113,0.4925,0.568,7.54,0.0,0.0706,0
+2026-12-18T06:29:44+00:00,window,NBA,CLE @ DET,Sam Merrill,points,under,7.5,fanatics,+100,+100,0.4674,0.5419,7.45,0.0,0.0838,0
+2026-12-18T06:29:44+00:00,window,NBA,CLE @ DET,Sam Merrill,points,under,7.5,caesars,+101,+101,0.4674,0.5419,7.45,0.0,0.0892,0
+2026-12-18T06:29:44+00:00,window,NFL,MIA @ GB,Malik Willis,rushing_attempts,under,5.5,betparx,-122,-122,0.5433,0.6144,7.1,0.0,0.1179,0
+2026-12-18T06:29:44+00:00,window,NFL,MIA @ GB,Malik Willis,rushing_attempts,under,5.5,betrivers,-122,-122,0.5433,0.6144,7.1,0.0,0.1179,0
+2026-12-18T06:29:44+00:00,window,NFL,MIA @ GB,Malik Willis,rushing_attempts,under,5.5,sugarhouse,-122,-122,0.5433,0.6144,7.1,0.0,0.1179,0
+2026-12-18T06:29:44+00:00,window,NFL,CLE @ NYG,Malik Nabers,receiving_yards,over,63.5,betmgm,-115,-115,0.4946,0.5646,7.0,0.0,0.0556,0
+2026-12-18T06:29:44+00:00,window,NBA,CLE @ DET,Jalen Duren,assists,under,1.5,betparx,+116,+116,0.4321,0.4935,6.14,0.0,0.066,0
+2026-12-18T06:29:44+00:00,window,NBA,CLE @ DET,Jalen Duren,assists,under,1.5,betrivers,+116,+116,0.4321,0.4935,6.14,0.0,0.066,0
+2026-12-18T06:29:44+00:00,window,NBA,CLE @ DET,Jalen Duren,assists,under,1.5,sugarhouse,+116,+116,0.4321,0.4935,6.14,0.0,0.066,0
+2026-12-18T06:29:44+00:00,window,NFL,SEA @ PHI,Zach Charbonnet,rushing_attempts,over,19.5,kalshi,+129,+129,0.4674,0.502,3.46,0.0,0.1496,1
+2026-12-18T06:29:44+00:00,window,NFL,CIN @ CAR,Jalen Coker,receiving_receptions,under,3.5,novig,+156,+156,0.4359,0.407,-2.88,0.0,0.042,1
+2026-12-18T06:29:44+00:00,window,NFL,CIN @ CAR,Mike Gesicki,receiving_yards,under,24.5,fanduel,-114,-114,0.5248,0.5443,1.95,0.0,0.0218,0
+2026-12-18T06:29:44+00:00,window,NFL,CIN @ CAR,Jonathon Brooks,rushing_longestRush,under,6.5,fanduel,-102,-102,0.5,0.5195,1.95,0.0,0.0288,0
+2026-12-18T06:29:44+00:00,window,NFL,CLE @ NYG,J.J. McCarthy,passing_touchdowns,no,,hardrockbet,+220,+220,0.3115,0.3311,1.95,0.0,0.0594,0
+2026-12-18T06:29:44+00:00,window,NFL,CLE @ NYG,J.J. McCarthy,passing_touchdowns,no,,novig,+239,+233,0.3115,0.3311,1.95,0.53,0.1025,1
+2026-12-18T06:29:44+00:00,window,NBA,NYK @ WAS,WAS,points,home,6.5,novig,+104,+104,0.5,0.5183,1.83,0.0,0.0574,1
+2026-12-18T06:29:44+00:00,window,NBA,NYK @ WAS,WAS,points,home,6.5,888sport,+100,+100,0.5,0.5183,1.83,0.0,0.0366,0
+2026-12-18T06:29:44+00:00,window,NBA,NYK @ WAS,WAS,points,home,6.5,1xbet,-102,-103,0.5,0.5183,1.83,0.24,0.0215,0
+2026-12-18T06:29:44+00:00,window,NFL,SEA @ PHI,Saquon Barkley,rushing_attempts,over,13.5,novig,+125,+127,0.4381,0.4549,1.68,-0.39,0.0326,1
+2026-12-18T06:29:44+00:00,window,NFL,NO @ TB,Ted Hurst,receiving_receptions,over,2.5,kalshi,-168,-168,0.6264,0.6426,1.62,0.0,0.0251,1
