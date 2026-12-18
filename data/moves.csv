@@ -6812,3 +6812,46 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-18T06:29:44+00:00,window,NBA,NYK @ WAS,WAS,points,home,6.5,1xbet,-102,-103,0.5,0.5183,1.83,0.24,0.0215,0
 2026-12-18T06:29:44+00:00,window,NFL,SEA @ PHI,Saquon Barkley,rushing_attempts,over,13.5,novig,+125,+127,0.4381,0.4549,1.68,-0.39,0.0326,1
 2026-12-18T06:29:44+00:00,window,NFL,NO @ TB,Ted Hurst,receiving_receptions,over,2.5,kalshi,-168,-168,0.6264,0.6426,1.62,0.0,0.0251,1
+2026-12-18T13:19:22+00:00,window,NBA,ORL @ BKN,Goga Bitadze,blocks,over,1.5,bet365,+155,+155,0.5,0.4058,-9.42,0.0,0.0349,0
+2026-12-18T13:19:22+00:00,window,NBA,LAL @ MIN,Jonathan Kuminga,points+rebounds,under,21.5,fanduel,-125,-128,0.5096,0.6038,9.42,0.58,0.0756,0
+2026-12-18T13:19:22+00:00,window,NBA,LAL @ MIN,Jonathan Kuminga,points+rebounds,under,21.5,betparx,-121,-121,0.5205,0.6038,8.33,0.0,0.1029,0
+2026-12-18T13:19:22+00:00,window,NBA,LAL @ MIN,Jonathan Kuminga,points+rebounds,under,21.5,betrivers,-121,-121,0.5205,0.6038,8.33,0.0,0.1029,0
+2026-12-18T13:19:22+00:00,window,NFL,NO @ TB,Travis Etienne Jr.,rushing_yards,under,43.5,betonline,-118,-118,0.5,0.5791,7.91,0.0,0.0699,0
+2026-12-18T13:19:22+00:00,window,NBA,ORL @ BKN,Kevin Porter,points+assists,under,16.5,fanduel,-120,-122,0.5159,0.5926,7.67,0.41,0.0783,0
+2026-12-18T13:19:22+00:00,window,NBA,ORL @ BKN,Day'Ron Sharpe,threePointersMade,under,0.5,fanatics,-275,-275,0.6863,0.7624,7.61,0.0,0.0396,0
+2026-12-18T13:19:22+00:00,window,NBA,ORL @ BKN,Day'Ron Sharpe,threePointersMade,no,,fanatics,-275,-275,0.6863,0.7624,7.61,0.0,0.0396,0
+2026-12-18T13:19:22+00:00,window,NBA,ORL @ BKN,Day'Ron Sharpe,threePointersMade,under,0.5,fliff,-270,-265,0.6912,0.7624,7.11,-0.37,0.05,1
+2026-12-18T13:19:22+00:00,window,NBA,ORL @ BKN,Day'Ron Sharpe,threePointersMade,no,,fliff,-270,-265,0.6912,0.7624,7.11,-0.37,0.05,1
+2026-12-18T13:19:22+00:00,window,NFL,ATL @ WAS,Chig Okonkwo,receiving_receptions,under,3.5,fanduel,+118,+118,0.4249,0.4947,6.98,0.0,0.0784,0
+2026-12-18T13:19:22+00:00,window,NFL,IND @ TEN,Jonathan Taylor,rushing_yards,under,73.5,hardrockbet,-115,-115,0.4848,0.5458,6.1,0.0,0.0204,0
+2026-12-18T13:19:22+00:00,window,NFL,IND @ TEN,Jonathan Taylor,rushing_yards,under,73.5,caesars,-114,-114,0.4848,0.5458,6.1,0.0,0.0246,0
+2026-12-18T13:19:22+00:00,window,NBA,LAL @ MIN,Rudy Gobert,points,over,9.5,bet365,+100,+100,0.4674,0.5282,6.08,0.0,0.0563,0
+2026-12-18T13:19:22+00:00,window,NBA,UTA @ BOS,Keyonte George,points,over,5.5,espnbet,+110,+110,0.4422,0.5,5.78,0.0,0.05,0
+2026-12-18T13:19:22+00:00,window,NFL,NO @ TB,Travis Etienne Jr.,rushing_yards,under,44.5,espnbet,-105,-105,0.5248,0.5791,5.43,0.0,0.1306,0
+2026-12-18T13:19:22+00:00,window,NFL,CIN @ CAR,Jalen Coker,receiving_yards,under,60.5,fanduel,-114,-114,0.5,0.5504,5.04,0.0,0.0333,0
+2026-12-18T13:19:22+00:00,window,NFL,CIN @ CAR,Jalen Coker,receiving_yards,under,60.5,hardrockbet,-115,-115,0.5,0.5504,5.04,0.0,0.0291,0
+2026-12-18T13:19:22+00:00,window,NFL,SEA @ PHI,Saquon Barkley,receiving_yards,over,3.5,fanduel,-122,-122,0.5175,0.5649,4.74,0.0,0.028,0
+2026-12-18T13:19:22+00:00,window,NFL,ATL @ WAS,Andy Dalton,passing_yards,under,209.5,hardrockbet,-115,-115,0.5101,0.5574,4.72,0.0,0.042,0
+2026-12-18T13:19:22+00:00,window,NFL,ATL @ WAS,Andy Dalton,passing_yards,under,209.5,caesars,-115,-115,0.5101,0.5574,4.72,0.0,0.042,0
+2026-12-18T13:19:22+00:00,window,NFL,ATL @ WAS,Andy Dalton,passing_yards,under,210.5,fliff,-120,-120,0.5101,0.5574,4.72,0.0,0.0218,1
+2026-12-18T13:19:22+00:00,window,NFL,ATL @ WAS,Andy Dalton,passing_yards,under,209.5,espnbet,-115,-115,0.5101,0.5574,4.72,0.0,0.042,0
+2026-12-18T13:19:22+00:00,window,NFL,ATL @ WAS,Andy Dalton,passing_yards,under,207.5,fanduel,-114,-114,0.5153,0.5574,4.21,0.0,0.0463,0
+2026-12-18T13:19:22+00:00,window,NFL,ATL @ WAS,Andy Dalton,passing_yards,under,205.5,fanatics,-115,-115,0.5153,0.5574,4.21,0.0,0.042,0
+2026-12-18T13:19:22+00:00,window,NBA,GSW @ TOR,Brandin Podziemski,rebounds+assists,over,8.5,betparx,-115,-114,0.5103,0.5459,3.56,-0.22,0.0248,0
+2026-12-18T13:19:22+00:00,window,NBA,GSW @ TOR,Brandin Podziemski,rebounds+assists,over,8.5,betrivers,-115,-114,0.5103,0.5459,3.56,-0.22,0.0248,0
+2026-12-18T13:19:22+00:00,window,NFL,CIN @ CAR,Tetairoa McMillan,receiving_receptions,over,5.5,espnbet,+125,+125,0.4212,0.4561,3.48,0.0,0.0262,0
+2026-12-18T13:19:22+00:00,window,NBA,LAC @ MIA,Max Strus,assists,over,2.5,bet365,-112,-112,0.5175,0.5515,3.4,0.0,0.0439,0
+2026-12-18T13:19:22+00:00,window,NFL,BAL @ PIT,Michael Pittman Jr.,receiving_longestReception,under,9.5,fliff,-130,-130,0.5544,0.5853,3.09,0.0,0.0354,1
+2026-12-18T13:19:22+00:00,window,NBA,LAC @ MIA,Max Strus,rebounds,under,4.5,hardrockbet,+120,+120,0.5,0.4724,-2.76,0.0,0.0392,0
+2026-12-18T13:19:22+00:00,window,NBA,ORL @ BKN,Desmond Bane,points,under,19.5,kalshi,+114,+114,0.516,0.4904,-2.56,0.0,0.0494,1
+2026-12-18T13:19:22+00:00,window,NBA,OKC @ CHA,Aday Mara,blocks,over,1.5,fanatics,+120,+120,0.5,0.4747,-2.53,0.0,0.0443,0
+2026-12-18T13:19:22+00:00,window,NFL,SEA @ PHI,Leonard Williams,defense_sacks,over,0.5,draftkings,+133,+133,0.4326,0.4567,2.41,0.0,0.064,0
+2026-12-18T13:19:22+00:00,window,NFL,SEA @ PHI,Leonard Williams,defense_sacks,yes,,draftkings,+133,+133,0.4326,0.4567,2.41,0.0,0.064,0
+2026-12-18T13:19:22+00:00,window,NBA,OKC @ CHA,Shai Gilgeous-Alexander,assists,under,4.5,fanduel,+118,+118,0.4514,0.4724,2.1,0.0,0.0298,0
+2026-12-18T13:19:22+00:00,window,NBA,CLE @ DET,Jalen Duren,rebounds,under,7.5,betparx,-122,-120,0.5399,0.5603,2.04,-0.41,0.0272,0
+2026-12-18T13:19:22+00:00,window,NBA,CLE @ DET,Jalen Duren,rebounds,under,7.5,betrivers,-122,-120,0.5399,0.5603,2.04,-0.41,0.0272,0
+2026-12-18T13:19:22+00:00,window,NBA,CLE @ DET,Jalen Duren,rebounds,under,7.5,sugarhouse,-122,-120,0.5399,0.5603,2.04,-0.41,0.0272,0
+2026-12-18T13:19:22+00:00,window,NBA,CLE @ DET,John Collins,rebounds,under,5.5,betparx,-136,-134,0.568,0.5858,1.78,-0.36,0.0229,0
+2026-12-18T13:19:22+00:00,window,NBA,CLE @ DET,John Collins,rebounds,under,5.5,betrivers,-136,-134,0.568,0.5858,1.78,-0.36,0.0229,0
+2026-12-18T13:19:22+00:00,window,NFL,NO @ TB,Baker Mayfield,passing_completions,over,20.5,novig,+117,+117,0.4957,0.4783,-1.74,0.0,0.038,1
+2026-12-18T13:19:22+00:00,window,NFL,NO @ TB,Baker Mayfield,passing_completions,over,20.5,prophetexchange,+115,+115,0.4957,0.4783,-1.74,0.0,0.0284,1
