@@ -40,7 +40,7 @@ jobs:
         run: |
           mkdir -p docs
           python3 render.py \
-            --leagues NFL \
+            --leagues NFL,NBA \
             --markets props \
             --two-sided-only \
             --min-ev 3 \
@@ -61,7 +61,7 @@ jobs:
           # paper record is full of NHL and soccer the board never showed.
           # The log must use the same threshold as the board or the record
           # stops being a record of what the board showed.
-          python3 log.py scan --leagues NFL --markets props --two-sided-only \
+          python3 log.py scan --leagues NFL,NBA --markets props --two-sided-only \
             --min-ev 3 --stake 10 || echo "::warning title=paper log::scan failed"
           python3 log.py settle          || echo "::warning title=paper log::settle failed"
           python3 log.py report          || echo "::warning title=paper log::report failed"

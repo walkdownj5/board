@@ -51,8 +51,22 @@ def load_nflrz():
         return None
 
 
+def load_project():
+    """Optional. The projection half of the board: what this player should
+    do against THIS defence, which is a different question from whether a
+    book has mispriced him. No logs on disk just means no projection line."""
+    try:
+        spec = importlib.util.spec_from_file_location("project", HERE / "project.py")
+        mod = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(mod)
+        return mod
+    except Exception:
+        return None
+
+
 STATS = load_stats()
 NFLRZ = load_nflrz()
+PROJECT = load_project()
 _CTX = {}
 
 # Markets where red zone workload bears on the bet. A player's share of the
@@ -162,6 +176,62 @@ def script_note(top, mk):
             f'{" &mdash; soft spot" if soft else ""}</div>')
 
 
+# Leagues where a projection can be built: the box scores carry the stat and
+# the feed carries positions, so project_any has both halves it needs.
+PROJECT_LEAGUES = ("NBA", "NFL")
+
+# Inside this, a projection and a line are the same number once you allow for
+# the noise in either. Shown, never called agreement.
+PROJ_FLAT = 0.04
+
+
+def projection_note(top, mk, sd, ln):
+    """A second opinion, built from the player rather than from the market.
+
+    The rest of the board asks whether one book is out of line with the
+    sharpest price available. This asks whether the number itself is soft:
+    the player's own recency-weighted baseline, scaled by what this defence
+    concedes to his position. The two can disagree, and when they do that is
+    worth seeing rather than hiding.
+
+    Not a filter. Nothing is dropped for failing it, and nothing has yet
+    shown that it should be -- the board's own paper record is the only
+    thing that can earn it that, and it needs a forward sample first."""
+    if PROJECT is None or STATS is None or ln is None:
+        return ""
+    lg = (top.get("league") or "").upper()
+    if lg not in PROJECT_LEAGUES:
+        return ""
+    pid = top.get("player_id") or ""
+    if not pid:
+        return ""
+    away, home_t = _matchup_sides(top.get("matchup"))
+    mine = STATS.team_of(lg).get(pid, "")
+    if mine not in (away, home_t):
+        return ""
+    opp = away if mine == home_t else home_t
+    try:
+        p = PROJECT.project_any(lg, pid, mk, opp)
+    except Exception:
+        return ""
+    if not p:
+        return ""
+
+    proj = p["projection"]
+    rel = (proj - ln) / ln if ln else 0.0
+    side = str(sd).lower()
+    if abs(rel) < PROJ_FLAT:
+        cls, word = "", "sits on the line"
+    else:
+        agrees = (rel > 0) if side in ("over", "yes") else (rel < 0)
+        cls = " agree" if agrees else " against"
+        word = ("agrees with the " + side) if agrees else ("against the " + side)
+    return (f'<div class="fn proj{cls}">projection {proj:g} vs the {ln:g} '
+            f'({rel*100:+.0f}%) &mdash; {html.escape(word)} '
+            f'&middot; {p["baseline"]:g} baseline &times; {p["multiplier"]:g} '
+            f'for {html.escape(str(opp))}</div>')
+
+
 def redzone_note(top, mk):
     """The research path in one line: which role the player is, how the
     defence handles that role, and how much of the red zone work is his."""
@@ -263,7 +333,8 @@ def _form_block(top, mk, sd, ln):
         notes.append(f'opponent allows the {ord_}-most {_statname(d["stat"])} '
                      f'({d["allowed"]:g}/gm)')
     note = (f'<div class="fn">{" &middot; ".join(notes)}</div>') if notes else ""
-    note += script_note(top, mk) + redzone_note(top, mk)
+    note += (script_note(top, mk) + redzone_note(top, mk)
+             + projection_note(top, mk, sd, ln))
     return (f'<div class="form"><div class="fh">Form &mdash; '
             f'{html.escape(_statname(c["stat"]))}{" vs the " + f"{ln:g}" if ln is not None else ""}'
             f'</div><div class="fg">{chips}</div>{note}</div>')
@@ -311,6 +382,10 @@ body{background:var(--ink);color:var(--bone);
 .form .fn.rz{color:var(--gold);margin-top:4px}
 .form .fn.rz.soft{color:#101722;background:var(--gold);border-radius:4px;
  padding:3px 8px;display:inline-block;font-weight:600}
+.form .fn.proj{color:var(--ice);margin-top:4px}
+.form .fn.proj.agree{color:#101722;background:var(--lime);border-radius:4px;
+ padding:3px 8px;display:inline-block;font-weight:600}
+.form .fn.proj.against{color:var(--rose)}
 @media (max-width:420px){.form .fg{grid-template-columns:repeat(2,1fr)}}
 
 .hero .refpx{color:var(--ice);font-size:11.5px;margin-top:4px;
