@@ -9523,3 +9523,18 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-18T23:27:10+00:00,window,NBA,LAL @ MIN,Rudy Gobert,points,over,9.5,bet365,+110,+110,0.5371,0.504,-3.31,0.0,0.0585,0
 2026-12-18T23:27:10+00:00,window,NBA,LAL @ MIN,Rudy Gobert,points,over,9.5,kalshi,+114,+114,0.5371,0.504,-3.31,0.0,0.0787,1
 2026-12-18T23:27:10+00:00,window,NBA,UTA @ BOS,Sam Hauser,points,over,6.5,hardrockbet,+120,+120,0.4464,0.4741,2.76,0.0,0.043,0
+2026-12-19T01:39:07+00:00,window,NFL,CHI @ BUF,CHI,points,over,27.5,betonline,-110,-110,0.4711,0.5349,6.38,0.0,0.0211,0
+2026-12-19T01:39:07+00:00,window,NFL,CHI @ BUF,Kalif Raymond,receiving_receptions,under,3.5,bet365,-135,-135,0.5561,0.6034,4.73,0.0,0.0504,0
+2026-12-19T01:39:07+00:00,window,NFL,SEA @ PHI,Joe Milton III,rushing_yards,under,15.5,fanatics,+110,+110,0.5335,0.4948,-3.87,0.0,0.039,0
+2026-12-19T01:39:07+00:00,window,NFL,ATL @ WAS,Drake London,receiving_yards,under,81.5,fanduel,-114,-114,0.5224,0.5506,2.81,0.0,0.0335,0
+2026-12-19T01:39:07+00:00,window,NFL,SEA @ PHI,Makai Lemon,receiving_yards,over,26.5,caesars,-107,-107,0.504,0.5289,2.49,0.0,0.0232,0
+2026-12-19T01:39:07+00:00,window,NFL,JAX @ HOU,Jawhar Jordan,rushing_yards,under,29.5,fanduel,-114,-114,0.5575,0.5823,2.48,0.0,0.0931,0
+2026-12-19T01:39:07+00:00,window,NFL,CHI @ BUF,BUF,points,home,-3.5,1xbet,+107,+107,0.5069,0.5313,2.44,0.0,0.0997,0
+2026-12-19T01:39:07+00:00,window,NFL,SEA @ PHI,Tank Bigsby,rushing_yards,over,9.5,kalshi,+124,+124,0.4881,0.4665,-2.16,0.0,0.045,1
+2026-12-19T01:39:07+00:00,window,NFL,ATL @ WAS,Antonio Williams,receiving_receptions,under,3.5,betparx,-127,-127,0.5578,0.5784,2.06,0.0,0.0338,0
+2026-12-19T01:39:07+00:00,window,NFL,MIA @ GB,Jonnu Smith,touchdowns,yes,,betparx,+525,+525,0.1555,0.1751,1.95,0.0,0.0941,0
+2026-12-19T01:39:07+00:00,window,NFL,SEA @ PHI,Emanuel Wilson,touchdowns,yes,,fanduel,+440,+440,0.1775,0.1949,1.74,0.0,0.0524,0
+2026-12-19T01:39:07+00:00,window,NFL,SEA @ PHI,Emanuel Wilson,touchdowns,yes,,hardrockbet,+425,+425,0.1775,0.1949,1.74,0.0,0.0231,0
+2026-12-19T01:39:07+00:00,window,NFL,SEA @ PHI,Emanuel Wilson,touchdowns,yes,,draftkings,+450,+450,0.1775,0.1949,1.74,0.0,0.0718,0
+2026-12-19T01:39:07+00:00,window,NFL,SEA @ PHI,Emanuel Wilson,touchdowns,yes,,bovada,+440,+440,0.1775,0.1949,1.74,0.0,0.0524,0
+2026-12-19T01:39:07+00:00,window,NFL,SEA @ PHI,Emanuel Wilson,touchdowns,yes,,espnbet,+425,+425,0.1775,0.1949,1.74,0.0,0.0231,0
