@@ -10485,3 +10485,78 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-20T06:11:11+00:00,window,NFL,BAL @ PIT,Mark Andrews,receiving_receptions,under,2.5,sugarhouse,-109,-109,0.5251,0.5433,1.83,0.0,0.0418,0
 2026-12-20T06:11:11+00:00,window,NFL,IND @ TEN,Tony Pollard,rushing_attempts,under,20.5,bet365,+100,+100,0.5,0.5174,1.74,0.0,0.0347,0
 2026-12-20T06:11:11+00:00,window,NFL,JAX @ HOU,J.K. Dobbins,rushing_yards,over,24.5,espnbet,+110,+110,0.5108,0.4935,-1.73,0.0,0.0364,0
+2026-12-20T12:50:45+00:00,window,NFL,NYJ @ ARI,Elijah Higgins,receiving_receptions,yes,,bet365,-333,-333,0.6317,0.8516,21.99,0.0,0.1074,0
+2026-12-20T12:50:45+00:00,window,NFL,NYJ @ ARI,Elijah Higgins,receiving_receptions,yes,,fanduel,-320,-320,0.6317,0.8516,21.99,0.0,0.1178,0
+2026-12-20T12:50:45+00:00,window,NBA,DET @ BOS,Duncan Robinson,points,under,13.5,fanduel,-138,-138,0.5,0.5927,9.27,0.0,0.0222,0
+2026-12-20T12:50:45+00:00,window,NFL,IND @ TEN,Jonathan Taylor,receiving_yards,under,23.5,betparx,-115,-114,0.5,0.5817,8.17,-0.22,0.092,0
+2026-12-20T12:50:45+00:00,window,NFL,IND @ TEN,Jonathan Taylor,receiving_yards,under,23.5,betrivers,-115,-114,0.5,0.5817,8.17,-0.22,0.092,0
+2026-12-20T12:50:45+00:00,window,NFL,IND @ TEN,Jonathan Taylor,receiving_yards,under,23.5,sugarhouse,-115,-114,0.5,0.5817,8.17,-0.22,0.092,0
+2026-12-20T12:50:45+00:00,window,NFL,NYJ @ ARI,Harrison Wallace III,receiving_receptions,under,3.5,hardrockbet,+125,+125,0.4267,0.5,7.33,0.0,0.125,0
+2026-12-20T12:50:45+00:00,window,NFL,NO @ TB,Emeka Egbuka,receiving_yards,under,44.5,draftkings,-115,-114,0.487,0.5536,6.66,-0.22,0.0393,0
+2026-12-20T12:50:45+00:00,window,NFL,CIN @ CAR,Mike Gesicki,receiving_longestReception,under,14.5,betparx,+112,+112,0.4375,0.5,6.25,0.0,0.06,0
+2026-12-20T12:50:45+00:00,window,NFL,CIN @ CAR,Mike Gesicki,receiving_longestReception,under,14.5,betrivers,+112,+112,0.4375,0.5,6.25,0.0,0.06,0
+2026-12-20T12:50:45+00:00,window,NFL,CIN @ CAR,Mike Gesicki,receiving_longestReception,under,14.5,sugarhouse,+112,+112,0.4375,0.5,6.25,0.0,0.06,0
+2026-12-20T12:50:45+00:00,window,NFL,CLE @ NYG,Kevin Concepcion,receiving_yards,over,47.5,betparx,-113,-114,0.4957,0.5555,5.99,0.22,0.0428,0
+2026-12-20T12:50:45+00:00,window,NFL,CLE @ NYG,Kevin Concepcion,receiving_yards,over,47.5,betrivers,-113,-114,0.4957,0.5555,5.99,0.22,0.0428,0
+2026-12-20T12:50:45+00:00,window,NFL,CLE @ NYG,Kevin Concepcion,receiving_yards,over,47.5,sugarhouse,-113,-114,0.4957,0.5555,5.99,0.22,0.0428,0
+2026-12-20T12:50:45+00:00,window,NFL,CLE @ NYG,Kevin Concepcion,receiving_yards,over,49.5,kalshi,+105,+105,0.4957,0.5555,5.99,0.0,0.1388,1
+2026-12-20T12:50:45+00:00,window,NFL,ATL @ WAS,Andy Dalton,passing_yards,under,220.5,betrivers,-114,-113,0.4989,0.5555,5.66,-0.22,0.0471,0
+2026-12-20T12:50:45+00:00,window,NFL,ATL @ WAS,Andy Dalton,passing_yards,under,220.5,betparx,-114,-113,0.4989,0.5555,5.66,-0.22,0.0471,0
+2026-12-20T12:50:45+00:00,window,NFL,ATL @ WAS,Andy Dalton,passing_yards,under,220.5,sugarhouse,-114,-113,0.4989,0.5555,5.66,-0.22,0.0471,0
+2026-12-20T12:50:45+00:00,window,NFL,MIA @ GB,Jordan Love,passing_yards,under,285.5,draftkings,-113,-112,0.5,0.5555,5.55,-0.22,0.0515,0
+2026-12-20T12:50:45+00:00,window,NFL,MIA @ GB,Jordan Love,passing_yards,under,281.5,caesars,-115,-115,0.5,0.5555,5.55,0.0,0.0386,0
+2026-12-20T12:50:45+00:00,window,NFL,MIA @ GB,Jordan Love,passing_yards,under,281.5,hardrockbet,-115,-115,0.5,0.5555,5.55,0.0,0.0386,0
+2026-12-20T12:50:45+00:00,window,NFL,MIA @ GB,Jordan Love,passing_yards,under,279.5,betmgm,-115,-115,0.5,0.5555,5.55,0.0,0.0386,0
+2026-12-20T12:50:45+00:00,window,NFL,JAX @ HOU,C.J. Stroud,passing_attempts,under,34.5,betmgm,+105,+105,0.4445,0.4979,5.34,0.0,0.0207,0
+2026-12-20T12:50:45+00:00,window,NFL,CLE @ NYG,NYG,points,home,-3.0,caesars,-103,-103,0.474,0.5262,5.22,0.0,0.0371,0
+2026-12-20T12:50:45+00:00,window,NFL,CLE @ NYG,NYG,points,home,-3.0,fanduel,-105,-105,0.474,0.5262,5.22,0.0,0.0274,0
+2026-12-20T12:50:45+00:00,window,NFL,CLE @ NYG,NYG,points,home,-3.0,betonline,-105,-105,0.474,0.5262,5.22,0.0,0.0274,0
+2026-12-20T12:50:45+00:00,window,NFL,CLE @ NYG,NYG,points,home,-3.0,casumo,-105,-105,0.474,0.5262,5.22,0.0,0.0274,0
+2026-12-20T12:50:45+00:00,window,NFL,CLE @ NYG,NYG,points,home,-3.0,betus,-105,-105,0.474,0.5262,5.22,0.0,0.0274,0
+2026-12-20T12:50:45+00:00,window,NFL,CLE @ NYG,NYG,points,home,-3.0,betmgm,-102,-102,0.474,0.5262,5.22,0.0,0.0421,0
+2026-12-20T12:50:45+00:00,window,NFL,CLE @ NYG,NYG,points,home,-3.0,fanatics,-105,-105,0.474,0.5262,5.22,0.0,0.0274,0
+2026-12-20T12:50:45+00:00,window,NFL,CLE @ NYG,NYG,points,home,-3.0,tab,-105,-105,0.474,0.5262,5.22,0.0,0.0274,0
+2026-12-20T12:50:45+00:00,window,NFL,CLE @ NYG,NYG,points,home,-3.0,everygame,-105,-105,0.474,0.5262,5.22,0.0,0.0274,0
+2026-12-20T12:50:45+00:00,window,NFL,CLE @ NYG,NYG,points,home,-3.0,coolbet,-103,-102,0.474,0.5262,5.22,-0.24,0.0421,0
+2026-12-20T12:50:45+00:00,window,NFL,BAL @ PIT,Michael Pittman Jr.,receiving_yards,over,11.5,betmgm,-115,-115,0.5042,0.5536,4.94,0.0,0.0351,0
+2026-12-20T12:50:45+00:00,window,NFL,MIA @ GB,Greg Dulcich,receiving_yards,over,21.5,hardrockbet,-115,-115,0.5,0.5457,4.57,0.0,0.0202,0
+2026-12-20T12:50:45+00:00,window,NFL,DEN @ LV,Michael Mayer,receiving_yards,under,22.5,fanduel,-113,-113,0.5,0.5452,4.52,0.0,0.0276,0
+2026-12-20T12:50:45+00:00,window,NFL,BAL @ PIT,DK Metcalf,receiving_yards,under,53.5,betparx,-108,-110,0.5,0.5384,3.84,0.46,0.0279,0
+2026-12-20T12:50:45+00:00,window,NFL,BAL @ PIT,DK Metcalf,receiving_yards,under,53.5,betrivers,-108,-110,0.5,0.5384,3.84,0.46,0.0279,0
+2026-12-20T12:50:45+00:00,window,NFL,BAL @ PIT,DK Metcalf,receiving_yards,under,53.5,sugarhouse,-108,-110,0.5,0.5384,3.84,0.46,0.0279,0
+2026-12-20T12:50:45+00:00,window,NBA,HOU @ TOR,Reed Sheppard,rebounds,over,2.5,bet365,+220,+220,0.3778,0.3416,-3.62,0.0,0.0932,0
+2026-12-20T12:50:45+00:00,window,NFL,IND @ TEN,Gunnar Helm,receiving_longestReception,over,12.5,fliff,-110,-110,0.5,0.5345,3.45,0.0,0.0204,1
+2026-12-20T12:50:45+00:00,window,NFL,CLE @ NYG,Tyrone Tracy,rushing_longestRush,over,9.5,kalshi,+114,+114,0.4783,0.5108,3.25,0.0,0.0932,1
+2026-12-20T12:50:45+00:00,window,NBA,HOU @ TOR,RJ Barrett,points,under,22.5,sugarhouse,-109,-107,0.5108,0.5421,3.13,-0.46,0.0488,0
+2026-12-20T12:50:45+00:00,window,NBA,PHX @ MEM,Cam Spencer,rebounds,over,3.5,novig,-106,-106,0.5,0.5301,3.01,0.0,0.0303,1
+2026-12-20T12:50:45+00:00,window,NFL,JAX @ HOU,Brian Thomas Jr.,receiving_yards,over,10.5,fanatics,+115,+115,0.5,0.5293,2.93,0.0,0.138,0
+2026-12-20T12:50:45+00:00,window,NFL,ATL @ WAS,Jayden Daniels,passing_attempts,under,30.5,bet365,-116,-116,0.5567,0.5848,2.81,0.0,0.089,0
+2026-12-20T12:50:45+00:00,window,NFL,NO @ TB,Chris Godwin,receiving_receptions,over,3.5,fanatics,+140,+140,0.4183,0.4461,2.79,0.0,0.0708,0
+2026-12-20T12:50:45+00:00,window,NFL,BAL @ PIT,Jaylen Warren,receiving_receptions,under,2.5,bet365,+135,+135,0.4381,0.4649,2.68,0.0,0.0926,0
+2026-12-20T12:50:45+00:00,window,NFL,BAL @ PIT,Jaylen Warren,receiving_receptions,under,2.5,espnbet,+120,+120,0.4381,0.4649,2.68,0.0,0.0228,0
+2026-12-20T12:50:45+00:00,window,NBA,UTA @ CLE,Peyton Watson,assists,over,1.5,fanduel,+108,+108,0.47,0.4945,2.45,0.0,0.0286,0
+2026-12-20T12:50:45+00:00,window,NFL,IND @ TEN,Anthony Richardson,touchdowns,no,,novig,-163,-167,0.6149,0.6389,2.4,0.57,0.0215,1
+2026-12-20T12:50:45+00:00,window,NFL,MIA @ GB,Keisean Nixon,defense_assistedTackles,over,1.5,draftkings,+141,+141,0.4279,0.4514,2.35,0.0,0.0878,0
+2026-12-20T12:50:45+00:00,window,NBA,IND @ LAC,Andrew Nembhard,rebounds,over,2.5,bet365,-125,-125,0.5729,0.596,2.31,0.0,0.0727,0
+2026-12-20T12:50:45+00:00,window,NBA,SAC @ MIA,Bobby Portis,threePointersMade,under,1.5,betparx,-141,-141,0.5774,0.5993,2.19,0.0,0.0243,0
+2026-12-20T12:50:45+00:00,window,NBA,SAC @ MIA,Bobby Portis,threePointersMade,under,1.5,betrivers,-141,-141,0.5774,0.5993,2.19,0.0,0.0243,0
+2026-12-20T12:50:45+00:00,window,NBA,SAC @ MIA,Bobby Portis,threePointersMade,under,1.5,sugarhouse,-141,-141,0.5774,0.5993,2.19,0.0,0.0243,0
+2026-12-20T12:50:45+00:00,window,NFL,NO @ TB,Emeka Egbuka,receiving_yards,under,42.5,hardrockbet,-115,-115,0.5755,0.5536,-2.18,0.0,0.0351,0
+2026-12-20T12:50:45+00:00,window,NFL,MIA @ GB,Malik Willis,rushing_yards,over,29.5,kalshi,+105,+105,0.4783,0.5,2.17,0.0,0.025,1
+2026-12-20T12:50:45+00:00,window,NBA,OKC @ ATL,Dyson Daniels,steals,over,2.5,bet365,+160,+160,0.4342,0.4125,-2.17,0.0,0.0724,0
+2026-12-20T12:50:45+00:00,window,NBA,HOU @ TOR,Immanuel Quickley,rebounds+assists,over,11.5,bet365,+105,+105,0.5213,0.5,-2.13,0.0,0.025,0
+2026-12-20T12:50:45+00:00,window,NFL,ATL @ WAS,Chig Okonkwo,receiving_yards,over,39.5,kalshi,+105,+105,0.4789,0.5,2.11,0.0,0.025,1
+2026-12-20T12:50:45+00:00,window,NFL,MIA @ GB,Evan Williams,defense_combinedTackles,under,5.5,novig,+111,+111,0.4689,0.4892,2.03,0.0,0.0322,1
+2026-12-20T12:50:45+00:00,window,NFL,NO @ TB,Jordyn Tyson,receiving_yards,under,29.5,kalshi,+119,+119,0.4707,0.4895,1.88,0.0,0.0719,1
+2026-12-20T12:50:45+00:00,window,NFL,CIN @ CAR,Dax Hill,defense_assistedTackles,over,1.5,draftkings,+154,+157,0.4095,0.4279,1.84,-0.46,0.0996,0
+2026-12-20T12:50:45+00:00,window,NFL,CIN @ CAR,Dax Hill,defense_assistedTackles,over,1.5,fliff,+145,+145,0.4095,0.4279,1.84,0.0,0.0483,1
+2026-12-20T12:50:45+00:00,window,NBA,UTA @ CLE,Jaren Jackson Jr.,rebounds,over,3.5,novig,+113,+115,0.4609,0.4783,1.74,-0.44,0.0284,1
+2026-12-20T12:50:45+00:00,window,NBA,GSW @ MIL,Stephen Curry,threePointersMade,over,4.5,novig,+125,+125,0.44,0.4573,1.73,0.0,0.0289,1
+2026-12-20T12:50:45+00:00,window,NBA,HOU @ TOR,Alperen Sengun,steals,over,0.5,bet365,-172,-175,0.6752,0.6584,-1.68,0.4,0.0347,0
+2026-12-20T12:50:45+00:00,window,NBA,HOU @ TOR,Alperen Sengun,steals,yes,,bet365,-172,-175,0.6752,0.6584,-1.68,0.4,0.0347,0
+2026-12-20T12:50:45+00:00,window,NFL,IND @ TEN,Jacob Martin,defense_sacks,over,0.5,betonline,+250,+250,0.2901,0.3057,1.56,0.0,0.0701,0
+2026-12-20T12:50:45+00:00,window,NFL,IND @ TEN,Jacob Martin,defense_sacks,over,0.5,bovada,+250,+250,0.2901,0.3057,1.56,0.0,0.0701,0
+2026-12-20T12:50:45+00:00,window,NFL,IND @ TEN,Jacob Martin,defense_sacks,yes,,betonline,+250,+250,0.2901,0.3057,1.56,0.0,0.0701,0
+2026-12-20T12:50:45+00:00,window,NFL,IND @ TEN,Jacob Martin,defense_sacks,yes,,bovada,+250,+250,0.2901,0.3057,1.56,0.0,0.0701,0
+2026-12-20T12:50:45+00:00,window,NFL,NYJ @ ARI,Geno Smith,passing_completions,over,20.5,novig,+120,+120,0.464,0.4795,1.55,0.0,0.0549,1
+2026-12-20T12:50:45+00:00,window,NBA,OKC @ ATL,Dyson Daniels,rebounds,over,8.5,novig,-106,-104,0.5103,0.5256,1.52,-0.48,0.0309,1
