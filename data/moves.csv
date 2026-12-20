@@ -10464,3 +10464,24 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-20T00:51:57+00:00,window,NBA,CHI @ DAL,Nic Claxton,blocks,under,1.5,betparx,-182,-180,0.6767,0.6606,-1.6,-0.25,0.0277,0
 2026-12-20T00:51:57+00:00,window,NBA,CHI @ DAL,Nic Claxton,blocks,under,1.5,betrivers,-182,-180,0.6767,0.6606,-1.6,-0.25,0.0277,0
 2026-12-20T00:51:57+00:00,window,NFL,IND @ TEN,Xavier Restrepo,receiving_yards,over,29.5,espnbet,+105,+105,0.5,0.5152,1.52,0.0,0.0561,0
+2026-12-20T06:11:11+00:00,window,NFL,MIA @ GB,Christian Watson,receiving_receptions,over,5.5,betmgm,+130,+130,0.5654,0.4519,-11.35,0.0,0.0394,0
+2026-12-20T06:11:11+00:00,window,NFL,IND @ TEN,Seth McGowan,rushing_yards,over,24.5,espnbet,-110,-110,0.5,0.5555,5.55,0.0,0.0605,0
+2026-12-20T06:11:11+00:00,window,NFL,CLE @ NYG,J.J. McCarthy,passing_yards,under,214.5,fliff,-120,-120,0.5108,0.5618,5.1,0.0,0.0299,1
+2026-12-20T06:11:11+00:00,window,NFL,IND @ TEN,Cameron Ward,passing_yards,under,239.5,draftkings,-113,-113,0.5,0.5452,4.52,0.0,0.0276,0
+2026-12-20T06:11:11+00:00,window,NFL,JAX @ HOU,Marvin Harrison Jr.,receiving_yards,under,26.5,betparx,+104,+105,0.4588,0.5,4.12,-0.24,0.025,0
+2026-12-20T06:11:11+00:00,window,NFL,JAX @ HOU,Marvin Harrison Jr.,receiving_yards,under,26.5,betrivers,+104,+104,0.4588,0.5,4.12,0.0,0.02,0
+2026-12-20T06:11:11+00:00,window,NFL,MIA @ GB,Caleb Douglas,receiving_yards,under,43.5,draftkings,-113,-111,0.5033,0.5384,3.51,-0.45,0.0234,0
+2026-12-20T06:11:11+00:00,window,NFL,CIN @ CAR,Zakee Wheatley,defense_combinedTackles,under,6.5,draftkings,+106,+106,0.4674,0.5,3.26,0.0,0.03,0
+2026-12-20T06:11:11+00:00,window,NFL,CIN @ CAR,Zakee Wheatley,defense_combinedTackles,under,6.5,caesars,+105,+105,0.4674,0.5,3.26,0.0,0.025,0
+2026-12-20T06:11:11+00:00,window,NFL,CIN @ CAR,Zakee Wheatley,defense_combinedTackles,under,6.5,betonline,+120,+120,0.4674,0.5,3.26,0.0,0.1,0
+2026-12-20T06:11:11+00:00,window,NFL,JAX @ HOU,Montaric Brown,defense_assistedTackles,over,0.5,draftkings,+124,+124,0.5,0.4716,-2.84,0.0,0.0564,0
+2026-12-20T06:11:11+00:00,window,NFL,JAX @ HOU,Montaric Brown,defense_assistedTackles,yes,,draftkings,+124,+124,0.5,0.4716,-2.84,0.0,0.0564,0
+2026-12-20T06:11:11+00:00,window,NFL,MIA @ GB,Kaytron Allen,touchdowns,yes,,ballybet,+420,+410,0.1953,0.2203,2.5,0.38,0.1234,0
+2026-12-20T06:11:11+00:00,window,NFL,MIA @ GB,Kaytron Allen,touchdowns,yes,,betparx,+420,+410,0.1953,0.2203,2.5,0.38,0.1234,0
+2026-12-20T06:11:11+00:00,window,NFL,MIA @ GB,Kaytron Allen,touchdowns,yes,,betrivers,+420,+410,0.1953,0.2203,2.5,0.38,0.1234,0
+2026-12-20T06:11:11+00:00,window,NFL,NO @ TB,Josh Williams,receiving_receptions,under,1.5,bet365,+135,+135,0.4202,0.4446,2.44,0.0,0.0448,0
+2026-12-20T06:11:11+00:00,window,NFL,BAL @ PIT,Mark Andrews,receiving_receptions,under,2.5,betparx,-109,-109,0.5251,0.5433,1.83,0.0,0.0418,0
+2026-12-20T06:11:11+00:00,window,NFL,BAL @ PIT,Mark Andrews,receiving_receptions,under,2.5,betrivers,-109,-109,0.5251,0.5433,1.83,0.0,0.0418,0
+2026-12-20T06:11:11+00:00,window,NFL,BAL @ PIT,Mark Andrews,receiving_receptions,under,2.5,sugarhouse,-109,-109,0.5251,0.5433,1.83,0.0,0.0418,0
+2026-12-20T06:11:11+00:00,window,NFL,IND @ TEN,Tony Pollard,rushing_attempts,under,20.5,bet365,+100,+100,0.5,0.5174,1.74,0.0,0.0347,0
+2026-12-20T06:11:11+00:00,window,NFL,JAX @ HOU,J.K. Dobbins,rushing_yards,over,24.5,espnbet,+110,+110,0.5108,0.4935,-1.73,0.0,0.0364,0
