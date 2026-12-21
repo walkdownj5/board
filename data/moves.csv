@@ -11293,3 +11293,21 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-21T00:42:09+00:00,window,NBA,GSW @ MIL,Yaxel Lendeborg,threePointersMade,over,1.5,bet365,-112,-112,0.5201,0.5439,2.38,0.0,0.0296,0
 2026-12-21T00:42:09+00:00,window,NFL,BUF @ DEN,DEN,points,home,2.5,bet365,+100,+100,0.5,0.5161,1.61,0.0,0.0321,0
 2026-12-21T00:42:09+00:00,window,NBA,DET @ BOS,Neemias Queta,points,over,9.5,novig,+122,+120,0.468,0.484,1.6,0.41,0.0648,1
+2026-12-21T07:11:08+00:00,window,NFL,NE @ KC,Rhamondre Stevenson,rushing_attempts,under,13.5,espnbet,+110,+110,0.5,0.5372,3.72,0.0,0.1282,0
+2026-12-21T07:11:08+00:00,window,NFL,HOU @ PHI,PHI,points,home,6.5,fanduel,-105,-105,0.4954,0.5325,3.7,0.0,0.0396,0
+2026-12-21T07:11:08+00:00,window,NFL,HOU @ PHI,PHI,points,home,7.0,caesars,-107,-108,0.4954,0.5325,3.7,0.23,0.0255,0
+2026-12-21T07:11:08+00:00,window,NFL,HOU @ PHI,PHI,points,home,7.5,betrivers,-108,-108,0.4954,0.5325,3.7,0.0,0.0255,0
+2026-12-21T07:11:08+00:00,window,NFL,HOU @ PHI,PHI,points,home,6.5,pointsbet,-105,-105,0.4954,0.5325,3.7,0.0,0.0396,0
+2026-12-21T07:11:08+00:00,window,NFL,HOU @ PHI,PHI,points,home,7.5,ballybet,-108,-108,0.4954,0.5325,3.7,0.0,0.0255,0
+2026-12-21T07:11:08+00:00,window,NFL,HOU @ PHI,PHI,points,home,7.5,betparx,-108,-108,0.4954,0.5325,3.7,0.0,0.0255,0
+2026-12-21T07:11:08+00:00,window,NFL,HOU @ PHI,PHI,points,home,7.5,unibet,-108,-108,0.4954,0.5325,3.7,0.0,0.0255,0
+2026-12-21T07:11:08+00:00,window,NFL,HOU @ PHI,PHI,points,home,6.5,888sport,+100,+100,0.4954,0.5325,3.7,0.0,0.0649,0
+2026-12-21T07:11:08+00:00,window,NFL,HOU @ PHI,PHI,points,home,7.5,sugarhouse,-108,-108,0.4954,0.5325,3.7,0.0,0.0255,0
+2026-12-21T07:11:08+00:00,window,NFL,NE @ KC,Patrick Mahomes,touchdowns,yes,,fanduel,+700,+700,0.106,0.1352,2.93,0.0,0.0819,0
+2026-12-21T07:11:08+00:00,window,NFL,GB @ CHI,GB,points,away,3.5,thescorebet,-105,-105,0.5069,0.5325,2.56,0.0,0.0396,0
+2026-12-21T07:11:08+00:00,window,NFL,GB @ CHI,GB,points,away,3.5,espnbet,-105,-105,0.5069,0.5325,2.56,0.0,0.0396,0
+2026-12-21T07:11:08+00:00,window,NFL,GB @ CHI,GB,points,away,3.5,betmgm,-108,-108,0.5069,0.5325,2.56,0.0,0.0255,0
+2026-12-21T07:11:08+00:00,window,NFL,GB @ CHI,GB,points,away,3.5,caesars,-109,-109,0.5069,0.5325,2.56,0.0,0.0209,0
+2026-12-21T07:11:08+00:00,window,NFL,GB @ CHI,GB,points,away,3.5,kalshi,-107,-107,0.5069,0.5325,2.56,0.0,0.0301,1
+2026-12-21T07:11:08+00:00,window,NFL,NE @ KC,Eli Raridon,receiving_receptions,under,1.5,bovada,+140,+140,0.4446,0.4256,-1.9,0.0,0.0214,0
+2026-12-21T07:11:08+00:00,window,NFL,NE @ KC,Demario Douglas,receiving_yards,under,19.5,betmgm,+100,+100,0.5363,0.5205,-1.58,0.0,0.041,0
