@@ -11311,3 +11311,40 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-21T07:11:08+00:00,window,NFL,GB @ CHI,GB,points,away,3.5,kalshi,-107,-107,0.5069,0.5325,2.56,0.0,0.0301,1
 2026-12-21T07:11:08+00:00,window,NFL,NE @ KC,Eli Raridon,receiving_receptions,under,1.5,bovada,+140,+140,0.4446,0.4256,-1.9,0.0,0.0214,0
 2026-12-21T07:11:08+00:00,window,NFL,NE @ KC,Demario Douglas,receiving_yards,under,19.5,betmgm,+100,+100,0.5363,0.5205,-1.58,0.0,0.041,0
+2026-12-21T17:11:31+00:00,window,NFL,NE @ KC,Justin Tucker,fieldGoals_made,over,1.5,fanatics,-130,-130,0.5,0.5804,8.04,0.0,0.0269,0
+2026-12-21T17:11:31+00:00,window,NBA,PHI @ CHA,VJ Edgecombe,points,under,12.5,fanatics,-105,-105,0.4747,0.5351,6.04,0.0,0.0447,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,draftkings,-110,-109,0.4977,0.5571,5.94,-0.23,0.0683,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,betmgm,-108,-108,0.4977,0.5571,5.94,0.0,0.073,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,4.5,1xbet,-112,-111,0.4977,0.5571,5.94,-0.22,0.0591,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,coral,-110,-110,0.4977,0.5571,5.94,0.0,0.0636,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,ladbrokes,-110,-110,0.4977,0.5571,5.94,0.0,0.0636,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,betsson,-109,-109,0.4977,0.5571,5.94,0.0,0.0683,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,nordicbet,-109,-109,0.4977,0.5571,5.94,0.0,0.0683,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,gtbets,-109,-109,0.4977,0.5571,5.94,0.0,0.0683,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,betonline,-105,-105,0.4977,0.5571,5.94,0.0,0.0878,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,lowvig,+100,+100,0.4977,0.5571,5.94,0.0,0.1143,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,casumo,-110,-110,0.4977,0.5571,5.94,0.0,0.0636,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,4.0,tabtouch,-114,-112,0.4977,0.5571,5.94,-0.44,0.0546,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,4.0,unibet,-111,-109,0.4977,0.5571,5.94,-0.45,0.0683,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,888sport,-110,-110,0.4977,0.5571,5.94,0.0,0.0636,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,fanatics,-110,-110,0.4977,0.5571,5.94,0.0,0.0636,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,fliff,-105,-105,0.4977,0.5571,5.94,0.0,0.0878,1
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,mybookie,-110,-110,0.4977,0.5571,5.94,0.0,0.0636,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,matchbook,-108,-110,0.4977,0.5571,5.94,0.46,0.0636,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,tab,-111,-111,0.4977,0.5571,5.94,0.0,0.0591,0
+2026-12-21T17:11:31+00:00,window,NFL,LA @ SEA,LA,points,away,3.5,coolbet,-108,-108,0.4977,0.5571,5.94,0.0,0.073,0
+2026-12-21T17:11:31+00:00,window,NBA,CHI @ MIA,Isaac Okoro,points,under,8.5,fliff,-105,-105,0.4783,0.5282,4.98,0.0,0.0312,1
+2026-12-21T17:11:31+00:00,window,NFL,NE @ KC,Hunter Henry,receiving_longestReception,under,14.5,bovada,-115,-115,0.5195,0.5645,4.5,0.0,0.0554,0
+2026-12-21T17:11:31+00:00,window,NBA,CHI @ MIA,Klay Thompson,points,over,14.5,bet365,+115,+115,0.4689,0.5061,3.72,0.0,0.088,0
+2026-12-21T17:11:31+00:00,window,NFL,WAS @ MIN,WAS,points,away,6.5,caesars,-105,-103,0.5,0.5217,2.17,-0.48,0.0283,0
+2026-12-21T17:11:31+00:00,window,NFL,WAS @ MIN,WAS,points,away,6.5,gtbets,-104,-104,0.5,0.5217,2.17,0.0,0.0234,0
+2026-12-21T17:11:31+00:00,window,NBA,PHI @ CHA,Coby White,assists,over,4.5,bet365,+100,+100,0.5417,0.5205,-2.12,0.0,0.041,0
+2026-12-21T17:11:31+00:00,window,NFL,HOU @ PHI,Woody Marks,rushing_attempts,over,10.5,novig,-108,-108,0.5108,0.5317,2.08,0.0,0.0239,1
+2026-12-21T17:11:31+00:00,window,NFL,NE @ KC,Patrick Mahomes,passing_completions,over,21.5,betmgm,+120,+120,0.5,0.5205,2.05,0.0,0.1451,0
+2026-12-21T17:11:31+00:00,window,NFL,CIN @ IND,IND,points,home,7.0,lowvig,-109,-107,0.5171,0.5376,2.05,-0.46,0.04,0
+2026-12-21T17:11:31+00:00,window,NFL,CIN @ IND,IND,points,home,7.0,mybookie,-110,-110,0.5171,0.5376,2.05,0.0,0.0263,0
+2026-12-21T17:11:31+00:00,window,NFL,CIN @ IND,IND,points,home,7.0,tab,-111,-111,0.5171,0.5376,2.05,0.0,0.0219,0
+2026-12-21T17:11:31+00:00,window,NFL,CIN @ IND,IND,points,home,7.0,matchbook,-105,-106,0.5171,0.5376,2.05,0.24,0.0447,0
+2026-12-21T17:11:31+00:00,window,NFL,CIN @ IND,IND,points,home,7.0,betanysports,-110,-110,0.5171,0.5376,2.05,0.0,0.0263,0
+2026-12-21T17:11:31+00:00,window,NFL,CIN @ IND,IND,points,home,7.0,coolbet,-103,-104,0.5171,0.5376,2.05,0.24,0.0545,0
+2026-12-21T17:11:31+00:00,window,NBA,IND @ LAL,LAL,points,home,-10.5,pointsbet,+100,+100,0.5,0.5162,1.62,0.0,0.0325,0
