@@ -11266,3 +11266,30 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-20T21:29:15+00:00,window,NBA,DET @ BOS,Daniss Jenkins,steals,no,,betparx,+165,+165,0.3823,0.3977,1.54,0.0,0.0538,0
 2026-12-20T21:29:15+00:00,window,NBA,DET @ BOS,Daniss Jenkins,steals,no,,betrivers,+165,+165,0.3823,0.3977,1.54,0.0,0.0538,0
 2026-12-20T21:29:15+00:00,window,NBA,SAC @ MIA,Maxime Raynaud,rebounds,over,5.5,novig,+125,+127,0.4848,0.5,1.52,-0.39,0.135,1
+2026-12-21T00:42:09+00:00,window,NBA,GSW @ MIL,Kyle Kuzma,assists,over,2.5,bet365,-112,-111,0.4439,0.5561,11.22,-0.22,0.0571,0
+2026-12-21T00:42:09+00:00,window,NBA,GSW @ MIL,Kel'el Ware,threePointersMade,over,1.5,bet365,+175,+175,0.3347,0.3898,5.51,0.0,0.072,0
+2026-12-21T00:42:09+00:00,window,NBA,GSW @ MIL,Kyle Kuzma,threePointersMade,over,1.5,bet365,-105,-105,0.4674,0.5225,5.51,0.0,0.0202,0
+2026-12-21T00:42:09+00:00,window,NBA,GSW @ MIL,Brandin Podziemski,points,under,15.5,betmgm,-115,-115,0.5,0.5548,5.48,0.0,0.0373,0
+2026-12-21T00:42:09+00:00,window,NBA,DET @ BOS,Duncan Robinson,points,over,14.5,bet365,+145,+145,0.5183,0.4657,-5.26,0.0,0.1409,0
+2026-12-21T00:42:09+00:00,window,NFL,NE @ KC,Rhamondre Stevenson,rushing_yards,over,51.5,caesars,-112,-112,0.5,0.5523,5.23,0.0,0.0454,0
+2026-12-21T00:42:09+00:00,window,NBA,IND @ LAC,Brook Lopez,steals,over,0.5,betparx,+118,+118,0.4505,0.5,4.95,0.0,0.09,0
+2026-12-21T00:42:09+00:00,window,NBA,IND @ LAC,Brook Lopez,steals,over,0.5,betrivers,+118,+118,0.4505,0.5,4.95,0.0,0.09,0
+2026-12-21T00:42:09+00:00,window,NBA,IND @ LAC,Brook Lopez,steals,over,0.5,ballybet,+118,+118,0.4505,0.5,4.95,0.0,0.09,0
+2026-12-21T00:42:09+00:00,window,NBA,IND @ LAC,Brook Lopez,steals,yes,,betparx,+118,+118,0.4505,0.5,4.95,0.0,0.09,0
+2026-12-21T00:42:09+00:00,window,NBA,IND @ LAC,Brook Lopez,steals,yes,,betrivers,+118,+118,0.4505,0.5,4.95,0.0,0.09,0
+2026-12-21T00:42:09+00:00,window,NBA,IND @ LAC,Brook Lopez,steals,yes,,ballybet,+118,+118,0.4505,0.5,4.95,0.0,0.09,0
+2026-12-21T00:42:09+00:00,window,NBA,GSW @ MIL,Brandin Podziemski,points+rebounds+assists,over,29.5,bet365,+172,+170,0.4677,0.4226,-4.52,0.27,0.1409,0
+2026-12-21T00:42:09+00:00,window,NBA,DET @ BOS,Daniss Jenkins,steals,yes,,novig,-167,-167,0.6145,0.6584,4.39,0.0,0.0526,1
+2026-12-21T00:42:09+00:00,window,NFL,BUF @ DEN,BUF,points,away,,bet365,-152,-152,0.5848,0.627,4.22,0.0,0.0395,0
+2026-12-21T00:42:09+00:00,window,NFL,DET @ MIN,Sam LaPorta,touchdowns,over,0.5,novig,+365,+355,0.2173,0.251,3.37,0.47,0.1419,1
+2026-12-21T00:42:09+00:00,window,NFL,DET @ MIN,Sam LaPorta,touchdowns,over,0.5,kalshi,+331,+331,0.2173,0.251,3.37,0.0,0.0817,1
+2026-12-21T00:42:09+00:00,window,NBA,GSW @ MIL,Stephen Curry,assists,over,4.5,bet365,+110,+110,0.4783,0.5108,3.25,0.0,0.0727,0
+2026-12-21T00:42:09+00:00,window,NBA,DET @ BOS,Paul George,points+rebounds+assists,under,24.5,kalshi,+114,+114,0.5485,0.5171,-3.13,0.0,0.1066,1
+2026-12-21T00:42:09+00:00,window,NBA,GSW @ MIL,Kel'el Ware,blocks+steals,over,2.5,fliff,+125,+125,0.442,0.472,3.0,0.0,0.0621,1
+2026-12-21T00:42:09+00:00,window,NFL,NE @ KC,Eli Raridon,receiving_receptions,under,1.5,bovada,+140,+140,0.4149,0.4446,2.97,0.0,0.067,0
+2026-12-21T00:42:09+00:00,window,NBA,DET @ BOS,Isaiah Joe,steals,under,0.5,hardrockbet,+160,+160,0.4271,0.4011,-2.6,0.0,0.0429,0
+2026-12-21T00:42:09+00:00,window,NBA,DET @ BOS,Isaiah Joe,steals,no,,hardrockbet,+160,+160,0.4271,0.4011,-2.6,0.0,0.0429,0
+2026-12-21T00:42:09+00:00,window,NFL,NE @ KC,Rhamondre Stevenson,rushing_attempts,under,13.5,espnbet,+110,+110,0.5251,0.5,-2.51,0.0,0.05,0
+2026-12-21T00:42:09+00:00,window,NBA,GSW @ MIL,Yaxel Lendeborg,threePointersMade,over,1.5,bet365,-112,-112,0.5201,0.5439,2.38,0.0,0.0296,0
+2026-12-21T00:42:09+00:00,window,NFL,BUF @ DEN,DEN,points,home,2.5,bet365,+100,+100,0.5,0.5161,1.61,0.0,0.0321,0
+2026-12-21T00:42:09+00:00,window,NBA,DET @ BOS,Neemias Queta,points,over,9.5,novig,+122,+120,0.468,0.484,1.6,0.41,0.0648,1
