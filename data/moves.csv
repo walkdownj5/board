@@ -11348,3 +11348,251 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-21T17:11:31+00:00,window,NFL,CIN @ IND,IND,points,home,7.0,betanysports,-110,-110,0.5171,0.5376,2.05,0.0,0.0263,0
 2026-12-21T17:11:31+00:00,window,NFL,CIN @ IND,IND,points,home,7.0,coolbet,-103,-104,0.5171,0.5376,2.05,0.24,0.0545,0
 2026-12-21T17:11:31+00:00,window,NBA,IND @ LAL,LAL,points,home,-10.5,pointsbet,+100,+100,0.5,0.5162,1.62,0.0,0.0325,0
+2026-12-24T09:52:11+00:00,window,NFL,HOU @ PHI,C.J. Stroud,passing_yards,under,215.5,fanatics,-110,-110,0.5,0.5691,6.91,0.0,0.0865,0
+2026-12-24T09:52:11+00:00,window,NFL,CAR @ PIT,Jaylen Warren,rushing_yards,under,63.5,fanduel,-114,-114,0.5054,0.5729,6.75,0.0,0.0755,0
+2026-12-24T09:52:11+00:00,window,NFL,CAR @ PIT,Jaylen Warren,rushing_yards,under,63.5,hardrockbet,-115,-115,0.5054,0.5729,6.75,0.0,0.0711,0
+2026-12-24T09:52:11+00:00,window,NFL,CAR @ PIT,Jaylen Warren,rushing_yards,under,63.5,caesars,-120,-120,0.5054,0.5729,6.75,0.0,0.0504,0
+2026-12-24T09:52:11+00:00,window,NFL,HOU @ PHI,C.J. Stroud,passing_yards,under,217.5,hardrockbet,-115,-115,0.508,0.5691,6.12,0.0,0.064,0
+2026-12-24T09:52:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,under,0.5,fanduel,+182,+182,0.3499,0.4052,5.52,0.0,0.1425,0
+2026-12-24T09:52:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,under,0.5,hardrockbet,+170,+170,0.3499,0.4052,5.52,0.0,0.0939,0
+2026-12-24T09:52:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,under,0.5,fliff,+170,+170,0.3499,0.4052,5.52,0.0,0.0939,1
+2026-12-24T09:52:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,no,,fanduel,+182,+182,0.3499,0.4052,5.52,0.0,0.1425,0
+2026-12-24T09:52:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,no,,hardrockbet,+170,+170,0.3499,0.4052,5.52,0.0,0.0939,0
+2026-12-24T09:52:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,no,,fliff,+170,+170,0.3499,0.4052,5.52,0.0,0.0939,1
+2026-12-24T09:52:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,assists,under,4.5,draftkings,+114,+114,0.4326,0.4775,4.49,0.0,0.0218,0
+2026-12-24T09:52:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,assists,under,4.5,fanduel,+124,+124,0.4336,0.4775,4.38,0.0,0.0695,0
+2026-12-24T09:52:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,assists,under,4.5,fliff,+115,+115,0.4336,0.4775,4.38,0.0,0.0266,1
+2026-12-24T09:52:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,assists,under,4.5,betonline,+116,+116,0.4336,0.4775,4.38,0.0,0.0313,0
+2026-12-24T09:52:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,assists,under,4.5,bovada,+115,+115,0.4336,0.4775,4.38,0.0,0.0266,0
+2026-12-24T09:52:11+00:00,window,NFL,BUF @ DEN,Josh Allen,rushing_attempts,under,7.5,kalshi,+105,+105,0.4699,0.5,3.01,0.0,0.025,1
+2026-12-24T09:52:11+00:00,window,NFL,CAR @ PIT,Bryce Young,passing_yards,under,228.5,fanduel,-114,-114,0.5255,0.5452,1.98,0.0,0.0235,0
+2026-12-24T09:52:11+00:00,window,NBA,SAS @ NYK,Julian Champagnie,points,over,10.5,novig,+108,+108,0.4783,0.4979,1.95,0.0,0.0355,1
+2026-12-24T09:52:11+00:00,window,NBA,SAS @ NYK,Jalen Brunson,steals,under,0.5,fanduel,+140,+140,0.4367,0.4536,1.69,0.0,0.0886,0
+2026-12-24T09:52:11+00:00,window,NBA,SAS @ NYK,Jalen Brunson,steals,under,0.5,hardrockbet,+135,+135,0.4367,0.4536,1.69,0.0,0.0659,0
+2026-12-24T09:52:11+00:00,window,NBA,SAS @ NYK,Jalen Brunson,steals,under,0.5,fliff,+135,+135,0.4367,0.4536,1.69,0.0,0.0659,1
+2026-12-24T09:52:11+00:00,window,NBA,SAS @ NYK,Jalen Brunson,steals,under,0.5,draftkings,+143,+143,0.4367,0.4536,1.69,0.0,0.1022,0
+2026-12-24T09:53:26+00:00,opener,NFL,GB @ CHI,Jordan Love,passing_yards,over,299.5,polymarket,,+177,,0.49798,,,0.3794,1
+2026-12-24T09:53:26+00:00,opener,NFL,LA @ SEA,Kyren Williams,rushing+receiving_yards,over,40.5,fanatics,,+105,,0.5,,,0.025,0
+2026-12-24T09:53:26+00:00,window,NFL,CAR @ PIT,Germie Bernard,receiving_longestReception,under,14.5,fanduel,-108,-108,0.5691,0.5523,-1.69,0.0,0.0636,0
+2026-12-24T09:53:26+00:00,window,NFL,CAR @ PIT,Germie Bernard,receiving_longestReception,under,14.5,fliff,-115,-115,0.5691,0.5523,-1.69,0.0,0.0325,1
+2026-12-24T09:53:26+00:00,window,NFL,CAR @ PIT,Germie Bernard,receiving_longestReception,under,14.5,hardrockbet,-110,-110,0.5691,0.5523,-1.69,0.0,0.0543,0
+2026-12-24T09:54:41+00:00,opener,NFL,HOU @ PHI,Marvin Harrison Jr.,receiving_receptions,over,3.5,polymarket,,+202,,0.49377,,,0.49117,1
+2026-12-24T09:54:41+00:00,window,NFL,HOU @ PHI,C.J. Stroud,passing_yards,under,214.5,draftkings,-112,-113,0.5,0.5656,6.56,0.22,0.0661,0
+2026-12-24T09:54:41+00:00,window,NFL,HOU @ PHI,Tanner McKee,passing_yards,under,172.5,draftkings,-112,-113,0.5,0.5467,4.67,0.22,0.0305,0
+2026-12-24T09:54:41+00:00,window,NFL,HOU @ PHI,Nico Collins,receiving_yards,under,48.5,draftkings,-111,-113,0.5,0.5428,4.28,0.45,0.0231,0
+2026-12-24T09:55:56+00:00,opener,NFL,LA @ SEA,SEA,points,under,10.5,polymarket,,+585,,0.57598,,,2.94543,1
+2026-12-24T09:55:56+00:00,window,NBA,MIA @ BOS,Jayson Tatum,rebounds,over,8.5,caesars,+110,+110,0.4326,0.4925,6.0,0.0,0.0343,0
+2026-12-24T09:55:56+00:00,window,NBA,MIA @ BOS,Jayson Tatum,rebounds,over,8.5,fanduel,+116,+116,0.4397,0.4925,5.28,0.0,0.0639,0
+2026-12-24T09:55:56+00:00,window,NBA,MIA @ BOS,Jayson Tatum,rebounds,over,8.5,novig,+127,+127,0.4397,0.4925,5.28,0.0,0.118,1
+2026-12-24T09:55:56+00:00,window,NBA,MIA @ BOS,Jayson Tatum,rebounds,over,8.5,espnbet,+115,+115,0.4397,0.4925,5.28,0.0,0.0589,0
+2026-12-24T09:57:11+00:00,opener,NFL,HOU @ PHI,Marvin Harrison Jr.,receiving_receptions,over,3.5,polymarket,,+202,,0.49377,,,0.49117,1
+2026-12-24T09:57:11+00:00,opener,NFL,HOU @ PHI,Woody Marks,receiving_yards,over,14.5,polymarket,,+116,,0.5,,,0.08,1
+2026-12-24T09:57:11+00:00,window,NFL,HOU @ PHI,C.J. Stroud,passing_yards,under,214.5,bovada,-115,-114,0.5,0.5656,6.56,-0.22,0.0617,0
+2026-12-24T09:57:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,under,0.5,fanduel,+182,+182,0.3548,0.4052,5.04,0.0,0.1425,0
+2026-12-24T09:57:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,under,0.5,hardrockbet,+170,+170,0.3548,0.4052,5.04,0.0,0.0939,0
+2026-12-24T09:57:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,under,0.5,fliff,+170,+170,0.3548,0.4052,5.04,0.0,0.0939,1
+2026-12-24T09:57:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,no,,fanduel,+182,+182,0.3548,0.4052,5.04,0.0,0.1425,0
+2026-12-24T09:57:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,no,,hardrockbet,+170,+170,0.3548,0.4052,5.04,0.0,0.0939,0
+2026-12-24T09:57:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,no,,fliff,+170,+170,0.3548,0.4052,5.04,0.0,0.0939,1
+2026-12-24T09:57:11+00:00,window,NFL,HOU @ PHI,Tanner McKee,passing_yards,under,172.5,bovada,-115,-114,0.5,0.5467,4.67,-0.22,0.0263,0
+2026-12-24T09:58:26+00:00,window,NFL,LA @ SEA,LA @ SEA,points,under,39.5,tab,-105,-105,0.4852,0.5257,4.05,0.0,0.0264,0
+2026-12-24T09:58:26+00:00,window,NFL,LA @ SEA,LA @ SEA,points,under,39.5,888sport,+100,+100,0.4855,0.5257,4.03,0.0,0.0515,0
+2026-12-24T09:58:26+00:00,window,NFL,LA @ SEA,LA @ SEA,points,under,39.5,kalshi,-103,-103,0.4855,0.5257,4.03,0.0,0.0361,1
+2026-12-24T09:59:41+00:00,opener,NFL,HOU @ PHI,Woody Marks,receiving_yards,over,14.5,polymarket,,+116,,0.5,,,0.08,1
+2026-12-24T09:59:41+00:00,window,NBA,OKC @ MIN,Ayo Dosunmu,rebounds+assists,over,8.5,sugarhouse,+112,+112,0.4394,0.5,6.06,0.0,0.06,0
+2026-12-24T09:59:41+00:00,window,NBA,OKC @ MIN,Ayo Dosunmu,rebounds+assists,over,8.5,ballybet,+112,+112,0.4394,0.5,6.06,0.0,0.06,0
+2026-12-24T09:59:41+00:00,window,NFL,HOU @ PHI,Tanner McKee,passing_completions,over,18.5,prophetexchange,+120,+120,0.4783,0.4946,1.62,0.0,0.088,1
+2026-12-24T10:00:56+00:00,opener,NFL,HOU @ PHI,Marvin Harrison Jr.,receiving_receptions,over,3.5,polymarket,,+202,,0.49377,,,0.49117,1
+2026-12-24T10:00:56+00:00,opener,NFL,LA @ SEA,SEA,points,under,10.5,polymarket,,+585,,0.57598,,,2.94543,1
+2026-12-24T10:00:56+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,rebounds,under,13.5,bovada,-135,-135,0.5421,0.6326,9.04,0.0,0.1011,0
+2026-12-24T10:00:56+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,rebounds,under,13.5,draftkings,-135,-135,0.5433,0.6326,8.92,0.0,0.1011,0
+2026-12-24T10:00:56+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,rebounds,under,13.5,betonline,-135,-135,0.5433,0.6326,8.92,0.0,0.1011,0
+2026-12-24T10:00:56+00:00,window,NFL,HOU @ PHI,HOU @ PHI,points,over,36.5,polymarket,+107,+107,0.4842,0.5,1.58,0.0,0.035,1
+2026-12-24T10:02:11+00:00,opener,NBA,OKC @ MIN,Ayo Dosunmu,doubleDouble,yes,,draftkings,,+2400,,0.04161,,,0.04017,0
+2026-12-24T10:02:11+00:00,window,NBA,OKC @ MIN,Isaiah Hartenstein,doubleDouble,no,,fliff,-200,-200,0.6367,0.7625,12.58,0.0,0.1438,1
+2026-12-24T10:02:11+00:00,window,NBA,OKC @ MIN,Shai Gilgeous-Alexander,assists,over,5.5,fanatics,+110,+110,0.4304,0.5,6.96,0.0,0.05,0
+2026-12-24T10:02:11+00:00,window,NBA,OKC @ MIN,Shai Gilgeous-Alexander,assists,over,5.5,hardrockbet,+120,+120,0.4381,0.5,6.19,0.0,0.1,0
+2026-12-24T10:02:11+00:00,window,NBA,OKC @ MIN,Shai Gilgeous-Alexander,assists,over,5.5,fliff,+110,+110,0.4381,0.5,6.19,0.0,0.05,1
+2026-12-24T10:02:11+00:00,window,NFL,HOU @ PHI,Tanner McKee,passing_yards,under,172.5,draftkings,-113,-113,0.5,0.5467,4.67,0.0,0.0305,0
+2026-12-24T10:02:11+00:00,window,NFL,HOU @ PHI,Tanner McKee,passing_yards,under,172.5,bovada,-115,-115,0.5,0.5467,4.67,0.0,0.0221,0
+2026-12-24T10:02:11+00:00,window,NFL,HOU @ PHI,Tanner McKee,passing_yards,under,172.5,betonline,-114,-114,0.5,0.5467,4.67,0.0,0.0263,0
+2026-12-24T10:02:11+00:00,window,NBA,OKC @ MIN,Bennett Stirtz,assists,under,1.5,hardrockbet,+145,+145,0.3898,0.4306,4.08,0.0,0.0549,0
+2026-12-24T10:03:26+00:00,opener,NFL,HOU @ PHI,HOU,points,under,10.5,polymarket,,+698,,0.53696,,,3.28495,1
+2026-12-24T10:03:26+00:00,opener,NFL,BUF @ DEN,Jonah Coleman,rushing_longestRush,over,15.5,kalshi,,+114,,0.51414,,,0.10026,1
+2026-12-24T10:03:26+00:00,opener,NFL,CIN @ IND,Jonathan Taylor,rushing_yards,over,59.5,kalshi,,+105,,0.5,,,0.025,1
+2026-12-24T10:03:26+00:00,opener,NFL,CLE @ BAL,Denzel Boston,receiving_yards,over,39.5,kalshi,,+109,,0.50109,,,0.04727,1
+2026-12-24T10:03:26+00:00,window,NFL,TB @ ATL,Baker Mayfield,passing_touchdowns,no,,hardrockbet,+275,+275,0.2414,0.2992,5.78,0.0,0.122,0
+2026-12-24T10:03:26+00:00,window,NFL,CIN @ IND,Ashton Dulin,touchdowns,yes,,fanduel,+750,+750,0.1017,0.1206,1.89,0.0,0.0248,0
+2026-12-24T10:03:26+00:00,window,NFL,CIN @ IND,Ashton Dulin,touchdowns,yes,,ballybet,+750,+750,0.1017,0.1206,1.89,0.0,0.0248,0
+2026-12-24T10:03:26+00:00,window,NFL,CIN @ IND,Ashton Dulin,touchdowns,yes,,betparx,+750,+750,0.1017,0.1206,1.89,0.0,0.0248,0
+2026-12-24T10:03:26+00:00,window,NFL,CIN @ IND,Ashton Dulin,touchdowns,yes,,betrivers,+750,+750,0.1017,0.1206,1.89,0.0,0.0248,0
+2026-12-24T10:04:41+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,doubleDouble,no,,fliff,+285,+285,0.2202,0.2775,5.72,0.0,0.0683,1
+2026-12-24T10:04:41+00:00,window,NBA,SAS @ NYK,Jalen Brunson,steals,under,0.5,fanduel,+140,+140,0.4327,0.4504,1.77,0.0,0.0811,0
+2026-12-24T10:04:41+00:00,window,NBA,SAS @ NYK,Jalen Brunson,steals,under,0.5,hardrockbet,+135,+135,0.4327,0.4504,1.77,0.0,0.0585,0
+2026-12-24T10:04:41+00:00,window,NBA,SAS @ NYK,Jalen Brunson,steals,under,0.5,fliff,+135,+135,0.4327,0.4504,1.77,0.0,0.0585,1
+2026-12-24T10:04:41+00:00,window,NBA,SAS @ NYK,Jalen Brunson,steals,under,0.5,draftkings,+143,+143,0.4327,0.4504,1.77,0.0,0.0946,0
+2026-12-24T10:05:56+00:00,window,NFL,HOU @ PHI,C.J. Stroud,passing_yards,under,215.5,caesars,-122,-122,0.5,0.5656,6.56,0.0,0.0292,0
+2026-12-24T10:05:56+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,doubleDouble,no,,espnbet,+350,+350,0.2775,0.2478,-2.97,0.0,0.115,0
+2026-12-24T10:05:56+00:00,window,NBA,MIA @ BOS,Jayson Tatum,threePointersMade,under,3.5,draftkings,-158,-158,0.6087,0.629,2.03,0.0,0.027,0
+2026-12-24T10:05:56+00:00,window,NBA,MIA @ BOS,Jayson Tatum,threePointersMade,under,3.5,bovada,-160,-160,0.6087,0.629,2.03,0.0,0.0221,0
+2026-12-24T10:07:11+00:00,opener,NFL,WAS @ MIN,WAS,points,under,10.5,polymarket,,+222,,0.45894,,,0.47778,1
+2026-12-24T10:07:11+00:00,window,NFL,CIN @ IND,Andrei Iosivas,touchdowns,yes,,ballybet,+800,+800,0.1064,0.1221,1.57,0.0,0.0986,0
+2026-12-24T10:07:11+00:00,window,NFL,CIN @ IND,Andrei Iosivas,touchdowns,yes,,betparx,+800,+800,0.1064,0.1221,1.57,0.0,0.0986,0
+2026-12-24T10:07:11+00:00,window,NFL,CIN @ IND,Andrei Iosivas,touchdowns,yes,,betrivers,+800,+800,0.1064,0.1221,1.57,0.0,0.0986,0
+2026-12-24T10:08:26+00:00,window,NFL,CLE @ BAL,Denzel Boston,receiving_longestReception,under,19.5,espnbet,-130,-130,0.5,0.6026,10.26,0.0,0.0661,0
+2026-12-24T10:08:26+00:00,window,NFL,CAR @ PIT,Germie Bernard,receiving_longestReception,under,14.5,fliff,-115,-115,0.4892,0.5691,7.99,0.0,0.064,1
+2026-12-24T10:08:26+00:00,window,NFL,CAR @ PIT,Germie Bernard,receiving_longestReception,under,14.5,fanduel,-108,-108,0.4897,0.5691,7.95,0.0,0.0961,0
+2026-12-24T10:08:26+00:00,window,NFL,CAR @ PIT,Germie Bernard,receiving_longestReception,under,14.5,hardrockbet,-110,-110,0.4897,0.5691,7.95,0.0,0.0865,0
+2026-12-24T10:08:26+00:00,window,NFL,CLE @ BAL,Denzel Boston,receiving_longestReception,under,19.5,bet365,-116,-116,0.5326,0.6026,6.99,0.0,0.122,0
+2026-12-24T10:08:26+00:00,window,NFL,CLE @ BAL,Denzel Boston,receiving_longestReception,under,19.5,fanduel,-114,-114,0.5326,0.6026,6.99,0.0,0.1311,0
+2026-12-24T10:08:26+00:00,window,NFL,BUF @ DEN,Jonah Coleman,rushing_longestRush,under,15.5,betrivers,-109,-109,0.4859,0.5366,5.07,0.0,0.0288,0
+2026-12-24T10:08:26+00:00,window,NFL,BUF @ DEN,Jonah Coleman,rushing_longestRush,under,15.5,betparx,-108,-108,0.486,0.5366,5.06,0.0,0.0334,0
+2026-12-24T10:08:26+00:00,window,NFL,BUF @ DEN,Jonah Coleman,rushing_longestRush,under,15.5,sugarhouse,-108,-108,0.486,0.5366,5.06,0.0,0.0334,0
+2026-12-24T10:08:26+00:00,window,NFL,HOU @ PHI,Tanner McKee,passing_yards,under,173.5,draftkings,-113,-111,0.5,0.5467,4.67,-0.45,0.0392,0
+2026-12-24T10:08:26+00:00,window,NFL,HOU @ PHI,Tanner McKee,passing_yards,under,172.5,bovada,-115,-115,0.5,0.5467,4.67,0.0,0.0221,0
+2026-12-24T10:08:26+00:00,window,NFL,HOU @ PHI,Tanner McKee,passing_yards,under,172.5,betonline,-114,-114,0.5,0.5467,4.67,0.0,0.0263,0
+2026-12-24T10:08:26+00:00,window,NFL,BUF @ DEN,Jonah Coleman,receiving_longestReception,under,7.5,espnbet,+105,+105,0.5326,0.5152,-1.75,0.0,0.0561,0
+2026-12-24T10:09:41+00:00,window,NBA,MIA @ BOS,Davion Mitchell,steals,under,0.5,draftkings,+162,+162,0.3438,0.3933,4.95,0.0,0.0305,0
+2026-12-24T10:09:41+00:00,window,NBA,MIA @ BOS,Davion Mitchell,steals,under,0.5,hardrockbet,+160,+160,0.3481,0.3933,4.52,0.0,0.0226,0
+2026-12-24T10:09:41+00:00,window,NBA,MIA @ BOS,Davion Mitchell,steals,under,0.5,fliff,+160,+160,0.3481,0.3933,4.52,0.0,0.0226,1
+2026-12-24T10:09:41+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,under,0.5,fanduel,+182,+182,0.3524,0.388,3.57,0.0,0.0943,0
+2026-12-24T10:09:41+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,under,0.5,hardrockbet,+170,+170,0.3524,0.388,3.57,0.0,0.0477,0
+2026-12-24T10:09:41+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,under,0.5,fliff,+170,+170,0.3524,0.388,3.57,0.0,0.0477,1
+2026-12-24T10:09:41+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,no,,fanduel,+182,+182,0.3524,0.388,3.57,0.0,0.0943,0
+2026-12-24T10:09:41+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,no,,hardrockbet,+170,+170,0.3524,0.388,3.57,0.0,0.0477,0
+2026-12-24T10:09:41+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,no,,fliff,+170,+170,0.3524,0.388,3.57,0.0,0.0477,1
+2026-12-24T10:09:41+00:00,window,NFL,BUF @ DEN,Troy Franklin,receiving_yards,over,7.5,draftkings,-106,-106,0.5,0.5343,3.43,0.0,0.0384,0
+2026-12-24T10:09:41+00:00,window,NBA,MIA @ BOS,Jayson Tatum,doubleDouble,no,,espnbet,-135,-135,0.5789,0.6053,2.64,0.0,0.0537,0
+2026-12-24T10:09:41+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,doubleDouble,no,,espnbet,+350,+350,0.2478,0.2276,-2.02,0.0,0.0243,0
+2026-12-24T10:10:56+00:00,window,NBA,SAS @ NYK,Victor Wembanyama,points,under,29.5,fanduel,-102,-102,0.5574,0.5202,-3.72,0.0,0.0302,0
+2026-12-24T10:10:56+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,assists,under,4.5,fanduel,+124,+124,0.4775,0.456,-2.14,0.0,0.0215,0
+2026-12-24T10:12:11+00:00,window,NFL,HOU @ PHI,C.J. Stroud,passing_yards,under,214.5,espnbet,-110,-110,0.5,0.5656,6.56,0.0,0.0798,0
+2026-12-24T10:12:11+00:00,window,NFL,HOU @ PHI,C.J. Stroud,passing_yards,under,214.5,betonline,-114,-114,0.5,0.5656,6.56,0.0,0.0617,0
+2026-12-24T10:12:11+00:00,window,NFL,TB @ ATL,Ted Hurst,receiving_longestReception,under,19.5,hardrockbet,-110,-110,0.5,0.5378,3.78,0.0,0.0267,0
+2026-12-24T10:12:11+00:00,window,NBA,SAS @ NYK,Jalen Brunson,steals,under,0.5,fanduel,+140,+140,0.404,0.4293,2.53,0.0,0.0303,0
+2026-12-24T10:12:11+00:00,window,NBA,SAS @ NYK,Jalen Brunson,steals,under,0.5,draftkings,+143,+143,0.404,0.4293,2.53,0.0,0.0432,0
+2026-12-24T10:12:11+00:00,window,NBA,SAS @ NYK,Jalen Brunson,steals,no,,fanduel,+140,+140,0.411,0.4293,1.82,0.0,0.0303,0
+2026-12-24T10:12:11+00:00,window,NBA,SAS @ NYK,Jalen Brunson,steals,no,,draftkings,+143,+143,0.411,0.4293,1.82,0.0,0.0432,0
+2026-12-24T10:13:26+00:00,window,NBA,OKC @ MIN,Bennett Stirtz,assists,under,1.5,fliff,+130,+130,0.3882,0.5,11.18,0.0,0.15,1
+2026-12-24T10:13:26+00:00,window,NBA,OKC @ MIN,Aday Mara,assists,over,2.5,fanduel,+158,+158,0.3865,0.4026,1.61,0.0,0.0386,0
+2026-12-24T10:14:41+00:00,window,NBA,SAS @ NYK,Victor Wembanyama,points,under,29.5,fanduel,-102,-102,0.5037,0.5574,5.38,0.0,0.1039,0
+2026-12-24T10:14:41+00:00,window,NBA,SAS @ NYK,Victor Wembanyama,points,under,29.5,kalshi,-103,-103,0.5037,0.5574,5.38,0.0,0.0986,1
+2026-12-24T10:15:56+00:00,opener,NBA,DEN @ GSW,De'Anthony Melton,rebounds,over,3.5,fliff,,+120,,0.48918,,,0.07619,1
+2026-12-24T10:15:56+00:00,opener,NBA,DEN @ GSW,De'Anthony Melton,rebounds,under,3.5,fanatics,,-120,,0.58754,,,0.07716,0
+2026-12-24T10:15:56+00:00,window,NBA,OKC @ MIN,Bennett Stirtz,assists,under,1.5,hardrockbet,+145,+145,0.5,0.433,-6.7,0.0,0.0609,0
+2026-12-24T10:15:56+00:00,window,NFL,HOU @ PHI,Tanner McKee,passing_completions,under,17.5,caesars,-104,-104,0.48,0.542,6.2,0.0,0.0632,0
+2026-12-24T10:15:56+00:00,window,NFL,HOU @ PHI,Tanner McKee,passing_completions,under,17.5,betmgm,+100,+100,0.48,0.542,6.2,0.0,0.084,0
+2026-12-24T10:15:56+00:00,window,NBA,OKC @ MIN,Terrence Shannon Jr.,threePointersMade,over,1.5,bet365,+135,+135,0.4286,0.4628,3.41,0.0,0.0875,0
+2026-12-24T10:17:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,assists,under,4.5,fanduel,+124,+124,0.4444,0.4814,3.71,0.0,0.0784,0
+2026-12-24T10:17:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,assists,under,4.5,fliff,+115,+115,0.4444,0.4814,3.71,0.0,0.0351,1
+2026-12-24T10:17:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,assists,under,4.5,draftkings,+114,+114,0.4444,0.4814,3.71,0.0,0.0303,0
+2026-12-24T10:17:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,assists,under,4.5,betonline,+116,+116,0.4444,0.4814,3.71,0.0,0.0399,0
+2026-12-24T10:17:11+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,assists,under,4.5,bovada,+115,+115,0.4444,0.4814,3.71,0.0,0.0351,0
+2026-12-24T10:17:11+00:00,window,NBA,SAS @ NYK,Jalen Brunson,rebounds,over,3.5,novig,+163,+163,0.371,0.3979,2.69,0.0,0.0465,1
+2026-12-24T10:17:11+00:00,window,NBA,OKC @ MIN,Aday Mara,assists,over,2.5,fliff,+145,+145,0.4872,0.4676,-1.96,0.0,0.1457,1
+2026-12-24T10:18:26+00:00,opener,NFL,WAS @ MIN,WAS,points,under,10.5,polymarket,,+222,,0.45894,,,0.47778,1
+2026-12-24T10:18:26+00:00,window,NBA,OKC @ MIN,Aday Mara,assists,over,2.5,fanduel,+158,+158,0.4676,0.4425,-2.51,0.0,0.1416,0
+2026-12-24T10:18:26+00:00,window,NBA,OKC @ MIN,Aday Mara,assists,over,2.5,fliff,+145,+145,0.4676,0.4425,-2.51,0.0,0.0841,1
+2026-12-24T10:18:26+00:00,window,NBA,OKC @ MIN,Aday Mara,assists,over,2.5,betonline,+152,+152,0.4676,0.4425,-2.51,0.0,0.1151,0
+2026-12-24T10:19:41+00:00,opener,NFL,LA @ SEA,SEA,points,under,10.5,polymarket,,+585,,0.57598,,,2.94543,1
+2026-12-24T10:19:41+00:00,opener,NBA,PHI @ LAL,Luka Dončić,rebounds,under,6.5,espnbet,,+115,,0.48918,,,0.05173,0
+2026-12-24T10:19:41+00:00,window,NFL,GB @ CHI,GB @ CHI,points,under,47.5,kalshi,-103,-103,0.4855,0.5191,3.36,0.0,0.0231,1
+2026-12-24T10:19:41+00:00,window,NFL,LA @ SEA,Matthew Stafford,passing_attempts,under,32.5,betparx,-124,-124,0.5848,0.6,1.52,0.0,0.0838,0
+2026-12-24T10:19:41+00:00,window,NFL,LA @ SEA,Matthew Stafford,passing_attempts,under,32.5,betrivers,-125,-125,0.5848,0.6,1.52,0.0,0.0799,0
+2026-12-24T10:19:41+00:00,window,NFL,LA @ SEA,Matthew Stafford,passing_attempts,under,32.5,sugarhouse,-124,-124,0.5848,0.6,1.52,0.0,0.0838,0
+2026-12-24T10:20:56+00:00,window,NBA,DEN @ GSW,Nikola Jokić,rebounds,under,10.5,fanatics,+105,+105,0.4594,0.5,4.06,0.0,0.025,0
+2026-12-24T10:20:56+00:00,window,NBA,DEN @ GSW,Nikola Jokić,rebounds,under,10.5,hardrockbet,+105,+105,0.4594,0.5,4.06,0.0,0.025,0
+2026-12-24T10:22:11+00:00,opener,NBA,PHI @ LAL,Luka Dončić,steals,over,1.5,espnbet,,+145,,0.42263,,,0.03546,0
+2026-12-24T10:22:11+00:00,opener,NBA,PHI @ LAL,Luka Dončić,steals,over,1.5,hardrockbet,,+145,,0.42263,,,0.03546,0
+2026-12-24T10:22:11+00:00,opener,NBA,PHI @ LAL,Tyrese Maxey,steals,over,1.5,hardrockbet,,+175,,0.38128,,,0.04853,0
+2026-12-24T10:22:11+00:00,opener,NBA,PHI @ LAL,Jaylen Brown,rebounds+assists,over,9.5,espnbet,,+115,,0.49253,,,0.05894,0
+2026-12-24T10:22:11+00:00,window,NBA,PHI @ LAL,Tyrese Maxey,steals,over,1.5,fanduel,+178,+178,0.5,0.3813,-11.87,0.0,0.06,0
+2026-12-24T10:22:11+00:00,window,NBA,PHI @ LAL,Tyrese Maxey,steals,over,1.5,fliff,+170,+170,0.5,0.3813,-11.87,0.0,0.0295,1
+2026-12-24T10:22:11+00:00,window,NBA,SAS @ NYK,Josh Hart,points+rebounds+assists,under,21.5,caesars,-129,-129,0.5217,0.6148,9.32,0.0,0.0915,0
+2026-12-24T10:22:11+00:00,window,NBA,SAS @ NYK,Josh Hart,points+rebounds+assists,under,21.5,fanduel,-125,-125,0.5268,0.6148,8.81,0.0,0.1067,0
+2026-12-24T10:22:11+00:00,window,NBA,SAS @ NYK,Josh Hart,points+rebounds+assists,under,21.5,espnbet,-125,-125,0.5268,0.6148,8.81,0.0,0.1067,0
+2026-12-24T10:22:11+00:00,window,NBA,MIA @ BOS,Jayson Tatum,steals,under,0.5,fanduel,+174,+174,0.3457,0.3908,4.51,0.0,0.0708,0
+2026-12-24T10:22:11+00:00,window,NBA,MIA @ BOS,Jayson Tatum,steals,under,0.5,hardrockbet,+170,+170,0.3457,0.3908,4.51,0.0,0.0551,0
+2026-12-24T10:22:11+00:00,window,NBA,MIA @ BOS,Jayson Tatum,steals,under,0.5,fliff,+170,+170,0.3457,0.3908,4.51,0.0,0.0551,1
+2026-12-24T10:22:11+00:00,window,NBA,MIA @ BOS,Bam Adebayo,doubleDouble,no,,espnbet,-160,-160,0.6001,0.6339,3.38,0.0,0.0302,0
+2026-12-24T10:22:11+00:00,window,NBA,MIA @ BOS,Jayson Tatum,doubleDouble,no,,espnbet,-135,-135,0.5845,0.6083,2.38,0.0,0.0589,0
+2026-12-24T10:22:11+00:00,window,NBA,PHI @ LAL,Jaylen Brown,doubleDouble,yes,,bet365,+1050,+1050,0.1157,0.0919,-2.38,0.0,0.057,0
+2026-12-24T10:23:26+00:00,opener,NFL,HOU @ PHI,Woody Marks,touchdowns,over,1.5,polymarket,,+1265,,0.34612,,,3.72451,1
+2026-12-24T10:23:26+00:00,opener,NFL,HOU @ PHI,Marvin Harrison Jr.,touchdowns,over,1.5,polymarket,,+2347,,0.20539,,,4.02581,1
+2026-12-24T10:23:26+00:00,opener,NFL,HOU @ PHI,Tank Bigsby,touchdowns,over,1.5,polymarket,,+975,,0.3422,,,2.6786,1
+2026-12-24T10:23:26+00:00,window,NBA,SAS @ NYK,Victor Wembanyama,doubleDouble,no,,espnbet,+230,+230,0.295,0.3217,2.68,0.0,0.0617,0
+2026-12-24T10:23:26+00:00,window,NBA,SAS @ NYK,Jalen Brunson,rebounds,over,3.5,novig,+163,+163,0.3733,0.3979,2.46,0.0,0.0465,1
+2026-12-24T10:23:26+00:00,window,NBA,SAS @ NYK,Julian Champagnie,points,over,10.5,novig,+108,+108,0.4783,0.4979,1.95,0.0,0.0355,1
+2026-12-24T10:24:41+00:00,opener,NFL,HOU @ PHI,Nico Collins,touchdowns,over,1.5,polymarket,,+963,,0.3594,,,2.82046,1
+2026-12-24T10:24:41+00:00,opener,NFL,HOU @ PHI,Xavier Hutchinson,touchdowns,over,1.5,polymarket,,+2347,,0.20759,,,4.07977,1
+2026-12-24T10:24:41+00:00,window,NFL,LA @ SEA,LA @ SEA,points,under,39.5,tab,-105,-105,0.4852,0.5257,4.05,0.0,0.0264,0
+2026-12-24T10:24:41+00:00,window,NFL,LA @ SEA,LA @ SEA,points,under,39.5,888sport,+100,+100,0.4855,0.5257,4.03,0.0,0.0515,0
+2026-12-24T10:24:41+00:00,window,NFL,LA @ SEA,LA @ SEA,points,under,39.5,kalshi,-103,-103,0.4855,0.5257,4.03,0.0,0.0361,1
+2026-12-24T10:24:41+00:00,window,NFL,GB @ CHI,GB @ CHI,points,under,47.5,kalshi,-103,-103,0.4855,0.5191,3.36,0.0,0.0231,1
+2026-12-24T10:25:56+00:00,opener,NFL,GB @ CHI,Luther Burden III,touchdowns,over,1.5,polymarket,,+1265,,0.38135,,,4.20536,1
+2026-12-24T10:27:11+00:00,opener,NFL,HOU @ PHI,Tanner McKee,passing_completions,over,18.5,prophetexchange,,+120,,0.47832,,,0.0523,1
+2026-12-24T10:27:11+00:00,opener,NFL,GB @ CHI,Christian Watson,touchdowns,over,1.5,polymarket,,+770,,0.42484,,,2.69608,1
+2026-12-24T10:28:26+00:00,opener,NFL,GB @ CHI,Jonnu Smith,receiving_receptions,over,2.5,polymarket,,+185,,0.54188,,,0.54437,1
+2026-12-24T10:28:26+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,under,0.5,fanduel,+182,+182,0.3661,0.3975,3.14,0.0,0.121,0
+2026-12-24T10:28:26+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,under,0.5,hardrockbet,+170,+170,0.3661,0.3975,3.14,0.0,0.0733,0
+2026-12-24T10:28:26+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,under,0.5,fliff,+170,+170,0.3661,0.3975,3.14,0.0,0.0733,1
+2026-12-24T10:28:26+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,no,,fanduel,+182,+182,0.3661,0.3975,3.14,0.0,0.121,0
+2026-12-24T10:28:26+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,no,,hardrockbet,+170,+170,0.3661,0.3975,3.14,0.0,0.0733,0
+2026-12-24T10:28:26+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,no,,fliff,+170,+170,0.3661,0.3975,3.14,0.0,0.0733,1
+2026-12-24T10:29:41+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,under,0.5,fanduel,+182,+182,0.3975,0.3801,-1.74,0.0,0.0718,0
+2026-12-24T10:29:41+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,under,0.5,hardrockbet,+170,+170,0.3975,0.3801,-1.74,0.0,0.0262,0
+2026-12-24T10:29:41+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,under,0.5,fliff,+170,+170,0.3975,0.3801,-1.74,0.0,0.0262,1
+2026-12-24T10:29:41+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,no,,fanduel,+182,+182,0.3975,0.3801,-1.74,0.0,0.0718,0
+2026-12-24T10:29:41+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,no,,hardrockbet,+170,+170,0.3975,0.3801,-1.74,0.0,0.0262,0
+2026-12-24T10:29:41+00:00,window,NBA,MIA @ BOS,Giannis Antetokounmpo,blocks,no,,fliff,+170,+170,0.3975,0.3801,-1.74,0.0,0.0262,1
+2026-12-24T10:29:41+00:00,window,NFL,BUF @ DEN,Bo Nix,passing_touchdowns,no,,kalshi,+574,+574,0.1499,0.165,1.51,0.0,0.1124,1
+2026-12-24T10:30:56+00:00,opener,NBA,MIA @ BOS,Giannis Antetokounmpo,rebounds,under,12.5,bovada,,+105,,0.5,,,0.025,0
+2026-12-24T10:30:56+00:00,opener,NBA,MIA @ BOS,Giannis Antetokounmpo,doubleDouble,no,,fliff,,+275,,0.27469,,,0.03008,1
+2026-12-24T10:30:56+00:00,opener,NBA,DEN @ GSW,Nikola Jokić,assists,over,3.5,espnbet,,+140,,0.5,,,0.2,0
+2026-12-24T10:30:56+00:00,window,NBA,OKC @ MIN,Aday Mara,assists,over,2.5,fanduel,+158,+158,0.3651,0.4386,7.35,0.0,0.1316,0
+2026-12-24T10:30:56+00:00,window,NBA,OKC @ MIN,Aday Mara,assists,over,2.5,novig,+144,+144,0.3651,0.4386,7.35,0.0,0.0702,1
+2026-12-24T10:30:56+00:00,window,NBA,PHI @ LAL,Luka Dončić,rebounds,over,6.5,bet365,-105,-105,0.5108,0.5459,3.51,0.0,0.0658,0
+2026-12-24T10:30:56+00:00,window,NBA,SAS @ NYK,OG Anunoby,rebounds,over,5.5,fanduel,+130,+130,0.4262,0.4514,2.52,0.0,0.0382,0
+2026-12-24T10:30:56+00:00,window,NBA,SAS @ NYK,OG Anunoby,rebounds,over,5.5,novig,+147,+147,0.4262,0.4514,2.52,0.0,0.1149,1
+2026-12-24T10:30:56+00:00,window,NBA,SAS @ NYK,OG Anunoby,rebounds,under,5.5,betparx,-141,-141,0.5855,0.6096,2.42,0.0,0.042,0
+2026-12-24T10:30:56+00:00,window,NBA,SAS @ NYK,OG Anunoby,rebounds,under,5.5,betrivers,-141,-141,0.5855,0.6096,2.42,0.0,0.042,0
+2026-12-24T10:30:56+00:00,window,NBA,SAS @ NYK,OG Anunoby,rebounds,under,5.5,sugarhouse,-141,-141,0.5855,0.6096,2.42,0.0,0.042,0
+2026-12-24T10:30:56+00:00,window,NBA,DEN @ GSW,De'Anthony Melton,rebounds,over,3.5,fliff,+120,+120,0.4892,0.4654,-2.38,0.0,0.0238,1
+2026-12-24T10:30:56+00:00,window,NBA,DEN @ GSW,De'Anthony Melton,rebounds,over,3.5,caesars,+124,+123,0.4892,0.4654,-2.38,0.2,0.0378,0
+2026-12-24T10:32:11+00:00,window,NBA,PHI @ LAL,Tyrese Maxey,steals,over,1.5,fanduel,+178,+178,0.3469,0.3813,3.44,0.0,0.06,0
+2026-12-24T10:32:11+00:00,window,NBA,PHI @ LAL,Tyrese Maxey,steals,over,1.5,hardrockbet,+175,+175,0.3469,0.3813,3.44,0.0,0.0485,0
+2026-12-24T10:32:11+00:00,window,NBA,PHI @ LAL,Tyrese Maxey,steals,over,1.5,fliff,+170,+170,0.3469,0.3813,3.44,0.0,0.0295,1
+2026-12-24T10:32:11+00:00,window,NBA,MIA @ BOS,Jayson Tatum,steals,under,0.5,fanduel,+174,+174,0.3557,0.383,2.73,0.0,0.0493,0
+2026-12-24T10:32:11+00:00,window,NBA,MIA @ BOS,Jayson Tatum,steals,under,0.5,hardrockbet,+170,+170,0.3557,0.383,2.73,0.0,0.034,0
+2026-12-24T10:32:11+00:00,window,NBA,MIA @ BOS,Jayson Tatum,steals,under,0.5,fliff,+170,+170,0.3557,0.383,2.73,0.0,0.034,1
+2026-12-24T10:33:26+00:00,opener,NFL,LAC @ MIA,Omarion Hampton,rushing_yards,under,70.5,fanduel,,-114,,0.55524,,,0.04229,0
+2026-12-24T10:33:26+00:00,opener,NFL,LAC @ MIA,Omarion Hampton,rushing_yards,under,70.5,fanatics,,-115,,0.55524,,,0.03806,0
+2026-12-24T10:34:41+00:00,opener,NFL,GB @ CHI,Jonnu Smith,receiving_receptions,over,2.5,polymarket,,+185,,0.54188,,,0.54437,1
+2026-12-24T10:34:41+00:00,opener,NFL,CIN @ IND,IND,points,under,10.5,polymarket,,+539,,0.49777,,,2.18078,1
+2026-12-24T10:34:41+00:00,opener,NFL,WAS @ MIN,WAS,points,under,10.5,polymarket,,+245,,0.45894,,,0.58333,1
+2026-12-24T10:34:41+00:00,window,NBA,DEN @ GSW,Nikola Jokić,tripleDouble,no,,espnbet,-250,-250,0.6925,0.7326,4.01,0.0,0.0257,0
+2026-12-24T10:34:41+00:00,window,NBA,PHI @ LAL,Tyrese Maxey,steals,over,1.5,fanduel,+178,+178,0.3577,0.3748,1.71,0.0,0.0418,0
+2026-12-24T10:34:41+00:00,window,NBA,PHI @ LAL,Tyrese Maxey,steals,over,1.5,hardrockbet,+175,+175,0.3577,0.3748,1.71,0.0,0.0306,0
+2026-12-24T10:35:56+00:00,opener,NBA,SAS @ NYK,Victor Wembanyama,blocks,under,2.5,fliff,,+110,,0.5,,,0.05,1
+2026-12-24T10:35:56+00:00,window,NBA,OKC @ MIN,Aday Mara,assists,over,2.5,fanduel,+158,+158,0.3538,0.4322,7.83,0.0,0.115,0
+2026-12-24T10:35:56+00:00,window,NBA,OKC @ MIN,Terrence Shannon Jr.,threePointersMade,over,1.5,fliff,+110,+110,0.4628,0.5,3.72,0.0,0.05,1
+2026-12-24T10:35:56+00:00,window,NFL,GB @ CHI,GB @ CHI,points,under,47.5,kalshi,-103,-103,0.4855,0.5191,3.36,0.0,0.0231,1
+2026-12-24T10:35:56+00:00,window,NBA,SAS @ NYK,Karl-Anthony Towns,assists,over,3.5,ballybet,+100,+100,0.5,0.5205,2.05,0.0,0.041,0
+2026-12-24T10:38:26+00:00,opener,NFL,HOU @ PHI,DeVonta Smith,touchdowns,over,1.5,polymarket,,+1848,,0.28308,,,4.51442,1
+2026-12-24T10:38:26+00:00,opener,NFL,HOU @ PHI,Tank Dell,touchdowns,over,1.5,polymarket,,+2347,,0.20319,,,3.97203,1
+2026-12-24T10:38:26+00:00,opener,NFL,LA @ SEA,LA,points,under,10.5,polymarket,,+271,,0.52107,,,0.93316,1
+2026-12-24T10:38:26+00:00,opener,NFL,LA @ SEA,SEA,points,under,10.5,polymarket,,+585,,0.57598,,,2.94543,1
+2026-12-24T10:38:26+00:00,opener,NFL,WAS @ MIN,WAS,points,under,10.5,polymarket,,+245,,0.45894,,,0.58333,1
+2026-12-24T10:38:26+00:00,opener,NFL,LAC @ MIA,MIA,points,under,10.5,polymarket,,+245,,0.50445,,,0.74036,1
+2026-12-24T10:38:26+00:00,window,NBA,PHI @ LAL,Tyrese Maxey,steals,over,1.5,fanduel,+178,+178,0.326,0.3748,4.87,0.0,0.0418,0
+2026-12-24T10:38:26+00:00,window,NBA,PHI @ LAL,Tyrese Maxey,steals,over,1.5,hardrockbet,+175,+175,0.326,0.3748,4.87,0.0,0.0306,0
+2026-12-24T10:39:41+00:00,opener,NFL,GB @ CHI,Kyle Monangai,touchdowns,over,1.5,polymarket,,+857,,0.38135,,,2.64947,1
+2026-12-24T10:39:41+00:00,opener,NFL,GB @ CHI,Rome Odunze,touchdowns,over,1.5,polymarket,,+770,,0.40641,,,2.53575,1
+2026-12-24T10:39:41+00:00,window,NFL,HOU @ PHI,Tanner McKee,passing_yards,under,173.5,draftkings,-113,-111,0.5059,0.5467,4.08,-0.45,0.0392,0
+2026-12-24T10:40:56+00:00,opener,NFL,HOU @ PHI,Jawhar Jordan,touchdowns,over,1.5,polymarket,,+2347,,0.22251,,,4.4449,1
+2026-12-24T10:40:56+00:00,opener,NFL,HOU @ PHI,Makai Lemon,touchdowns,over,1.5,polymarket,,+3189,,0.14598,,,3.80134,1
+2026-12-24T10:40:56+00:00,opener,NFL,GB @ CHI,Kalif Raymond,receiving_yards,over,29.5,polymarket,,+131,,0.5,,,0.155,1
+2026-12-24T10:40:56+00:00,opener,NFL,GB @ CHI,Jonnu Smith,receiving_receptions,over,2.5,polymarket,,+177,,0.54188,,,0.50102,1
+2026-12-24T10:40:56+00:00,opener,NFL,CAR @ PIT,PIT,points,under,10.5,polymarket,,+319,,0.52545,,,1.20165,1
+2026-12-24T10:40:56+00:00,window,NBA,PHI @ LAL,Tyrese Maxey,steals,over,1.5,fanduel,+178,+178,0.3502,0.3748,2.45,0.0,0.0418,0
+2026-12-24T10:40:56+00:00,window,NBA,PHI @ LAL,Tyrese Maxey,steals,over,1.5,hardrockbet,+175,+175,0.3502,0.3748,2.45,0.0,0.0306,0
