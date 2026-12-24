@@ -2,9 +2,14 @@ name: Scan and publish
 
 on:
   schedule:
-    # every 2 hours. GitHub uses UTC; this is fine for a rolling board.
+    # BACKSTOP ONLY. GitHub does not honour this: measured over three days in
+    # December 2026 it delivered 3.7 runs a day against the 12 asked for, with
+    # gaps up to 11 hours. Scheduled workflows are queued at low priority on
+    # free runners. The real trigger is an external scheduler calling
+    # workflow_dispatch every 20 minutes -- see schedule/README.md. This line
+    # stays so the board still ticks over if that scheduler stops.
     - cron: '17 */2 * * *'
-  workflow_dispatch:        # lets you run it by hand from the Actions tab
+  workflow_dispatch:        # the real trigger, and the Actions-tab button
 
 permissions:
   contents: write           # needed to commit the generated page
