@@ -219,16 +219,19 @@ def positions(league):
     return out
 
 
-def position_defense(league, stat, since=None, min_games=3, group=True):
-    ck = (str(LOGS), league.upper(), "posdef", stat, since, min_games, group)
+def position_defense(league, stat, since=None, before=None, min_games=3,
+                     group=True):
+    ck = (str(LOGS), league.upper(), "posdef", stat, since, before,
+          min_games, group)
     if ck in _CACHE:
         return _CACHE[ck]
-    out = _position_defense(league, stat, since, min_games, group)
+    out = _position_defense(league, stat, since, before, min_games, group)
     _CACHE[ck] = out
     return out
 
 
-def _position_defense(league, stat, since=None, min_games=3, group=True):
+def _position_defense(league, stat, since=None, before=None, min_games=3,
+                      group=True):
     """What each defence concedes to each position, per game, with a rank.
 
     Step one of the research path: find the position group a defence cannot
@@ -239,6 +242,12 @@ def _position_defense(league, stat, since=None, min_games=3, group=True):
     rows = load_rows(league)
     if since:
         rows = [r for r in rows if r.get("date", "") >= since]
+    if before:
+        # Everything this defence had conceded BEFORE the given day. Without
+        # this the table is built from games that had not been played when
+        # the bet went in, and a backtest reads its own answer.
+        cut = str(before)[:10]
+        rows = [r for r in rows if r.get("date", "")[:10] < cut]
     tot = defaultdict(float)
     games = defaultdict(set)
     for r in rows:

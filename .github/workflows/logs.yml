@@ -75,6 +75,16 @@ jobs:
           python3 nflrz.py build --seasons 2025,2026 \
             || echo "::warning title=red zone::nflverse build failed"
 
+      # Snap share, per-defender coverage and the injury report. Same free
+      # lane as the red zone build above -- nflverse on GitHub releases, no
+      # key. Snap share is the input the projection was missing: a role
+      # changes a fortnight before an average notices.
+      - name: NFL snaps, coverage and injuries
+        if: inputs.league == '' || inputs.league == 'NFL'
+        run: |
+          python3 nflpub.py build --seasons 2025,2026 \
+            || echo "::warning title=nflpub::nflverse public feeds failed"
+
       - name: What we hold now
         if: always()
         run: |
