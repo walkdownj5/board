@@ -11628,3 +11628,59 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-24T16:25:02+00:00,window,NFL,LAC @ MIA,Malik Willis,passing_attempts,over,28.5,novig,+120,+120,0.4956,0.4803,-1.53,0.0,0.0567,1
 2026-12-24T16:25:02+00:00,window,NFL,HOU @ PHI,C.J. Stroud,passing_touchdowns,under,1.5,novig,-138,-138,0.5822,0.5974,1.52,0.0,0.0303,1
 2026-12-24T16:25:02+00:00,window,NFL,HOU @ PHI,DeVonta Smith,touchdowns,over,0.5,novig,+285,+277,0.2831,0.2982,1.51,0.55,0.1241,1
+2026-12-24T21:29:12+00:00,window,NFL,GB @ CHI,Rome Odunze,receiving_receptions,under,4.5,bet365,-152,-152,0.4285,0.6222,19.37,0.0,0.0315,0
+2026-12-24T21:29:12+00:00,window,NFL,TB @ ATL,Tez Johnson,receiving_longestReception,under,9.5,fliff,-120,-120,0.5,0.6094,10.94,0.0,0.1171,1
+2026-12-24T21:29:12+00:00,window,NFL,TB @ ATL,Tez Johnson,receiving_longestReception,under,9.5,hardrockbet,-115,-115,0.5,0.6094,10.94,0.0,0.1392,0
+2026-12-24T21:29:12+00:00,window,NBA,PHI @ LAL,Luka Dončić,rebounds,over,7.5,betparx,+114,+114,0.4297,0.5241,9.44,0.0,0.1215,0
+2026-12-24T21:29:12+00:00,window,NBA,PHI @ LAL,Luka Dončić,rebounds,over,7.5,betrivers,+114,+114,0.4297,0.5241,9.44,0.0,0.1215,0
+2026-12-24T21:29:12+00:00,window,NBA,PHI @ LAL,Luka Dončić,rebounds,over,7.5,sugarhouse,+114,+114,0.4297,0.5241,9.44,0.0,0.1215,0
+2026-12-24T21:29:12+00:00,window,NBA,OKC @ MIN,Bennett Stirtz,points+rebounds+assists,under,13.5,fanduel,-104,-104,0.4783,0.5703,9.2,0.0,0.1188,0
+2026-12-24T21:29:12+00:00,window,NFL,LA @ SEA,SEA,points,under,22.5,betonline,-125,-125,0.5108,0.589,7.82,0.0,0.0602,0
+2026-12-24T21:29:12+00:00,window,NBA,PHI @ LAL,LeBron James,points+rebounds+assists,over,33.5,betparx,-103,-103,0.4692,0.5391,6.99,0.0,0.0626,0
+2026-12-24T21:29:12+00:00,window,NBA,PHI @ LAL,LeBron James,points+rebounds+assists,over,33.5,betrivers,-103,-103,0.4692,0.5391,6.99,0.0,0.0626,0
+2026-12-24T21:29:12+00:00,window,NBA,PHI @ LAL,LeBron James,points+rebounds+assists,over,33.5,sugarhouse,-103,-103,0.4692,0.5391,6.99,0.0,0.0626,0
+2026-12-24T21:29:12+00:00,window,NFL,WAS @ MIN,Jordan Mason,rushing_yards,over,46.5,draftkings,-113,-114,0.5,0.5635,6.35,0.22,0.0577,0
+2026-12-24T21:29:12+00:00,window,NFL,WAS @ MIN,Jordan Mason,rushing_yards,over,46.5,bovada,-115,-115,0.5,0.5635,6.35,0.0,0.0534,0
+2026-12-24T21:29:12+00:00,window,NFL,CLE @ BAL,Quinshon Judkins,rushing_yards,under,40.5,fanduel,-114,-114,0.5,0.5625,6.25,0.0,0.0559,0
+2026-12-24T21:29:12+00:00,window,NFL,WAS @ MIN,Jayden Daniels,passing_yards,under,184.5,espnbet,-110,-110,0.5,0.5585,5.85,0.0,0.0663,0
+2026-12-24T21:29:12+00:00,window,NFL,LA @ SEA,Max Klare,receiving_receptions,no,,hardrockbet,+190,+195,0.328,0.3852,5.71,-0.58,0.1362,0
+2026-12-24T21:29:12+00:00,window,NFL,GB @ CHI,Sam Roush,receiving_receptions,under,0.5,fliff,+170,+170,0.3247,0.381,5.64,0.0,0.0288,1
+2026-12-24T21:29:12+00:00,window,NFL,GB @ CHI,Sam Roush,receiving_receptions,under,0.5,hardrockbet,+175,+175,0.326,0.381,5.5,0.0,0.0479,0
+2026-12-24T21:29:12+00:00,window,NBA,DEN @ GSW,Rui Hachimura,points+rebounds,under,18.5,fanduel,-104,-106,0.4783,0.5328,5.45,0.48,0.0354,0
+2026-12-24T21:29:12+00:00,window,NFL,BUF @ DEN,RJ Harvey,touchdowns,no,,novig,-237,-239,0.6719,0.7193,4.74,0.18,0.0203,1
+2026-12-24T21:29:12+00:00,window,NBA,DEN @ GSW,De'Anthony Melton,rebounds+assists,under,5.5,fanduel,+116,+114,0.4567,0.5023,4.56,0.43,0.075,0
+2026-12-24T21:29:12+00:00,window,NFL,CAR @ PIT,Jalen Coker,receiving_receptions,under,3.5,bet365,+120,+122,0.44,0.4847,4.48,-0.41,0.0761,0
+2026-12-24T21:29:12+00:00,window,NBA,SAS @ NYK,Dylan Harper,points,over,4.5,hardrockbet,+105,+105,0.4552,0.5,4.48,0.0,0.025,0
+2026-12-24T21:29:12+00:00,window,NFL,BUF @ DEN,Khalil Shakir,receiving_yards,under,53.5,draftkings,-111,-110,0.5,0.5428,4.28,-0.23,0.0362,0
+2026-12-24T21:29:12+00:00,window,NFL,BUF @ DEN,Khalil Shakir,receiving_yards,under,49.5,kalshi,+101,+101,0.5,0.5428,4.28,0.0,0.091,1
+2026-12-24T21:29:12+00:00,window,NFL,HOU @ PHI,Tank Dell,touchdowns,over,0.5,novig,+471,+456,0.228,0.1858,-4.22,0.47,0.0331,1
+2026-12-24T21:29:12+00:00,window,NFL,BUF @ DEN,Keon Coleman,receiving_yards,over,19.5,espnbet,-105,-105,0.5,0.54,4.0,0.0,0.0543,0
+2026-12-24T21:29:12+00:00,window,NBA,OKC @ MIN,Jaden McDaniels,steals,under,1.5,fliff,-125,-125,0.5329,0.572,3.9,0.0,0.0295,1
+2026-12-24T21:29:12+00:00,window,NFL,GB @ CHI,Colston Loveland,receiving_receptions,under,3.5,betparx,-122,-122,0.5326,0.5714,3.88,0.0,0.0397,0
+2026-12-24T21:29:12+00:00,window,NFL,GB @ CHI,Colston Loveland,receiving_receptions,under,3.5,betrivers,-122,-122,0.5326,0.5714,3.88,0.0,0.0397,0
+2026-12-24T21:29:12+00:00,window,NFL,GB @ CHI,Colston Loveland,receiving_receptions,under,3.5,sugarhouse,-122,-122,0.5326,0.5714,3.88,0.0,0.0397,0
+2026-12-24T21:29:12+00:00,window,NFL,HOU @ PHI,Woody Marks,rushing_attempts,over,11.5,bet365,+100,+100,0.4793,0.5178,3.85,0.0,0.0357,0
+2026-12-24T21:29:12+00:00,window,NFL,HOU @ PHI,Tanner McKee,rushing_yards,under,6.5,betmgm,+100,+100,0.5,0.5384,3.84,0.0,0.0768,0
+2026-12-24T21:29:12+00:00,window,NFL,WAS @ MIN,Jordan Mason,receiving_yards,over,1.5,novig,+111,+110,0.4492,0.4869,3.77,0.23,0.0225,1
+2026-12-24T21:29:12+00:00,window,NFL,BUF @ DEN,James Cook,rushing_yards,over,92.5,draftkings,-112,-110,0.5,0.536,3.6,-0.45,0.0232,0
+2026-12-24T21:29:12+00:00,window,NFL,WAS @ MIN,Kirk Cousins,passing_yards,over,249.5,kalshi,-103,-103,0.5,0.5343,3.43,0.0,0.0531,1
+2026-12-24T21:29:12+00:00,window,NFL,HOU @ PHI,Elijah Moore,receiving_yards,over,9.5,kalshi,+114,+114,0.4979,0.5289,3.1,0.0,0.1319,1
+2026-12-24T21:29:12+00:00,window,NBA,DEN @ GSW,De'Anthony Melton,rebounds,under,2.5,fanduel,+132,+132,0.4224,0.4524,3.0,0.0,0.0496,0
+2026-12-24T21:29:12+00:00,window,NFL,WAS @ MIN,Jayden Daniels,passing_attempts,under,30.5,bet365,-105,-105,0.5217,0.5493,2.76,0.0,0.0725,0
+2026-12-24T21:29:12+00:00,window,NFL,HOU @ PHI,Marvin Harrison Jr.,touchdowns,over,0.5,novig,+400,+400,0.2337,0.2062,-2.75,0.0,0.0309,1
+2026-12-24T21:29:12+00:00,window,NFL,LA @ SEA,Matthew Stafford,passing_attempts,under,32.5,betparx,-121,-122,0.5925,0.5653,-2.72,0.2,0.0286,0
+2026-12-24T21:29:12+00:00,window,NFL,LA @ SEA,Matthew Stafford,passing_attempts,under,32.5,betrivers,-122,-124,0.5925,0.5653,-2.72,0.4,0.0211,0
+2026-12-24T21:29:12+00:00,window,NFL,LA @ SEA,Matthew Stafford,passing_attempts,under,32.5,sugarhouse,-121,-122,0.5925,0.5653,-2.72,0.2,0.0286,0
+2026-12-24T21:29:12+00:00,window,NFL,LA @ SEA,Blake Corum,rushing_attempts,over,18.5,betmgm,+110,+110,0.5,0.5239,2.39,0.0,0.1001,0
+2026-12-24T21:29:12+00:00,window,NFL,GB @ CHI,Jordan Love,passing_yards,over,274.5,kalshi,+105,+105,0.4979,0.5218,2.38,0.0,0.0696,1
+2026-12-24T21:29:12+00:00,window,NFL,TB @ ATL,ATL,points,home,2.5,1xbet,+101,+101,0.527,0.5092,-1.78,0.0,0.0234,0
+2026-12-24T21:29:12+00:00,window,NFL,TB @ ATL,ATL,points,home,2.5,sportsbet,+102,+102,0.527,0.5092,-1.78,0.0,0.0285,0
+2026-12-24T21:29:12+00:00,window,NFL,TB @ ATL,ATL,points,home,2.5,betparx,+102,+102,0.527,0.5092,-1.78,0.0,0.0285,0
+2026-12-24T21:29:12+00:00,window,NFL,TB @ ATL,ATL,points,home,2.5,ballybet,+102,+102,0.527,0.5092,-1.78,0.0,0.0285,0
+2026-12-24T21:29:12+00:00,window,NFL,TB @ ATL,ATL,points,home,2.5,tabtouch,+102,+102,0.527,0.5092,-1.78,0.0,0.0285,0
+2026-12-24T21:29:12+00:00,window,NFL,TB @ ATL,ATL,points,home,2.5,unibet,+102,+102,0.527,0.5092,-1.78,0.0,0.0285,0
+2026-12-24T21:29:12+00:00,window,NFL,TB @ ATL,ATL,points,home,2.5,sugarhouse,+102,+102,0.527,0.5092,-1.78,0.0,0.0285,0
+2026-12-24T21:29:12+00:00,window,NFL,TB @ ATL,ATL,points,home,2.5,bet365,+103,+101,0.527,0.5092,-1.78,0.49,0.0234,0
+2026-12-24T21:29:12+00:00,window,NBA,OKC @ MIN,Shai Gilgeous-Alexander,points,over,34.5,bet365,+135,+135,0.4939,0.4768,-1.72,0.0,0.1204,0
+2026-12-24T21:29:12+00:00,window,NBA,MIA @ BOS,Davion Mitchell,assists,under,7.5,novig,+115,+115,0.4957,0.4795,-1.62,0.0,0.0309,1
+2026-12-24T21:29:12+00:00,window,NBA,MIA @ BOS,Payton Pritchard,points+rebounds,over,18.5,novig,+104,+106,0.4805,0.4957,1.52,-0.48,0.0212,1
