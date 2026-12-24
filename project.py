@@ -286,17 +286,28 @@ def _stats():
     return stats
 
 
-def project_any(league, player_id, stat, opp, last=10, half_life=8.0):
+def project_any(league, player_id, stat, opp, last=10, half_life=8.0,
+                before=None):
     """The same question for any league the box scores cover.
 
     Baseline from the player's own recent games, scaled by what this
     defence concedes in that stat to his position against what the league
     concedes. No zone detail outside the NFL -- there is no free
     play-by-play for the others -- but the shape of the read is the same:
-    is the number soft for THIS matchup, or is it his average."""
+    is the number soft for THIS matchup, or is it his average.
+
+    before: a date (YYYY-MM-DD, or any string starting with one). Only games
+    played strictly before that day are used, for the player and for the
+    defence alike. Live, there is nothing later to exclude and it can be left
+    off. In a backtest it is the whole point -- without it this function
+    reads the game it is being asked to predict, and every result it
+    produces is worthless."""
     S = _stats()
     league = league.upper()
     rows = [r for r in S.load_rows(league) if r.get("player_id") == player_id]
+    if before:
+        cut = str(before)[:10]
+        rows = [r for r in rows if r.get("date", "")[:10] < cut]
     rows.sort(key=lambda r: r.get("date", ""))
     vals = []
     for r in rows:
@@ -323,7 +334,7 @@ def project_any(league, player_id, stat, opp, last=10, half_life=8.0):
     pos = S.bucket(S.positions(league).get(player_id, ""), league)
     if not pos:
         return None
-    table = S.position_defense(league, stat)
+    table = S.position_defense(league, stat, before=before)
     cell = table.get((opp, pos))
     if not cell:
         return None
