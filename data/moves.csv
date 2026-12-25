@@ -11684,3 +11684,44 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-24T21:29:12+00:00,window,NBA,OKC @ MIN,Shai Gilgeous-Alexander,points,over,34.5,bet365,+135,+135,0.4939,0.4768,-1.72,0.0,0.1204,0
 2026-12-24T21:29:12+00:00,window,NBA,MIA @ BOS,Davion Mitchell,assists,under,7.5,novig,+115,+115,0.4957,0.4795,-1.62,0.0,0.0309,1
 2026-12-24T21:29:12+00:00,window,NBA,MIA @ BOS,Payton Pritchard,points+rebounds,over,18.5,novig,+104,+106,0.4805,0.4957,1.52,-0.48,0.0212,1
+2026-12-25T01:45:42+00:00,window,NFL,BUF @ DEN,BUF,points,over,28.5,caesars,-106,-106,0.4799,0.589,10.9,0.0,0.1446,0
+2026-12-25T01:45:42+00:00,window,NFL,GB @ CHI,Kyle Monangai,rushing_attempts,over,11.5,betmgm,+110,+110,0.4555,0.538,8.25,0.0,0.1298,0
+2026-12-25T01:45:42+00:00,window,NBA,SAS @ NYK,Karl-Anthony Towns,points+rebounds,under,32.5,betparx,-117,-117,0.5217,0.6042,8.25,0.0,0.1205,0
+2026-12-25T01:45:42+00:00,window,NBA,SAS @ NYK,Karl-Anthony Towns,points+rebounds,under,32.5,betrivers,-117,-117,0.5217,0.6042,8.25,0.0,0.1205,0
+2026-12-25T01:45:42+00:00,window,NFL,LA @ SEA,Byron Young,defense_sacks,over,0.5,betonline,+200,+200,0.2863,0.3667,8.04,0.0,0.1,0
+2026-12-25T01:45:42+00:00,window,NFL,LA @ SEA,Byron Young,defense_sacks,over,0.5,bovada,+200,+200,0.2863,0.3667,8.04,0.0,0.1,0
+2026-12-25T01:45:42+00:00,window,NFL,LA @ SEA,Byron Young,defense_sacks,yes,,betonline,+200,+200,0.2863,0.3667,8.04,0.0,0.1,0
+2026-12-25T01:45:42+00:00,window,NFL,LA @ SEA,Byron Young,defense_sacks,yes,,bovada,+200,+200,0.2863,0.3667,8.04,0.0,0.1,0
+2026-12-25T01:45:42+00:00,window,NBA,DEN @ GSW,Cameron Johnson,points+assists,under,13.5,fanduel,-104,-102,0.4755,0.5513,7.58,-0.49,0.0917,0
+2026-12-25T01:45:42+00:00,window,NBA,MIA @ BOS,Bam Adebayo,points,over,19.5,bet365,+122,+122,0.5241,0.4768,-4.73,0.0,0.0584,0
+2026-12-25T01:45:42+00:00,window,NFL,GB @ CHI,Brenton Cox Jr.,defense_sacks,over,0.5,betonline,+485,+485,0.1391,0.1851,4.6,0.0,0.0826,0
+2026-12-25T01:45:42+00:00,window,NFL,GB @ CHI,Brenton Cox Jr.,defense_sacks,over,0.5,bovada,+485,+485,0.1391,0.1851,4.6,0.0,0.0826,0
+2026-12-25T01:45:42+00:00,window,NFL,GB @ CHI,Brenton Cox Jr.,defense_sacks,yes,,betonline,+485,+485,0.1391,0.1851,4.6,0.0,0.0826,0
+2026-12-25T01:45:42+00:00,window,NFL,GB @ CHI,Brenton Cox Jr.,defense_sacks,yes,,bovada,+485,+485,0.1391,0.1851,4.6,0.0,0.0826,0
+2026-12-25T01:45:42+00:00,window,NBA,MIA @ BOS,Neemias Queta,points+rebounds,under,18.5,betmgm,-111,-111,0.5,0.5381,3.81,0.0,0.0229,0
+2026-12-25T01:45:42+00:00,window,NFL,GB @ CHI,Chris Brooks,receiving_yards,over,12.5,draftkings,-106,-107,0.4978,0.5351,3.73,0.23,0.0353,0
+2026-12-25T01:45:42+00:00,window,NBA,SAS @ NYK,Jalen Brunson,steals,under,0.5,draftkings,+139,+141,0.3899,0.4252,3.52,-0.35,0.0247,0
+2026-12-25T01:45:42+00:00,window,NBA,SAS @ NYK,Tobias Harris,rebounds,over,4.5,novig,+122,+120,0.4326,0.4665,3.39,0.41,0.0262,1
+2026-12-25T01:45:42+00:00,window,NFL,LAC @ MIA,Justin Herbert,passing_completions,under,20.5,bet365,+105,+105,0.4674,0.5,3.26,0.0,0.025,0
+2026-12-25T01:45:42+00:00,window,NBA,MIA @ BOS,Derrick White,points,over,2.5,bet365,-116,-116,0.5217,0.5536,3.19,0.0,0.0308,0
+2026-12-25T01:45:42+00:00,window,NFL,GB @ CHI,Grady Jarrett,defense_sacks,under,0.5,betonline,-256,-256,0.7285,0.7601,3.16,0.0,0.0571,0
+2026-12-25T01:45:42+00:00,window,NFL,GB @ CHI,Grady Jarrett,defense_sacks,under,0.5,bovada,-256,-256,0.7285,0.7601,3.16,0.0,0.0571,0
+2026-12-25T01:45:42+00:00,window,NFL,GB @ CHI,Grady Jarrett,defense_sacks,no,,betonline,-256,-256,0.7285,0.7601,3.16,0.0,0.0571,0
+2026-12-25T01:45:42+00:00,window,NFL,GB @ CHI,Grady Jarrett,defense_sacks,no,,bovada,-256,-256,0.7285,0.7601,3.16,0.0,0.0571,0
+2026-12-25T01:45:42+00:00,window,NFL,BUF @ DEN,Josh Allen,rushing_yards,over,44.5,espnbet,-105,-105,0.5022,0.5319,2.96,0.0,0.0384,0
+2026-12-25T01:45:42+00:00,window,NBA,DEN @ GSW,Jamal Murray,doubleDouble,yes,,betmgm,+475,+475,0.1619,0.1913,2.94,0.0,0.1,0
+2026-12-25T01:45:42+00:00,window,NFL,CLE @ BAL,Jacoby Brissett,passing_yards,under,228.5,fanduel,-114,-114,0.5178,0.5463,2.85,0.0,0.0255,0
+2026-12-25T01:45:42+00:00,window,NFL,CLE @ BAL,Harold Fannin Jr.,receiving_receptions,over,4.5,betparx,-120,-120,0.5448,0.5714,2.65,0.0,0.0475,0
+2026-12-25T01:45:42+00:00,window,NFL,CLE @ BAL,Harold Fannin Jr.,receiving_receptions,over,4.5,betrivers,-120,-120,0.5448,0.5714,2.65,0.0,0.0475,0
+2026-12-25T01:45:42+00:00,window,NFL,CLE @ BAL,Harold Fannin Jr.,receiving_receptions,over,4.5,sugarhouse,-120,-120,0.5448,0.5714,2.65,0.0,0.0475,0
+2026-12-25T01:45:42+00:00,window,NFL,GB @ CHI,Josh Jacobs,receiving_receptions,over,3.5,novig,+152,+155,0.3829,0.4066,2.37,-0.47,0.0367,1
+2026-12-25T01:45:42+00:00,window,NFL,GB @ CHI,Josh Jacobs,receiving_receptions,over,3.5,prophetexchange,+156,+156,0.3829,0.4066,2.37,0.0,0.0408,1
+2026-12-25T01:45:42+00:00,window,NFL,CLE @ BAL,Harold Fannin Jr.,receiving_receptions,under,4.5,novig,+135,+133,0.4628,0.44,-2.28,0.37,0.0252,1
+2026-12-25T01:45:42+00:00,window,NFL,CLE @ BAL,Harold Fannin Jr.,receiving_receptions,over,4.5,ballybet,-124,-124,0.5448,0.5674,2.26,0.0,0.0251,0
+2026-12-25T01:45:42+00:00,window,NFL,LAC @ MIA,Malik Willis,passing_touchdowns,under,0.5,betmgm,+200,+200,0.3223,0.3426,2.02,0.0,0.0277,0
+2026-12-25T01:45:42+00:00,window,NBA,OKC @ MIN,OKC,points,away,4.5,novig,+111,+113,0.4875,0.5069,1.94,-0.45,0.0796,1
+2026-12-25T01:45:42+00:00,window,NFL,BUF @ DEN,Adam Trautman,receiving_receptions,no,,hardrockbet,+190,+195,0.3322,0.3508,1.86,-0.58,0.0348,0
+2026-12-25T01:45:42+00:00,window,NFL,CIN @ IND,Tee Higgins,receiving_receptions,over,5.5,fanatics,+140,+140,0.415,0.4336,1.86,0.0,0.0407,0
+2026-12-25T01:45:42+00:00,window,NFL,LA @ SEA,Sam Darnold,passing_touchdowns,no,,kalshi,+313,+313,0.2798,0.2615,-1.83,0.0,0.0801,1
+2026-12-25T01:45:42+00:00,window,NFL,LA @ SEA,Sam Darnold,passing_touchdowns,no,,hardrockbet,+325,+325,0.2798,0.2615,-1.83,0.0,0.1115,0
+2026-12-25T01:45:42+00:00,window,NBA,SAS @ NYK,Jalen Brunson,steals,no,,draftkings,+139,+141,0.4099,0.4252,1.53,-0.35,0.0247,0
