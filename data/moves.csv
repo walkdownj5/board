@@ -13373,3 +13373,439 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-26T08:33:57+00:00,window,NFL,CAR @ PIT,John Metchie III,touchdowns,yes,,betrivers,+750,+750,0.1458,0.1305,-1.53,0.0,0.1092,0
 2026-12-26T08:33:57+00:00,window,NFL,CAR @ PIT,John Metchie III,touchdowns,yes,,ballybet,+750,+750,0.1458,0.1305,-1.53,0.0,0.1092,0
 2026-12-26T08:33:57+00:00,window,NFL,CAR @ PIT,John Metchie III,touchdowns,yes,,betparx,+750,+750,0.1458,0.1305,-1.53,0.0,0.1092,0
+2026-12-26T09:27:31+00:00,window,NFL,TEN @ LV,Tre Tucker,receiving_yards,over,35.5,hardrockbet,-115,-115,0.5,0.5659,6.59,0.0,0.058,0
+2026-12-26T09:27:31+00:00,window,NFL,CIN @ IND,Samaje Perine,rushing_attempts,over,7.5,fanatics,+105,+105,0.4359,0.5,6.41,0.0,0.025,0
+2026-12-26T09:27:31+00:00,window,NBA,POR @ WAS,Alexandre Sarr,threePointersMade,over,1.5,bet365,+190,+190,0.3106,0.3521,4.15,0.0,0.0212,0
+2026-12-26T09:27:31+00:00,window,NBA,NOP @ BKN,Zion Williamson,assists,under,2.5,novig,+120,+120,0.4286,0.4687,4.01,0.0,0.0311,1
+2026-12-26T09:27:31+00:00,window,NFL,TEN @ LV,Ashton Jeanty,rushing_longestRush,under,13.5,fanduel,-114,-114,0.5217,0.5597,3.81,0.0,0.0507,0
+2026-12-26T09:27:31+00:00,window,NFL,TEN @ LV,Ashton Jeanty,rushing_longestRush,under,13.5,espnbet,+100,+100,0.5217,0.5597,3.81,0.0,0.1195,0
+2026-12-26T09:27:31+00:00,window,NFL,CLE @ BAL,Quinshon Judkins,rushing_yards,under,39.5,espnbet,+100,+100,0.5,0.5379,3.79,0.0,0.0758,0
+2026-12-26T09:27:31+00:00,window,NFL,CAR @ PIT,Darnell Washington,receiving_receptions,under,1.5,prophetexchange,-109,-109,0.5372,0.5674,3.02,0.0,0.088,1
+2026-12-26T09:27:31+00:00,window,NFL,CAR @ PIT,Darnell Washington,receiving_receptions,under,1.5,kalshi,-107,-107,0.5372,0.5674,3.02,0.0,0.0978,1
+2026-12-26T09:27:31+00:00,window,NBA,NOP @ BKN,Derik Queen,points+rebounds+assists,over,19.5,bet365,+120,+120,0.4894,0.5173,2.8,0.0,0.1381,0
+2026-12-26T09:27:31+00:00,window,NBA,NOP @ BKN,Zion Williamson,assists,under,2.5,fanduel,+116,+118,0.4419,0.4687,2.68,-0.42,0.0218,0
+2026-12-26T09:27:31+00:00,window,NBA,NOP @ BKN,Zion Williamson,assists,under,2.5,espnbet,+120,+120,0.4419,0.4687,2.68,0.0,0.0311,0
+2026-12-26T09:27:31+00:00,window,NBA,NOP @ BKN,Zion Williamson,assists,under,2.5,draftkings,+126,+126,0.4419,0.4687,2.68,0.0,0.0592,0
+2026-12-26T09:27:31+00:00,window,NBA,NOP @ BKN,Zion Williamson,assists,under,2.5,bovada,+125,+125,0.4419,0.4687,2.68,0.0,0.0546,0
+2026-12-26T09:27:31+00:00,window,NBA,NOP @ BKN,Julius Randle,rebounds,under,6.5,fanatics,+110,+110,0.4768,0.5,2.32,0.0,0.05,0
+2026-12-26T09:27:31+00:00,window,NBA,NOP @ BKN,Julius Randle,rebounds,under,6.5,fanduel,+118,+116,0.4768,0.5,2.32,0.42,0.08,0
+2026-12-26T09:27:31+00:00,window,NBA,PHX @ DAL,Devin Booker,points+assists,under,35.5,fanduel,-125,-125,0.6001,0.5801,-2.0,0.0,0.0441,0
+2026-12-26T09:27:31+00:00,window,NBA,PHX @ DAL,Devin Booker,points+assists,under,35.5,bovada,-125,-125,0.6001,0.5801,-2.0,0.0,0.0441,0
+2026-12-26T09:27:31+00:00,window,NBA,DET @ CHI,DET @ CHI,points,under,225.5,matchbook,-103,-101,0.4977,0.5158,1.81,-0.49,0.0266,0
+2026-12-26T09:28:45+00:00,opener,NFL,LAC @ MIA,Greg Dulcich,receiving_yards,over,49.5,polymarket,,+257,,0.5,,,0.785,1
+2026-12-26T09:28:45+00:00,opener,NFL,TB @ ATL,Josh Williams,rushing_yards,over,19.5,polymarket,,+193,,0.4542,,,0.33081,1
+2026-12-26T09:28:45+00:00,opener,NFL,NE @ NYJ,Geno Smith,passing_yards,over,224.5,polymarket,,+116,,0.5,,,0.08,1
+2026-12-26T09:28:45+00:00,opener,NFL,TEN @ LV,Ashton Jeanty,rushing_yards,over,59.5,polymarket,,+185,,0.5,,,0.425,1
+2026-12-26T09:28:45+00:00,opener,NFL,TEN @ LV,Ashton Jeanty,receiving_yards,over,59.5,polymarket,,+271,,0.54112,,,1.00757,1
+2026-12-26T09:28:45+00:00,opener,NBA,POR @ WAS,Alexandre Sarr,blocks,over,1.5,fliff,,+125,,0.5,,,0.125,1
+2026-12-26T09:28:45+00:00,opener,NBA,POR @ WAS,AJ Dybantsa,steals,over,1.5,fliff,,+145,,0.5,,,0.225,1
+2026-12-26T09:28:45+00:00,window,NBA,NOP @ BKN,Derik Queen,rebounds,under,6.5,fanduel,+116,+116,0.4671,0.4953,2.83,0.0,0.0699,0
+2026-12-26T09:28:45+00:00,window,NBA,NOP @ BKN,Derik Queen,rebounds,under,6.5,draftkings,+109,+109,0.4671,0.4953,2.83,0.0,0.0352,0
+2026-12-26T09:28:45+00:00,window,NBA,NOP @ BKN,Derik Queen,rebounds,under,6.5,bovada,+110,+110,0.4671,0.4953,2.83,0.0,0.0402,0
+2026-12-26T09:28:45+00:00,window,NBA,TOR @ ORL,Immanuel Quickley,assists,under,5.5,prophetexchange,+114,+114,0.5,0.4828,-1.72,0.0,0.0332,1
+2026-12-26T09:28:45+00:00,window,NBA,TOR @ ORL,Immanuel Quickley,assists,under,5.5,fanduel,+116,+116,0.5,0.4828,-1.72,0.0,0.0429,0
+2026-12-26T09:30:00+00:00,opener,NFL,WAS @ MIN,Justin Jefferson,receiving_yards,over,89.5,polymarket,,+116,,0.5,,,0.08,1
+2026-12-26T09:30:00+00:00,opener,NFL,CAR @ PIT,PIT,points,home,2.5,leovegas,,-102,,0.51832,,,0.02648,0
+2026-12-26T09:30:00+00:00,opener,NFL,CAR @ PIT,DK Metcalf,receiving_yards,over,59.5,polymarket,,+162,,0.5,,,0.31,1
+2026-12-26T09:30:00+00:00,opener,NFL,TB @ ATL,Chris Godwin,receiving_receptions,over,2.5,polymarket,,+222,,0.52527,,,0.69137,1
+2026-12-26T09:30:00+00:00,opener,NFL,NE @ NYJ,Romeo Doubs,receiving_yards,over,29.5,polymarket,,+112,,0.5,,,0.06,1
+2026-12-26T09:30:00+00:00,opener,NFL,TEN @ LV,LV,points,home,-3.5,leovegas,,-105,,0.53964,,,0.05359,0
+2026-12-26T09:30:00+00:00,opener,NFL,SF @ KC,KC,points,home,2.5,leovegas,,-105,,0.52379,,,0.02263,0
+2026-12-26T09:30:00+00:00,opener,NFL,SF @ KC,Xavier Worthy,receiving_receptions,over,2.5,polymarket,,+337,,0.39105,,,0.70887,1
+2026-12-26T09:30:00+00:00,opener,NBA,POR @ WAS,Alexandre Sarr,blocks+steals,over,2.5,bet365,,+150,,0.48232,,,0.20579,0
+2026-12-26T09:30:00+00:00,opener,NBA,POR @ WAS,Alexandre Sarr,blocks+steals,over,2.5,fanatics,,+145,,0.48232,,,0.18168,0
+2026-12-26T09:30:00+00:00,opener,NBA,MEM @ LAC,Jaylen Wells,points,over,9.5,fanduel,,+128,,0.47014,,,0.07193,0
+2026-12-26T09:30:00+00:00,opener,NBA,MEM @ LAC,Cam Spencer,threePointersMade,over,2.5,fanduel,,+114,,0.48132,,,0.03003,0
+2026-12-26T09:30:00+00:00,opener,NBA,MEM @ LAC,Jaylen Wells,threePointersMade,over,1.5,fanduel,,+132,,0.49451,,,0.14727,0
+2026-12-26T09:30:00+00:00,window,NBA,TOR @ ORL,Jalen Suggs,rebounds+assists,over,10.5,fanduel,+106,+106,0.4674,0.5,3.26,0.0,0.03,0
+2026-12-26T09:30:00+00:00,window,NBA,TOR @ ORL,Immanuel Quickley,assists,under,5.5,prophetexchange,+114,+114,0.4828,0.5,1.72,0.0,0.07,1
+2026-12-26T09:30:00+00:00,window,NBA,TOR @ ORL,Immanuel Quickley,assists,under,5.5,fanduel,+116,+116,0.4828,0.5,1.72,0.0,0.08,0
+2026-12-26T09:31:15+00:00,opener,NFL,CIN @ IND,Jonathan Taylor,rushing_yards,over,69.5,polymarket,,+149,,0.50211,,,0.25024,1
+2026-12-26T09:31:15+00:00,opener,NFL,SF @ KC,KC,points,home,2.5,betsson,,+100,,0.52379,,,0.04758,0
+2026-12-26T09:31:15+00:00,opener,NBA,POR @ WAS,POR,points,over,115.5,kalshi,,+105,,0.49777,,,0.02044,1
+2026-12-26T09:31:15+00:00,opener,NBA,POR @ WAS,AJ Dybantsa,steals,over,1.5,hardrockbet,,+150,,0.5,,,0.25,0
+2026-12-26T09:31:15+00:00,opener,NBA,POR @ WAS,Trae Young,steals,over,1.5,fanatics,,+175,,0.39974,,,0.0993,0
+2026-12-26T09:31:15+00:00,opener,NBA,POR @ WAS,Trae Young,steals,over,1.5,bet365,,+160,,0.39974,,,0.03934,0
+2026-12-26T09:31:15+00:00,opener,NBA,NOP @ BKN,Day'Ron Sharpe,steals,over,1.5,prophetexchange,,+178,,0.38518,,,0.0708,1
+2026-12-26T09:31:15+00:00,window,NBA,TOR @ ORL,Wendell Carter Jr.,threePointersMade,under,0.5,prophetexchange,+130,+130,0.4304,0.4522,2.18,0.0,0.0401,1
+2026-12-26T09:31:15+00:00,window,NBA,TOR @ ORL,Wendell Carter Jr.,threePointersMade,no,,prophetexchange,+130,+130,0.4304,0.4522,2.18,0.0,0.0401,1
+2026-12-26T09:32:30+00:00,opener,NFL,TB @ ATL,TB,points,away,-3.5,betsson,,+108,,0.51708,,,0.07553,0
+2026-12-26T09:32:30+00:00,opener,NFL,NE @ NYJ,Breece Hall,rushing_yards,over,59.5,polymarket,,+202,,0.5,,,0.51,1
+2026-12-26T09:32:30+00:00,opener,NBA,MEM @ LAC,Cedric Coward,points,over,19.5,novig,,+102,,0.51717,,,0.04468,1
+2026-12-26T09:32:30+00:00,opener,NBA,MEM @ LAC,Kris Murray,points+rebounds,over,9.5,bet365,,+140,,0.52168,,,0.25203,0
+2026-12-26T09:32:30+00:00,opener,NBA,MEM @ LAC,Kris Murray,points,under,5.5,fanatics,,-120,,0.61247,,,0.12287,0
+2026-12-26T09:32:30+00:00,opener,NBA,MEM @ LAC,Kris Murray,points,under,5.5,fanduel,,-114,,0.61247,,,0.14973,0
+2026-12-26T09:32:30+00:00,opener,NBA,MEM @ LAC,Kris Murray,points,under,5.5,espnbet,,-115,,0.61247,,,0.14506,0
+2026-12-26T09:32:30+00:00,window,NBA,MEM @ LAC,Cam Spencer,threePointersMade,over,2.5,prophetexchange,+120,+120,0.4797,0.4637,-1.6,0.0,0.0201,1
+2026-12-26T09:33:45+00:00,opener,NFL,LAC @ MIA,Caleb Douglas,receiving_yards,over,59.5,polymarket,,+162,,0.5,,,0.31,1
+2026-12-26T09:33:45+00:00,opener,NFL,TB @ ATL,Sean Tucker,rushing_yards,over,79.5,polymarket,,+107,,0.5,,,0.035,1
+2026-12-26T09:33:45+00:00,opener,NBA,POR @ WAS,Deni Avdija,steals,under,0.5,fliff,,+135,,0.43667,,,0.02616,1
+2026-12-26T09:33:45+00:00,opener,NBA,POR @ WAS,Deni Avdija,steals,no,,fliff,,+135,,0.43667,,,0.02616,1
+2026-12-26T09:33:45+00:00,window,NBA,POR @ WAS,Scoot Henderson,points+assists,under,15.5,fanduel,-125,-125,0.55,0.5776,2.76,0.0,0.0397,0
+2026-12-26T09:35:00+00:00,opener,NFL,LAC @ MIA,Caleb Douglas,receiving_receptions,over,4.5,polymarket,,+193,,0.47184,,,0.3825,1
+2026-12-26T09:35:00+00:00,opener,NFL,TB @ ATL,Cade Otton,receiving_yards,over,29.5,polymarket,,+112,,0.5,,,0.06,1
+2026-12-26T09:35:00+00:00,opener,NFL,NE @ NYJ,Omar Cooper Jr.,receiving_yards,over,29.5,polymarket,,+112,,0.5,,,0.06,1
+2026-12-26T09:35:00+00:00,opener,NFL,ARI @ NO,Travis Etienne Jr.,receiving_receptions,over,3.5,polymarket,,+257,,0.4542,,,0.6215,1
+2026-12-26T09:35:00+00:00,opener,NFL,TEN @ LV,Mike Washington,rushing_yards,over,49.5,polymarket,,+162,,0.5,,,0.31,1
+2026-12-26T09:35:00+00:00,opener,NFL,SF @ KC,Kenneth Walker III,receiving_yards,over,19.5,polymarket,,+112,,0.5,,,0.06,1
+2026-12-26T09:35:00+00:00,opener,NBA,IND @ UTA,Kelly Oubre Jr.,blocks,under,0.5,fliff,,+120,,0.47532,,,0.04571,1
+2026-12-26T09:35:00+00:00,opener,NBA,IND @ UTA,Kelly Oubre Jr.,blocks,under,0.5,hardrockbet,,+125,,0.47532,,,0.06948,0
+2026-12-26T09:35:00+00:00,opener,NBA,IND @ UTA,Kelly Oubre Jr.,blocks,no,,fliff,,+120,,0.47532,,,0.04571,1
+2026-12-26T09:35:00+00:00,opener,NBA,IND @ UTA,Kelly Oubre Jr.,blocks,no,,hardrockbet,,+125,,0.47532,,,0.06948,0
+2026-12-26T09:36:15+00:00,opener,NFL,WAS @ MIN,Jayden Daniels,passing_touchdowns,over,1.5,polymarket,,+245,,0.63184,,,1.17983,1
+2026-12-26T09:36:15+00:00,opener,NFL,NE @ NYJ,Breece Hall,receiving_receptions,over,3.5,polymarket,,+257,,0.44893,,,0.60266,1
+2026-12-26T09:36:15+00:00,opener,NFL,NE @ NYJ,Omar Cooper Jr.,receiving_receptions,over,3.5,polymarket,,+245,,0.43653,,,0.50603,1
+2026-12-26T09:36:15+00:00,opener,NFL,TEN @ LV,Tony Pollard,rushing_yards,over,99.5,polymarket,,+121,,0.52119,,,0.15182,1
+2026-12-26T09:36:15+00:00,opener,NFL,SF @ KC,Christian McCaffrey,rushing_yards,over,69.5,polymarket,,+155,,0.5,,,0.275,1
+2026-12-26T09:36:15+00:00,opener,NBA,POR @ WAS,Deni Avdija,steals,under,0.5,hardrockbet,,+140,,0.43667,,,0.048,0
+2026-12-26T09:36:15+00:00,opener,NBA,POR @ WAS,Deni Avdija,steals,no,,hardrockbet,,+140,,0.43667,,,0.048,0
+2026-12-26T09:36:15+00:00,opener,NBA,POR @ WAS,Kyshawn George,blocks+steals,over,2.5,bet365,,+155,,0.46259,,,0.17961,0
+2026-12-26T09:36:15+00:00,opener,NBA,POR @ WAS,Kyshawn George,blocks+steals,over,2.5,fanatics,,+155,,0.46259,,,0.17961,0
+2026-12-26T09:36:15+00:00,window,NBA,TOR @ ORL,Immanuel Quickley,assists,under,5.5,prophetexchange,+114,+114,0.4297,0.5,7.03,0.0,0.07,1
+2026-12-26T09:36:15+00:00,window,NBA,TOR @ ORL,Immanuel Quickley,assists,under,5.5,fanduel,+116,+116,0.4386,0.5,6.14,0.0,0.08,0
+2026-12-26T09:37:30+00:00,opener,NFL,TB @ ATL,Jalen McMillan,receiving_yards,over,39.5,polymarket,,+177,,0.5,,,0.385,1
+2026-12-26T09:37:30+00:00,opener,NBA,IND @ UTA,Keyonte George,threePointersMade,over,2.5,fanduel,,+128,,0.47791,,,0.08963,0
+2026-12-26T09:37:30+00:00,opener,NBA,MEM @ LAC,Cam Spencer,points+assists,over,24.5,fliff,,+105,,0.5,,,0.025,1
+2026-12-26T09:37:30+00:00,opener,NBA,MEM @ LAC,Cam Spencer,points+assists,over,24.5,caesars,,+106,,0.5,,,0.03,0
+2026-12-26T09:37:30+00:00,opener,NBA,MEM @ LAC,Cam Spencer,points+assists,over,24.5,hardrockbet,,+120,,0.5,,,0.1,0
+2026-12-26T09:37:30+00:00,window,NBA,TOR @ ORL,Jamal Shead,points+rebounds+assists,under,16.5,fanduel,-104,-104,0.5072,0.5319,2.47,0.0,0.0434,0
+2026-12-26T09:37:30+00:00,window,NBA,TOR @ ORL,Jamal Shead,points+rebounds+assists,under,16.5,espnbet,-105,-105,0.5072,0.5319,2.47,0.0,0.0385,0
+2026-12-26T09:37:30+00:00,window,NBA,TOR @ ORL,Immanuel Quickley,points+assists,under,24.5,fanduel,-108,-108,0.5509,0.5727,2.18,0.0,0.103,0
+2026-12-26T09:37:30+00:00,window,NBA,TOR @ ORL,Immanuel Quickley,points+assists,under,24.5,espnbet,-110,-110,0.5509,0.5727,2.18,0.0,0.0933,0
+2026-12-26T09:38:45+00:00,opener,NFL,ARI @ NO,Spencer Rattler,passing_touchdowns,over,2.5,polymarket,,+257,,0.52408,,,0.87098,1
+2026-12-26T09:38:45+00:00,opener,NBA,TOR @ ORL,Jakob Poeltl,points,over,11.5,polymarket,,+193,,0.51207,,,0.50038,1
+2026-12-26T09:38:45+00:00,opener,NBA,TOR @ ORL,Jakob Poeltl,rebounds,over,6.5,polymarket,,+185,,0.53448,,,0.52328,1
+2026-12-26T09:38:45+00:00,opener,NBA,MEM @ LAC,Cam Spencer,assists,over,7.5,fliff,,+135,,0.4381,,,0.02952,1
+2026-12-26T09:38:45+00:00,window,NFL,JAX @ DAL,CeeDee Lamb,receiving_receptions,under,6.5,fanduel,+124,+124,0.437,0.4783,4.13,0.0,0.0714,0
+2026-12-26T09:38:45+00:00,window,NFL,JAX @ DAL,CeeDee Lamb,receiving_receptions,under,6.5,novig,+115,+115,0.437,0.4783,4.13,0.0,0.0284,1
+2026-12-26T09:38:45+00:00,window,NBA,TOR @ ORL,Tristan da Silva,points,over,13.5,prophetexchange,+109,+109,0.4689,0.5,3.11,0.0,0.045,1
+2026-12-26T09:38:45+00:00,window,NBA,TOR @ ORL,Tristan da Silva,points,over,13.5,novig,+111,+111,0.4689,0.5,3.11,0.0,0.055,1
+2026-12-26T09:38:45+00:00,window,NBA,DET @ CHI,Matas Buzelis,rebounds+assists,under,6.5,betparx,+105,+105,0.4702,0.5,2.98,0.0,0.025,0
+2026-12-26T09:38:45+00:00,window,NBA,DET @ CHI,Matas Buzelis,rebounds+assists,under,6.5,betrivers,+105,+105,0.4702,0.5,2.98,0.0,0.025,0
+2026-12-26T09:40:00+00:00,opener,NBA,IND @ UTA,Ace Bailey,rebounds,under,4.5,caesars,,+112,,0.5,,,0.06,0
+2026-12-26T09:40:00+00:00,opener,NBA,IND @ UTA,Ace Bailey,rebounds,under,4.5,fanduel,,+118,,0.5,,,0.09,0
+2026-12-26T09:40:00+00:00,opener,NBA,IND @ UTA,Lauri Markkanen,rebounds+assists,over,8.5,novig,,+117,,0.5,,,0.085,1
+2026-12-26T09:40:00+00:00,opener,NBA,IND @ UTA,Lauri Markkanen,rebounds+assists,over,8.5,fanduel,,+110,,0.5,,,0.05,0
+2026-12-26T09:40:00+00:00,opener,NBA,IND @ UTA,Jaren Jackson Jr.,rebounds,over,4.5,fanduel,,+136,,0.46068,,,0.08721,0
+2026-12-26T09:40:00+00:00,opener,NBA,IND @ UTA,Ace Bailey,threePointersMade,under,1.5,fanduel,,+136,,0.44004,,,0.03849,0
+2026-12-26T09:40:00+00:00,window,NBA,IND @ UTA,Brice Sensabaugh,rebounds,over,4.5,bet365,+122,+122,0.4212,0.5,7.88,0.0,0.11,0
+2026-12-26T09:40:00+00:00,window,NBA,IND @ UTA,Brice Sensabaugh,rebounds,over,4.5,draftkings,+124,+124,0.4212,0.5,7.88,0.0,0.12,0
+2026-12-26T09:40:00+00:00,window,NBA,IND @ UTA,Keyonte George,threePointersMade,over,2.5,fanduel,+128,+126,0.4747,0.4532,-2.14,0.39,0.0243,0
+2026-12-26T09:41:15+00:00,opener,NFL,CIN @ IND,Tee Higgins,touchdowns,over,1.5,polymarket,,+539,,0.51054,,,2.26235,1
+2026-12-26T09:41:15+00:00,opener,NFL,LAC @ MIA,Caleb Douglas,receiving_receptions,over,4.5,polymarket,,+193,,0.47184,,,0.3825,1
+2026-12-26T09:41:15+00:00,opener,NFL,LAC @ MIA,Kevin Coleman Jr.,receiving_yards,under,9.5,polymarket,,+137,,0.5,,,0.185,1
+2026-12-26T09:41:15+00:00,opener,NFL,TB @ ATL,Emeka Egbuka,receiving_receptions,over,4.5,polymarket,,+155,,0.52408,,,0.33642,1
+2026-12-26T09:41:15+00:00,opener,NFL,SF @ KC,Travis Kelce,receiving_yards,over,69.5,polymarket,,+143,,0.5,,,0.215,1
+2026-12-26T09:41:15+00:00,opener,NFL,JAX @ DAL,JAX,points,under,10.5,polymarket,,+770,,0.44934,,,2.90929,1
+2026-12-26T09:41:15+00:00,opener,NBA,POR @ WAS,Anthony Davis,blocks+steals,under,2.5,fliff,,+105,,0.5,,,0.025,1
+2026-12-26T09:41:15+00:00,opener,NBA,POR @ WAS,Anthony Davis,blocks+steals,under,2.5,hardrockbet,,+110,,0.5,,,0.05,0
+2026-12-26T09:41:15+00:00,opener,NBA,POR @ WAS,Kyshawn George,blocks,over,0.5,bet365,,-161,,0.66639,,,0.0803,0
+2026-12-26T09:41:15+00:00,opener,NBA,POR @ WAS,Kyshawn George,blocks,yes,,bet365,,-161,,0.66639,,,0.0803,0
+2026-12-26T09:41:15+00:00,opener,NBA,NOP @ BKN,Michael Porter Jr.,points+rebounds+assists,under,28.5,fanduel,,-122,,0.58868,,,0.0712,0
+2026-12-26T09:41:15+00:00,opener,NBA,NOP @ BKN,Michael Porter Jr.,points+rebounds,under,26.5,fanduel,,-125,,0.63996,,,0.15193,0
+2026-12-26T09:41:15+00:00,opener,NBA,NOP @ BKN,Michael Porter Jr.,points,over,19.5,novig,,+120,,0.46987,,,0.03371,1
+2026-12-26T09:41:15+00:00,window,NBA,POR @ WAS,Trae Young,points+rebounds,under,20.5,fanduel,-118,-118,0.532,0.5677,3.57,0.0,0.0487,0
+2026-12-26T09:41:15+00:00,window,NBA,POR @ WAS,Trae Young,points+rebounds,under,20.5,espnbet,-120,-120,0.532,0.5677,3.57,0.0,0.0407,0
+2026-12-26T09:42:30+00:00,opener,NFL,CAR @ PIT,Chuba Hubbard,rushing_yards,over,89.5,polymarket,,+137,,0.48988,,,0.16101,1
+2026-12-26T09:42:30+00:00,opener,NFL,NE @ NYJ,Garrett Wilson,receiving_receptions,over,5.5,polymarket,,+169,,0.50607,,,0.36133,1
+2026-12-26T09:42:30+00:00,opener,NFL,NE @ NYJ,Romeo Doubs,receiving_receptions,over,3.5,polymarket,,+286,,0.38313,,,0.47889,1
+2026-12-26T09:42:30+00:00,opener,NFL,NE @ NYJ,Kenyon Sadiq,receiving_yards,over,29.5,polymarket,,+177,,0.5,,,0.385,1
+2026-12-26T09:42:30+00:00,window,NBA,NOP @ BKN,Michael Porter Jr.,points+rebounds,under,26.5,fanduel,-125,-125,0.64,0.6198,-2.02,0.0,0.1156,0
+2026-12-26T09:43:45+00:00,opener,NFL,CIN @ IND,Laquon Treadwell,receiving_yards,over,39.5,polymarket,,+177,,0.5,,,0.385,1
+2026-12-26T09:43:45+00:00,opener,NFL,NE @ NYJ,Hunter Henry,receiving_yards,over,39.5,polymarket,,+137,,0.5,,,0.185,1
+2026-12-26T09:43:45+00:00,opener,NFL,NE @ NYJ,Omar Cooper Jr.,receiving_yards,over,39.5,polymarket,,+177,,0.5,,,0.385,1
+2026-12-26T09:43:45+00:00,opener,NFL,ARI @ NO,Juwan Johnson,receiving_receptions,over,4.5,polymarket,,+233,,0.61039,,,1.0326,1
+2026-12-26T09:43:45+00:00,opener,NFL,TEN @ LV,Tony Pollard,rushing_yards,over,109.5,polymarket,,+169,,0.52119,,,0.40199,1
+2026-12-26T09:43:45+00:00,window,NBA,CHA @ ATL,Grayson Allen,steals,over,1.5,fanatics,+150,+150,0.4008,0.4426,4.18,0.0,0.1065,0
+2026-12-26T09:43:45+00:00,window,NBA,CHA @ ATL,Luguentz Dort,steals,over,1.5,fanatics,+150,+150,0.375,0.4124,3.74,0.0,0.0311,0
+2026-12-26T09:43:45+00:00,window,NBA,IND @ UTA,Keyonte George,assists,under,7.5,caesars,+109,+109,0.4699,0.5,3.01,0.0,0.045,0
+2026-12-26T09:43:45+00:00,window,NBA,TOR @ ORL,Jamal Shead,points+rebounds,over,11.5,prophetexchange,+109,+109,0.4783,0.5,2.17,0.0,0.045,1
+2026-12-26T09:43:45+00:00,window,NBA,NOP @ BKN,Michael Porter Jr.,points+rebounds,under,26.5,fanduel,-125,-125,0.6198,0.6048,-1.5,0.0,0.0886,0
+2026-12-26T09:45:00+00:00,opener,NFL,CIN @ IND,Jonathan Taylor,rushing_yards,over,69.5,polymarket,,+162,,0.50211,,,0.31552,1
+2026-12-26T09:45:00+00:00,opener,NFL,LAC @ MIA,Chris Bell,receiving_receptions,over,3.5,polymarket,,+169,,0.51418,,,0.38315,1
+2026-12-26T09:45:00+00:00,opener,NFL,ARI @ NO,Chris Olave,receiving_receptions,over,6.5,polymarket,,+185,,0.4542,,,0.29447,1
+2026-12-26T09:45:00+00:00,opener,NFL,TEN @ LV,Mike Washington,rushing_yards,over,49.5,polymarket,,+162,,0.5,,,0.31,1
+2026-12-26T09:45:00+00:00,opener,NFL,TEN @ LV,Fernando Mendoza,passing_touchdowns,over,2.5,polymarket,,+233,,0.56576,,,0.88397,1
+2026-12-26T09:45:00+00:00,opener,NFL,SF @ KC,Noah Gray,receiving_yards,over,19.5,polymarket,,+131,,0.5,,,0.155,1
+2026-12-26T09:45:00+00:00,opener,NBA,IND @ UTA,Brice Sensabaugh,rebounds+assists,over,6.5,hardrockbet,,+115,,0.5,,,0.075,0
+2026-12-26T09:45:00+00:00,opener,NBA,IND @ UTA,Keyonte George,rebounds+assists,under,11.5,caesars,,+105,,0.5,,,0.025,0
+2026-12-26T09:45:00+00:00,opener,NBA,IND @ UTA,Lauri Markkanen,rebounds+assists,under,8.5,caesars,,-118,,0.55865,,,0.03209,0
+2026-12-26T09:45:00+00:00,opener,NBA,IND @ UTA,Aaron Nesmith,steals,under,0.5,hardrockbet,,+115,,0.47774,,,0.02713,0
+2026-12-26T09:45:00+00:00,opener,NBA,IND @ UTA,Aaron Nesmith,steals,no,,hardrockbet,,+115,,0.47774,,,0.02713,0
+2026-12-26T09:45:00+00:00,opener,NBA,PHX @ DAL,Ryan Dunn,rebounds,under,3.5,kalshi,,+109,,0.5,,,0.045,1
+2026-12-26T09:45:00+00:00,opener,NBA,PHX @ DAL,Zaccharie Risacher,blocks,under,0.5,fliff,,+115,,0.48237,,,0.0371,1
+2026-12-26T09:45:00+00:00,opener,NBA,PHX @ DAL,Zaccharie Risacher,blocks,no,,fliff,,+115,,0.48237,,,0.0371,1
+2026-12-26T09:45:00+00:00,window,NBA,TOR @ ORL,Immanuel Quickley,assists,under,5.5,prophetexchange,+114,+114,0.4697,0.5,3.03,0.0,0.07,1
+2026-12-26T09:45:00+00:00,window,NBA,TOR @ ORL,Immanuel Quickley,assists,under,5.5,fanduel,+112,+112,0.4697,0.5,3.03,0.0,0.06,0
+2026-12-26T09:45:00+00:00,window,NFL,CAR @ PIT,Darnell Washington,receiving_receptions,under,1.5,novig,+105,+105,0.5674,0.5372,-3.02,0.0,0.1013,1
+2026-12-26T09:45:00+00:00,window,NFL,CAR @ PIT,Darnell Washington,receiving_receptions,under,1.5,prophetexchange,-109,-109,0.5674,0.5372,-3.02,0.0,0.0301,1
+2026-12-26T09:45:00+00:00,window,NFL,CAR @ PIT,Darnell Washington,receiving_receptions,under,1.5,kalshi,-107,-107,0.5674,0.5372,-3.02,0.0,0.0393,1
+2026-12-26T09:46:15+00:00,opener,NFL,NE @ NYJ,Mason Taylor,receiving_receptions,over,3.5,polymarket,,+177,,0.53226,,,0.47435,1
+2026-12-26T09:46:15+00:00,opener,NFL,ARI @ NO,Juwan Johnson,receiving_yards,over,49.5,polymarket,,+193,,0.5,,,0.465,1
+2026-12-26T09:46:15+00:00,window,NBA,NOP @ BKN,Jalen Green,points+assists,under,21.5,fanduel,-118,-118,0.5308,0.62,8.92,0.0,0.1454,0
+2026-12-26T09:46:15+00:00,window,NBA,NOP @ BKN,Jalen Green,points+assists,under,21.5,betparx,-132,-132,0.5308,0.62,8.92,0.0,0.0897,0
+2026-12-26T09:46:15+00:00,window,NBA,NOP @ BKN,Jalen Green,points+assists,under,21.5,betrivers,-132,-132,0.5308,0.62,8.92,0.0,0.0897,0
+2026-12-26T09:46:15+00:00,window,NBA,POR @ WAS,Scoot Henderson,points+assists,under,15.5,fanduel,-130,-130,0.5695,0.5973,2.78,0.0,0.0567,0
+2026-12-26T09:46:15+00:00,window,NBA,POR @ WAS,Scoot Henderson,points+assists,under,15.5,betparx,-139,-139,0.5695,0.5973,2.78,0.0,0.027,0
+2026-12-26T09:46:15+00:00,window,NBA,POR @ WAS,Scoot Henderson,points+assists,under,15.5,betrivers,-139,-139,0.5695,0.5973,2.78,0.0,0.027,0
+2026-12-26T09:46:15+00:00,window,NBA,NOP @ BKN,Zion Williamson,points,under,22.5,espnbet,-125,-125,0.5507,0.5745,2.38,0.0,0.0341,0
+2026-12-26T09:46:15+00:00,window,NBA,IND @ UTA,Keyonte George,points+rebounds,over,24.5,draftkings,+107,+107,0.4828,0.5,1.72,0.0,0.035,0
+2026-12-26T09:47:30+00:00,opener,NFL,CAR @ PIT,Germie Bernard,receiving_receptions,over,4.5,polymarket,,+245,,0.62138,,,1.14375,1
+2026-12-26T09:47:30+00:00,opener,NFL,TB @ ATL,Cade Otton,receiving_yards,over,29.5,polymarket,,+112,,0.5,,,0.06,1
+2026-12-26T09:47:30+00:00,opener,NFL,CLE @ BAL,Shedeur Sanders,rushing_yards,over,29.5,polymarket,,+112,,0.5,,,0.06,1
+2026-12-26T09:47:30+00:00,opener,NFL,NE @ NYJ,Romeo Doubs,receiving_receptions,over,3.5,polymarket,,+301,,0.38313,,,0.53636,1
+2026-12-26T09:47:30+00:00,opener,NFL,NE @ NYJ,Eli Raridon,receiving_yards,over,29.5,polymarket,,+137,,0.50202,,,0.18979,1
+2026-12-26T09:47:30+00:00,opener,NFL,NE @ NYJ,Mack Hollins,receiving_yards,over,39.5,polymarket,,+137,,0.5,,,0.185,1
+2026-12-26T09:47:30+00:00,opener,NFL,ARI @ NO,Harrison Wallace III,receiving_receptions,over,5.5,polymarket,,+131,,0.5694,,,0.31532,1
+2026-12-26T09:47:30+00:00,opener,NFL,TEN @ LV,Fernando Mendoza,passing_yards,over,274.5,polymarket,,+233,,0.52322,,,0.74234,1
+2026-12-26T09:47:30+00:00,opener,NFL,SF @ KC,Patrick Mahomes,passing_touchdowns,under,0.5,polymarket,,+245,,0.56703,,,0.95624,1
+2026-12-26T09:47:30+00:00,opener,NFL,NYG @ DET,Isaiah Likely,receiving_yards,over,59.5,polymarket,,+107,,0.5,,,0.035,1
+2026-12-26T09:47:30+00:00,opener,NBA,MEM @ LAC,Brook Lopez,threePointersMade,over,1.5,fanduel,,+120,,0.475,,,0.045,0
+2026-12-26T09:47:30+00:00,opener,NBA,MEM @ LAC,Keaton Wagler,rebounds,over,4.5,fanduel,,+108,,0.5,,,0.04,0
+2026-12-26T09:47:30+00:00,opener,NBA,MEM @ LAC,Keaton Wagler,threePointersMade,under,1.5,fanduel,,+116,,0.5,,,0.08,0
+2026-12-26T09:47:30+00:00,window,NBA,NOP @ BKN,Jalen Green,points+rebounds,under,21.5,fanduel,-130,-130,0.545,0.6095,6.44,0.0,0.0783,0
+2026-12-26T09:47:30+00:00,window,NBA,NOP @ BKN,Jalen Green,points+rebounds,under,21.5,betparx,-134,-134,0.545,0.6095,6.44,0.0,0.0643,0
+2026-12-26T09:47:30+00:00,window,NBA,NOP @ BKN,Jalen Green,points+rebounds,under,21.5,betrivers,-134,-134,0.545,0.6095,6.44,0.0,0.0643,0
+2026-12-26T09:47:30+00:00,window,NBA,NOP @ BKN,Danny Wolf,points,under,8.5,fanduel,-140,-140,0.56,0.6115,5.15,0.0,0.0483,0
+2026-12-26T09:47:30+00:00,window,NBA,DET @ CHI,Josh Giddey,assists,under,7.5,fanduel,+114,+114,0.4497,0.4822,3.25,0.0,0.0319,0
+2026-12-26T09:47:30+00:00,window,NBA,NOP @ BKN,Jalen Green,points+assists,under,21.5,fanduel,-118,-118,0.62,0.5951,-2.49,0.0,0.0994,0
+2026-12-26T09:47:30+00:00,window,NBA,NOP @ BKN,Jalen Green,points+assists,under,21.5,betparx,-132,-132,0.62,0.5951,-2.49,0.0,0.0459,0
+2026-12-26T09:47:30+00:00,window,NBA,NOP @ BKN,Jalen Green,points+assists,under,21.5,betrivers,-132,-132,0.62,0.5951,-2.49,0.0,0.0459,0
+2026-12-26T09:47:30+00:00,window,NBA,CHA @ ATL,Kingston Flemings,points,under,12.5,espnbet,-125,-125,0.5503,0.5729,2.26,0.0,0.0313,0
+2026-12-26T09:47:30+00:00,window,NFL,NYG @ DET,Tyrone Tracy,rushing_yards,over,24.5,kalshi,+105,+105,0.4783,0.5,2.17,0.0,0.025,1
+2026-12-26T09:48:45+00:00,opener,NBA,TOR @ ORL,Tristan da Silva,rebounds,over,4.5,draftkings,,+121,,0.5,,,0.105,0
+2026-12-26T09:48:45+00:00,opener,NBA,MEM @ LAC,Brook Lopez,points+rebounds,over,14.5,novig,,+106,,0.5,,,0.03,1
+2026-12-26T09:48:45+00:00,opener,NBA,MEM @ LAC,Brook Lopez,threePointersMade,over,1.5,espnbet,,+120,,0.475,,,0.045,0
+2026-12-26T09:48:45+00:00,opener,NBA,MEM @ LAC,Keaton Wagler,rebounds+assists,over,7.5,novig,,+113,,0.5,,,0.065,1
+2026-12-26T09:48:45+00:00,opener,NBA,MEM @ LAC,Keaton Wagler,rebounds,over,4.5,espnbet,,+110,,0.5,,,0.05,0
+2026-12-26T09:48:45+00:00,opener,NBA,MEM @ LAC,Keaton Wagler,rebounds,over,4.5,novig,,+121,,0.46886,,,0.03619,1
+2026-12-26T09:48:45+00:00,opener,NBA,MEM @ LAC,Keaton Wagler,threePointersMade,under,1.5,espnbet,,+115,,0.4793,,,0.03049,0
+2026-12-26T09:48:45+00:00,window,NBA,NOP @ BKN,Michael Porter Jr.,points+rebounds+assists,under,28.5,fanduel,-122,-122,0.5207,0.5652,4.45,0.0,0.0285,0
+2026-12-26T09:48:45+00:00,window,NBA,TOR @ ORL,Immanuel Quickley,assists,under,5.5,prophetexchange,+114,+114,0.4652,0.5,3.48,0.0,0.07,1
+2026-12-26T09:48:45+00:00,window,NBA,TOR @ ORL,Immanuel Quickley,assists,under,5.5,fanduel,+112,+112,0.4652,0.5,3.48,0.0,0.06,0
+2026-12-26T09:48:45+00:00,window,NBA,MEM @ LAC,Keaton Wagler,threePointersMade,under,1.5,fanduel,+116,+116,0.5,0.4793,-2.07,0.0,0.0353,0
+2026-12-26T09:48:45+00:00,window,NBA,NOP @ BKN,Jalen Green,points+rebounds,under,21.5,fanduel,-130,-130,0.6095,0.5924,-1.71,0.0,0.0481,0
+2026-12-26T09:48:45+00:00,window,NBA,NOP @ BKN,Jalen Green,points+rebounds,under,21.5,betparx,-134,-134,0.6095,0.5924,-1.71,0.0,0.0345,0
+2026-12-26T09:48:45+00:00,window,NBA,NOP @ BKN,Jalen Green,points+rebounds,under,21.5,betrivers,-134,-134,0.6095,0.5924,-1.71,0.0,0.0345,0
+2026-12-26T09:50:00+00:00,opener,NFL,NE @ NYJ,Geno Smith,passing_yards,over,249.5,polymarket,,+193,,0.5,,,0.465,1
+2026-12-26T09:50:00+00:00,opener,NFL,NE @ NYJ,Mason Taylor,receiving_receptions,over,3.5,polymarket,,+185,,0.53226,,,0.51694,1
+2026-12-26T09:50:00+00:00,opener,NFL,ARI @ NO,Trey McBride,receiving_yards,over,89.5,polymarket,,+271,,0.5,,,0.855,1
+2026-12-26T09:50:00+00:00,opener,NBA,IND @ UTA,Keyonte George,assists,over,2.5,bet365,,+110,,0.5,,,0.05,0
+2026-12-26T09:50:00+00:00,opener,NBA,IND @ UTA,Andrew Nembhard,steals,under,0.5,hardrockbet,,+155,,0.40779,,,0.03986,0
+2026-12-26T09:50:00+00:00,opener,NBA,IND @ UTA,Andrew Nembhard,steals,no,,hardrockbet,,+155,,0.40779,,,0.03986,0
+2026-12-26T09:50:00+00:00,opener,NBA,IND @ UTA,Brice Sensabaugh,rebounds+assists,over,6.5,fliff,,+105,,0.5,,,0.025,1
+2026-12-26T09:50:00+00:00,opener,NBA,IND @ UTA,Jaren Jackson Jr.,blocks,under,0.5,fliff,,+150,,0.41766,,,0.04415,1
+2026-12-26T09:50:00+00:00,opener,NBA,IND @ UTA,Jaren Jackson Jr.,blocks,under,0.5,hardrockbet,,+155,,0.41766,,,0.06504,0
+2026-12-26T09:50:00+00:00,opener,NBA,IND @ UTA,Jaren Jackson Jr.,blocks,no,,fliff,,+150,,0.41766,,,0.04415,1
+2026-12-26T09:50:00+00:00,opener,NBA,IND @ UTA,Jaren Jackson Jr.,blocks,no,,hardrockbet,,+155,,0.41766,,,0.06504,0
+2026-12-26T09:50:00+00:00,opener,NBA,TOR @ ORL,Jakob Poeltl,points,over,11.5,polymarket,,+169,,0.51516,,,0.38578,1
+2026-12-26T09:50:00+00:00,opener,NBA,MEM @ LAC,Keaton Wagler,rebounds,over,4.5,prophetexchange,,+118,,0.46886,,,0.02212,1
+2026-12-26T09:50:00+00:00,window,NBA,CHA @ ATL,Kingston Flemings,points,under,12.5,fanduel,-132,-132,0.5677,0.5972,2.94,0.0,0.0496,0
+2026-12-26T09:50:00+00:00,window,NBA,CHA @ ATL,Kingston Flemings,points,under,12.5,espnbet,-125,-125,0.5677,0.5972,2.94,0.0,0.0749,0
+2026-12-26T09:50:00+00:00,window,NBA,NOP @ BKN,Danny Wolf,points,under,8.5,fanduel,-140,-140,0.5773,0.6002,2.29,0.0,0.0289,0
+2026-12-26T09:50:00+00:00,window,NBA,IND @ UTA,Lauri Markkanen,rebounds+assists,over,8.5,novig,+117,+117,0.4946,0.4783,-1.63,0.0,0.038,1
+2026-12-26T09:51:15+00:00,opener,NFL,CIN @ IND,Jonathan Taylor,rushing_yards,over,69.5,polymarket,,+155,,0.50211,,,0.28037,1
+2026-12-26T09:51:15+00:00,opener,NFL,SF @ KC,Josh Downs,receiving_receptions,over,4.5,polymarket,,+233,,0.42484,,,0.41471,1
+2026-12-26T09:51:15+00:00,opener,NBA,IND @ UTA,Keyonte George,steals,under,0.5,hardrockbet,,+155,,0.40304,,,0.02775,0
+2026-12-26T09:51:15+00:00,opener,NBA,IND @ UTA,Keyonte George,steals,no,,hardrockbet,,+155,,0.40304,,,0.02775,0
+2026-12-26T09:51:15+00:00,opener,NBA,IND @ UTA,Lauri Markkanen,assists,under,1.5,kalshi,,+124,,0.47523,,,0.0645,1
+2026-12-26T09:51:15+00:00,opener,NBA,MEM @ LAC,Aaron Gordon,assists,over,2.5,bet365,,-112,,0.54061,,,0.0233,0
+2026-12-26T09:51:15+00:00,opener,NBA,MEM @ LAC,Kobe Sanders,points,over,8.5,novig,,+109,,0.5,,,0.045,1
+2026-12-26T09:51:15+00:00,window,NBA,NOP @ BKN,Derik Queen,points+assists,under,12.5,espnbet,+100,+100,0.4946,0.5326,3.81,0.0,0.0653,0
+2026-12-26T09:51:15+00:00,window,NBA,MEM @ LAC,Kobe Sanders,threePointersMade,over,1.5,novig,+113,+113,0.4674,0.5,3.26,0.0,0.065,1
+2026-12-26T09:51:15+00:00,window,NBA,IND @ UTA,Lauri Markkanen,rebounds+assists,over,8.5,novig,+117,+117,0.4783,0.4946,1.63,0.0,0.0733,1
+2026-12-26T09:51:15+00:00,window,NBA,IND @ UTA,Lauri Markkanen,rebounds+assists,over,8.5,fanduel,+110,+110,0.4783,0.4946,1.63,0.0,0.0387,0
+2026-12-26T09:51:15+00:00,window,NBA,MEM @ LAC,Cam Spencer,assists,under,6.5,fanatics,+110,+110,0.4834,0.4989,1.55,0.0,0.0476,0
+2026-12-26T09:52:30+00:00,opener,NFL,WAS @ MIN,Jayden Daniels,rushing_yards,under,25.5,fanatics,,+110,,0.49157,,,0.0323,0
+2026-12-26T09:52:30+00:00,opener,NBA,NOP @ BKN,Derik Queen,rebounds,over,6.5,polymarket,,-101,,0.54592,,,0.08643,1
+2026-12-26T09:52:30+00:00,window,NFL,CAR @ PIT,Michael Pittman Jr.,receiving_receptions,no,,bet365,+235,+235,0.3051,0.3225,1.75,0.0,0.0805,0
+2026-12-26T09:53:45+00:00,opener,NFL,LAC @ MIA,Justin Herbert,passing_yards,over,249.5,polymarket,,+162,,0.5,,,0.31,1
+2026-12-26T09:53:45+00:00,opener,NFL,CAR @ PIT,Rico Dowdle,rushing_yards,over,49.5,polymarket,,+177,,0.5,,,0.385,1
+2026-12-26T09:53:45+00:00,opener,NFL,CLE @ BAL,Jacoby Brissett,passing_yards,over,274.5,polymarket,,+222,,0.5,,,0.61,1
+2026-12-26T09:53:45+00:00,opener,NFL,NE @ NYJ,Geno Smith,passing_yards,over,224.5,polymarket,,+116,,0.5,,,0.08,1
+2026-12-26T09:53:45+00:00,opener,NFL,NE @ NYJ,Breece Hall,rushing_yards,over,49.5,polymarket,,+131,,0.5,,,0.155,1
+2026-12-26T09:53:45+00:00,opener,NFL,NE @ NYJ,Kenyon Sadiq,receiving_yards,over,29.5,polymarket,,+169,,0.5,,,0.345,1
+2026-12-26T09:53:45+00:00,opener,NFL,ARI @ NO,Trey McBride,receiving_yards,over,69.5,polymarket,,+131,,0.5,,,0.155,1
+2026-12-26T09:53:45+00:00,opener,NFL,ARI @ NO,Reginald Virgil,receiving_receptions,over,3.5,polymarket,,+222,,0.47184,,,0.51933,1
+2026-12-26T09:53:45+00:00,opener,NFL,ARI @ NO,Simi Fehoko,receiving_receptions,over,2.5,polymarket,,+177,,0.55483,,,0.53688,1
+2026-12-26T09:53:45+00:00,opener,NFL,TEN @ LV,Ashton Jeanty,receiving_yards,over,59.5,polymarket,,+257,,0.54112,,,0.93181,1
+2026-12-26T09:53:45+00:00,window,NBA,IND @ UTA,Lauri Markkanen,rebounds+assists,over,8.5,novig,+117,+117,0.4946,0.4783,-1.63,0.0,0.038,1
+2026-12-26T09:55:00+00:00,opener,NFL,WAS @ MIN,Justin Jefferson,receiving_yards,over,89.5,polymarket,,+121,,0.5,,,0.105,1
+2026-12-26T09:55:00+00:00,opener,NFL,NE @ NYJ,Geno Smith,passing_touchdowns,under,0.5,polymarket,,+185,,0.60068,,,0.71195,1
+2026-12-26T09:56:15+00:00,opener,NFL,CAR @ PIT,DK Metcalf,receiving_receptions,over,4.5,polymarket,,+185,,0.48085,,,0.37041,1
+2026-12-26T09:56:15+00:00,opener,NFL,CLE @ BAL,Harold Fannin Jr.,receiving_yards,over,79.5,polymarket,,+257,,0.5,,,0.785,1
+2026-12-26T09:56:15+00:00,opener,NFL,CLE @ BAL,Jerry Jeudy,receiving_yards,over,29.5,polymarket,,+177,,0.5,,,0.385,1
+2026-12-26T09:57:30+00:00,opener,NFL,NE @ NYJ,Breece Hall,rushing_yards,over,24.5,betmgm,,+130,,0.5,,,0.15,0
+2026-12-26T09:57:30+00:00,opener,NFL,SF @ KC,Cyrus Allen,receiving_receptions,over,2.5,polymarket,,+245,,0.4849,,,0.6729,1
+2026-12-26T09:57:30+00:00,opener,NFL,NYG @ DET,Isaiah Likely,receiving_yards,over,59.5,polymarket,,+107,,0.5,,,0.035,1
+2026-12-26T09:57:30+00:00,opener,NBA,MEM @ LAC,Brandon Ingram,assists,over,4.5,fliff,,+165,,0.4381,,,0.16095,1
+2026-12-26T09:57:30+00:00,opener,NBA,MEM @ LAC,Brandon Ingram,assists,over,4.5,hardrockbet,,+170,,0.4381,,,0.18286,0
+2026-12-26T09:57:30+00:00,opener,NBA,MEM @ LAC,Brandon Ingram,assists,under,4.5,fanatics,,-150,,0.66097,,,0.10161,0
+2026-12-26T09:57:30+00:00,window,NBA,MEM @ LAC,Keaton Wagler,assists,under,2.5,fanduel,+114,+114,0.4212,0.5,7.88,0.0,0.07,0
+2026-12-26T09:57:30+00:00,window,NBA,MEM @ LAC,Keaton Wagler,assists,under,2.5,espnbet,+120,+120,0.4321,0.5,6.79,0.0,0.1,0
+2026-12-26T09:57:30+00:00,window,NBA,MEM @ LAC,Keaton Wagler,assists,under,2.5,fliff,+115,+115,0.4321,0.5,6.79,0.0,0.075,1
+2026-12-26T09:57:30+00:00,window,NBA,MEM @ LAC,Aaron Gordon,assists,under,2.5,espnbet,+105,+105,0.4594,0.5,4.06,0.0,0.025,0
+2026-12-26T09:57:30+00:00,window,NBA,NOP @ BKN,Egor Demin,rebounds,over,2.5,novig,+115,+115,0.4783,0.4957,1.74,0.0,0.0658,1
+2026-12-26T09:58:45+00:00,opener,NFL,TB @ ATL,Chris Godwin,receiving_yards,over,19.5,polymarket,,+177,,0.5,,,0.385,1
+2026-12-26T09:58:45+00:00,opener,NBA,MEM @ LAC,Brandon Ingram,rebounds,over,4.5,bet365,,+102,,0.5619,,,0.13505,0
+2026-12-26T09:58:45+00:00,opener,NBA,MEM @ LAC,Brandon Ingram,rebounds,under,4.5,fanatics,,+110,,0.5,,,0.05,0
+2026-12-26T09:58:45+00:00,opener,NBA,MEM @ LAC,Brandon Ingram,rebounds,under,4.5,fliff,,+110,,0.5,,,0.05,1
+2026-12-26T09:58:45+00:00,opener,NBA,MEM @ LAC,Zach Edey,rebounds,over,7.5,novig,,+104,,0.52168,,,0.06423,1
+2026-12-26T09:58:45+00:00,opener,NBA,MEM @ LAC,Zach Edey,rebounds,under,7.5,fanduel,,+104,,0.5,,,0.02,0
+2026-12-26T09:58:45+00:00,opener,NBA,MEM @ LAC,Keaton Wagler,rebounds+assists,over,7.5,hardrockbet,,+105,,0.5,,,0.025,0
+2026-12-26T09:58:45+00:00,window,NBA,CHA @ ATL,Kingston Flemings,steals,no,,hardrockbet,+145,+145,0.3628,0.4225,5.97,0.0,0.0352,0
+2026-12-26T09:58:45+00:00,window,NBA,CHA @ ATL,Kingston Flemings,steals,no,,fliff,+145,+145,0.3654,0.4225,5.72,0.0,0.0352,1
+2026-12-26T09:58:45+00:00,window,NBA,CHA @ ATL,Naz Reid,steals,no,,hardrockbet,+150,+150,0.3628,0.4125,4.96,0.0,0.0311,0
+2026-12-26T09:58:45+00:00,window,NBA,IND @ UTA,Keyonte George,steals,no,,fliff,+150,+150,0.3819,0.4125,3.06,0.0,0.0313,1
+2026-12-26T09:58:45+00:00,window,NBA,IND @ UTA,Keyonte George,steals,no,,hardrockbet,+155,+155,0.3819,0.4125,3.06,0.0,0.0519,0
+2026-12-26T09:58:45+00:00,window,NFL,CIN @ IND,Barrett Carter,defense_combinedTackles,over,8.5,caesars,+111,+111,0.4725,0.5,2.75,0.0,0.055,0
+2026-12-26T09:58:45+00:00,window,NFL,CIN @ IND,Barrett Carter,defense_combinedTackles,over,8.5,draftkings,+109,+109,0.4725,0.5,2.75,0.0,0.045,0
+2026-12-26T09:58:45+00:00,window,NFL,CIN @ IND,Barrett Carter,defense_combinedTackles,over,8.5,hardrockbet,+110,+110,0.4725,0.5,2.75,0.0,0.05,0
+2026-12-26T09:58:45+00:00,window,NBA,IND @ UTA,Jaren Jackson Jr.,blocks,no,,fliff,+150,+150,0.3961,0.4201,2.4,0.0,0.0503,1
+2026-12-26T09:58:45+00:00,window,NBA,IND @ UTA,Jaren Jackson Jr.,blocks,no,,hardrockbet,+155,+155,0.3961,0.4201,2.4,0.0,0.0713,0
+2026-12-26T09:58:45+00:00,window,NBA,CHA @ ATL,Onyeka Okongwu,steals,under,0.5,fliff,+115,+115,0.4597,0.482,2.23,0.0,0.0364,1
+2026-12-26T09:58:45+00:00,window,NBA,CHA @ ATL,Onyeka Okongwu,steals,under,0.5,hardrockbet,+120,+120,0.4597,0.482,2.23,0.0,0.0605,0
+2026-12-26T09:58:45+00:00,window,NBA,CHA @ ATL,Onyeka Okongwu,steals,no,,fliff,+115,+115,0.4597,0.482,2.23,0.0,0.0364,1
+2026-12-26T09:58:45+00:00,window,NBA,CHA @ ATL,Onyeka Okongwu,steals,no,,hardrockbet,+120,+120,0.4597,0.482,2.23,0.0,0.0605,0
+2026-12-26T10:00:00+00:00,opener,NFL,CIN @ IND,Chase Brown,rushing_yards,under,50.5,fanatics,,+105,,0.5,,,0.025,0
+2026-12-26T10:00:00+00:00,opener,NFL,CLE @ BAL,Shedeur Sanders,rushing_yards,over,29.5,polymarket,,+112,,0.5,,,0.06,1
+2026-12-26T10:00:00+00:00,opener,NFL,NE @ NYJ,Breece Hall,rushing_yards,over,49.5,polymarket,,+131,,0.5,,,0.155,1
+2026-12-26T10:00:00+00:00,opener,NFL,NE @ NYJ,Mason Taylor,receiving_receptions,over,3.5,polymarket,,+185,,0.53226,,,0.51694,1
+2026-12-26T10:00:00+00:00,opener,NFL,ARI @ NO,Simi Fehoko,receiving_yards,over,29.5,polymarket,,+185,,0.5,,,0.425,1
+2026-12-26T10:00:00+00:00,opener,NFL,TEN @ LV,Mike Washington,rushing_yards,over,49.5,polymarket,,+162,,0.5,,,0.31,1
+2026-12-26T10:00:00+00:00,opener,NFL,SF @ KC,Kenneth Walker III,rushing_yards,over,89.5,polymarket,,+143,,0.46898,,,0.13962,1
+2026-12-26T10:00:00+00:00,window,NBA,CHA @ ATL,Onyeka Okongwu,steals,under,0.5,fliff,+115,+115,0.482,0.4973,1.53,0.0,0.0692,1
+2026-12-26T10:00:00+00:00,window,NBA,CHA @ ATL,Onyeka Okongwu,steals,under,0.5,hardrockbet,+120,+120,0.482,0.4973,1.53,0.0,0.0941,0
+2026-12-26T10:00:00+00:00,window,NBA,CHA @ ATL,Onyeka Okongwu,steals,no,,fliff,+115,+115,0.482,0.4973,1.53,0.0,0.0692,1
+2026-12-26T10:00:00+00:00,window,NBA,CHA @ ATL,Onyeka Okongwu,steals,no,,hardrockbet,+120,+120,0.482,0.4973,1.53,0.0,0.0941,0
+2026-12-26T10:01:15+00:00,opener,NFL,LAC @ MIA,Ladd McConkey,receiving_receptions,over,6.5,polymarket,,+212,,0.56525,,,0.76359,1
+2026-12-26T10:01:15+00:00,window,NBA,MEM @ LAC,Zach Edey,rebounds,under,7.5,fanatics,-115,-115,0.4783,0.5571,7.87,0.0,0.0414,0
+2026-12-26T10:01:15+00:00,window,NBA,NOP @ BKN,Jalen Green,points+assists,under,21.5,fanduel,-118,-118,0.5308,0.5934,6.26,0.0,0.0963,0
+2026-12-26T10:01:15+00:00,window,NBA,NOP @ BKN,Jalen Green,points+assists,under,21.5,betparx,-132,-132,0.5308,0.5934,6.26,0.0,0.0429,0
+2026-12-26T10:01:15+00:00,window,NBA,NOP @ BKN,Jalen Green,points+assists,under,21.5,betrivers,-132,-132,0.5308,0.5934,6.26,0.0,0.0429,0
+2026-12-26T10:01:15+00:00,window,NBA,MEM @ LAC,Zach Edey,rebounds,under,7.5,fanduel,+104,+104,0.5,0.5571,5.71,0.0,0.1364,0
+2026-12-26T10:01:15+00:00,window,NBA,MEM @ LAC,Zach Edey,rebounds,under,7.5,espnbet,-105,-105,0.5,0.5571,5.71,0.0,0.0876,0
+2026-12-26T10:01:15+00:00,window,NBA,NOP @ BKN,Jalen Green,points+rebounds,under,21.5,fanduel,-130,-130,0.5326,0.5879,5.53,0.0,0.0401,0
+2026-12-26T10:01:15+00:00,window,NBA,NOP @ BKN,Jalen Green,points+rebounds,under,21.5,betparx,-134,-134,0.5326,0.5879,5.53,0.0,0.0266,0
+2026-12-26T10:01:15+00:00,window,NBA,NOP @ BKN,Jalen Green,points+rebounds,under,21.5,betrivers,-134,-134,0.5326,0.5879,5.53,0.0,0.0266,0
+2026-12-26T10:01:15+00:00,window,NBA,CHA @ ATL,Dennis Schröder,rebounds+assists,under,7.5,fanduel,+114,+114,0.4585,0.4929,3.44,0.0,0.0547,0
+2026-12-26T10:01:15+00:00,window,NBA,CHA @ ATL,Dennis Schröder,rebounds+assists,under,7.5,espnbet,+110,+110,0.4585,0.4929,3.44,0.0,0.035,0
+2026-12-26T10:01:15+00:00,window,NBA,NOP @ BKN,Egor Demin,rebounds,over,2.5,novig,+115,+115,0.4957,0.4783,-1.74,0.0,0.0284,1
+2026-12-26T10:02:30+00:00,opener,NBA,POR @ WAS,Anthony Davis,blocks,over,1.5,fanatics,,+110,,0.5,,,0.05,0
+2026-12-26T10:02:30+00:00,opener,NBA,TOR @ ORL,Jalen Suggs,threePointersMade,over,2.5,hardrockbet,,+145,,0.5,,,0.225,0
+2026-12-26T10:02:30+00:00,opener,NBA,MEM @ LAC,Cedric Coward,assists,over,3.5,fanduel,,+142,,0.43356,,,0.04921,0
+2026-12-26T10:03:45+00:00,opener,NFL,CIN @ IND,Jonathan Taylor,rushing_yards,over,69.5,polymarket,,+155,,0.50211,,,0.28037,1
+2026-12-26T10:03:45+00:00,opener,NFL,CAR @ PIT,Rico Dowdle,rushing_yards,over,49.5,polymarket,,+177,,0.5,,,0.385,1
+2026-12-26T10:03:45+00:00,opener,NFL,TB @ ATL,Baker Mayfield,passing_yards,under,199.5,kalshi,,+119,,0.5,,,0.095,1
+2026-12-26T10:03:45+00:00,opener,NFL,NE @ NYJ,Kenyon Sadiq,receiving_receptions,over,3.5,polymarket,,+233,,0.4542,,,0.51249,1
+2026-12-26T10:03:45+00:00,opener,NFL,ARI @ NO,Devaughn Vele,receiving_yards,over,39.5,polymarket,,+177,,0.5,,,0.385,1
+2026-12-26T10:03:45+00:00,opener,NBA,TOR @ ORL,Allen Graves,rebounds,over,1.5,draftkings,,+111,,0.5,,,0.055,0
+2026-12-26T10:03:45+00:00,opener,NBA,TOR @ ORL,Nikola Vučević,rebounds,over,2.5,draftkings,,+150,,0.5,,,0.25,0
+2026-12-26T10:03:45+00:00,opener,NBA,TOR @ ORL,RJ Barrett,rebounds,over,1.5,draftkings,,+112,,0.5,,,0.06,0
+2026-12-26T10:03:45+00:00,opener,NBA,MEM @ LAC,Brandon Ingram,rebounds,under,4.5,caesars,,+115,,0.5,,,0.075,0
+2026-12-26T10:03:45+00:00,opener,NBA,MEM @ LAC,Brandon Ingram,rebounds,under,4.5,hardrockbet,,+120,,0.5,,,0.1,0
+2026-12-26T10:03:45+00:00,window,NBA,MEM @ LAC,Brandon Ingram,rebounds,over,4.5,bet365,+102,+102,0.5,0.5478,4.78,0.0,0.1065,0
+2026-12-26T10:03:45+00:00,window,NBA,MEM @ LAC,Zach Edey,rebounds,under,7.5,fanduel,+104,+104,0.5506,0.5095,-4.1,0.0,0.0394,0
+2026-12-26T10:03:45+00:00,window,NFL,CIN @ IND,Barrett Carter,defense_combinedTackles,over,8.5,caesars,+111,+111,0.4773,0.5,2.27,0.0,0.055,0
+2026-12-26T10:03:45+00:00,window,NFL,CIN @ IND,Barrett Carter,defense_combinedTackles,over,8.5,draftkings,+109,+109,0.4773,0.5,2.27,0.0,0.045,0
+2026-12-26T10:03:45+00:00,window,NFL,CIN @ IND,Barrett Carter,defense_combinedTackles,over,8.5,hardrockbet,+110,+110,0.4773,0.5,2.27,0.0,0.05,0
+2026-12-26T10:03:45+00:00,window,NBA,PHX @ DAL,Zaccharie Risacher,blocks,under,0.5,fliff,+115,+115,0.4824,0.5,1.76,0.0,0.075,1
+2026-12-26T10:03:45+00:00,window,NBA,PHX @ DAL,Zaccharie Risacher,blocks,under,0.5,hardrockbet,+120,+120,0.4824,0.5,1.76,0.0,0.1,0
+2026-12-26T10:03:45+00:00,window,NBA,PHX @ DAL,Zaccharie Risacher,blocks,no,,fliff,+115,+115,0.4824,0.5,1.76,0.0,0.075,1
+2026-12-26T10:03:45+00:00,window,NBA,PHX @ DAL,Zaccharie Risacher,blocks,no,,hardrockbet,+120,+120,0.4824,0.5,1.76,0.0,0.1,0
+2026-12-26T10:05:00+00:00,opener,NFL,NE @ NYJ,Adonai Mitchell,receiving_yards,over,39.5,polymarket,,+143,,0.5,,,0.215,1
+2026-12-26T10:05:00+00:00,opener,NFL,ARI @ NO,Spencer Rattler,passing_yards,over,299.5,polymarket,,+301,,0.49595,,,0.98878,1
+2026-12-26T10:05:00+00:00,opener,NBA,MEM @ LAC,Cedric Coward,assists,over,3.5,fanduel,,+142,,0.42647,,,0.03205,0
+2026-12-26T10:05:00+00:00,opener,NBA,MEM @ LAC,Cedric Coward,assists,over,3.5,novig,,+144,,0.42647,,,0.04058,1
+2026-12-26T10:05:00+00:00,window,NBA,PHX @ DAL,Daniel Gafford,blocks+steals,under,2.5,fliff,-160,-160,0.5658,0.6435,7.77,0.0,0.0457,1
+2026-12-26T10:05:00+00:00,window,NBA,PHX @ DAL,Daniel Gafford,blocks+steals,under,2.5,hardrockbet,-155,-155,0.5696,0.6435,7.39,0.0,0.0586,0
+2026-12-26T10:05:00+00:00,window,NBA,MEM @ LAC,Zach Edey,rebounds,under,7.5,fanatics,-115,-115,0.5095,0.5535,4.39,0.0,0.0347,0
+2026-12-26T10:05:00+00:00,window,NBA,MEM @ LAC,Zach Edey,rebounds,under,7.5,fanduel,+104,+104,0.5095,0.5535,4.39,0.0,0.129,0
+2026-12-26T10:05:00+00:00,window,NBA,MEM @ LAC,Zach Edey,rebounds,under,7.5,espnbet,-105,-105,0.5095,0.5535,4.39,0.0,0.0806,0
+2026-12-26T10:06:15+00:00,opener,NFL,NE @ NYJ,Mack Hollins,receiving_receptions,over,4.5,polymarket,,+233,,0.46209,,,0.53877,1
+2026-12-26T10:06:15+00:00,opener,NFL,NE @ NYJ,Mack Hollins,receiving_yards,over,39.5,polymarket,,+137,,0.5,,,0.185,1
+2026-12-26T10:06:15+00:00,opener,NFL,TEN @ LV,Ashton Jeanty,rushing_yards,over,59.5,polymarket,,+185,,0.5,,,0.425,1
+2026-12-26T10:06:15+00:00,opener,NFL,TEN @ LV,Mike Washington,rushing_yards,over,49.5,polymarket,,+162,,0.5,,,0.31,1
+2026-12-26T10:06:15+00:00,opener,NFL,SF @ KC,Kenneth Walker III,rushing_yards,over,89.5,polymarket,,+143,,0.46898,,,0.13962,1
+2026-12-26T10:06:15+00:00,opener,NFL,JAX @ DAL,Brandon Aubrey,fieldGoals_made,under,1.5,prophetexchange,,+122,,0.4747,,,0.05383,1
+2026-12-26T10:06:15+00:00,window,NFL,LAC @ MIA,Omarion Hampton,receiving_longestReception,over,7.5,caesars,+121,+121,0.4892,0.4655,-2.37,0.0,0.0288,0
+2026-12-26T10:06:15+00:00,window,NFL,JAX @ DAL,J.K. Dobbins,rushing_yards,over,4.5,betmgm,+105,+105,0.5301,0.5109,-1.92,0.0,0.0474,0
+2026-12-26T10:06:15+00:00,window,NBA,MEM @ LAC,Zach Edey,points,under,9.5,novig,+106,+106,0.5172,0.5,-1.72,0.0,0.03,1
+2026-12-26T10:06:15+00:00,window,NBA,MEM @ LAC,Zach Edey,points,under,9.5,prophetexchange,+106,+106,0.5172,0.5,-1.72,0.0,0.03,1
+2026-12-26T10:07:30+00:00,opener,NFL,LAC @ MIA,Greg Dulcich,receiving_yards,over,49.5,polymarket,,+257,,0.5,,,0.785,1
+2026-12-26T10:07:30+00:00,opener,NFL,SF @ KC,Noah Gray,receiving_receptions,over,2.5,polymarket,,+185,,0.56703,,,0.61602,1
+2026-12-26T10:07:30+00:00,opener,NBA,TOR @ ORL,Allen Graves,threePointersMade,no,,bovada,,+200,,0.35241,,,0.05723,0
+2026-12-26T10:07:30+00:00,window,NBA,IND @ UTA,Keyonte George,steals,no,,fliff,+150,+150,0.4124,0.4574,4.5,0.0,0.1435,1
+2026-12-26T10:07:30+00:00,window,NBA,POR @ WAS,Alexandre Sarr,blocks,over,1.5,bet365,+150,+150,0.4773,0.4429,-3.44,0.0,0.1072,0
+2026-12-26T10:07:30+00:00,window,NBA,IND @ UTA,Lauri Markkanen,steals,under,0.5,fliff,+115,+115,0.4676,0.5,3.24,0.0,0.075,1
+2026-12-26T10:07:30+00:00,window,NBA,IND @ UTA,Lauri Markkanen,steals,under,0.5,hardrockbet,+115,+115,0.4676,0.5,3.24,0.0,0.075,0
+2026-12-26T10:07:30+00:00,window,NBA,IND @ UTA,Lauri Markkanen,steals,no,,fliff,+115,+115,0.4676,0.5,3.24,0.0,0.075,1
+2026-12-26T10:07:30+00:00,window,NBA,IND @ UTA,Lauri Markkanen,steals,no,,hardrockbet,+115,+115,0.4676,0.5,3.24,0.0,0.075,0
+2026-12-26T10:07:30+00:00,window,NBA,POR @ WAS,Toumani Camara,steals,yes,,bet365,-172,-172,0.6351,0.6584,2.33,0.0,0.0413,0
+2026-12-26T10:07:30+00:00,window,NBA,IND @ UTA,Kelly Oubre Jr.,blocks,under,0.5,fliff,+120,+120,0.4753,0.4928,1.74,0.0,0.0841,1
+2026-12-26T10:07:30+00:00,window,NBA,IND @ UTA,Kelly Oubre Jr.,blocks,under,0.5,hardrockbet,+125,+125,0.4753,0.4928,1.74,0.0,0.1087,0
+2026-12-26T10:07:30+00:00,window,NBA,IND @ UTA,Kelly Oubre Jr.,blocks,no,,fliff,+120,+120,0.4753,0.4928,1.74,0.0,0.0841,1
+2026-12-26T10:07:30+00:00,window,NBA,IND @ UTA,Kelly Oubre Jr.,blocks,no,,hardrockbet,+125,+125,0.4753,0.4928,1.74,0.0,0.1087,0
+2026-12-26T10:08:45+00:00,opener,NFL,WAS @ MIN,Myles Price,receiving_yards,over,14.5,polymarket,,+107,,0.50421,,,0.04372,1
+2026-12-26T10:08:45+00:00,opener,NFL,CAR @ PIT,Germie Bernard,receiving_yards,over,39.5,polymarket,,+162,,0.5,,,0.31,1
+2026-12-26T10:08:45+00:00,opener,NFL,TB @ ATL,Jalen McMillan,receiving_receptions,over,3.5,polymarket,,+193,,0.5,,,0.465,1
+2026-12-26T10:08:45+00:00,opener,NFL,NE @ NYJ,Braelon Allen,rushing_yards,over,69.5,polymarket,,+149,,0.5,,,0.245,1
+2026-12-26T10:08:45+00:00,opener,NBA,CHA @ ATL,Grayson Allen,points+rebounds,under,17.5,novig,,+108,,0.49239,,,0.02417,1
+2026-12-26T10:08:45+00:00,window,NBA,MEM @ LAC,Zach Edey,points+rebounds,over,17.5,prophetexchange,+101,+101,0.4892,0.5205,3.13,0.0,0.0462,1
+2026-12-26T10:08:45+00:00,window,NBA,IND @ UTA,Kelly Oubre Jr.,blocks,under,0.5,fliff,+120,+120,0.4928,0.4657,-2.71,0.0,0.0246,1
+2026-12-26T10:08:45+00:00,window,NBA,IND @ UTA,Kelly Oubre Jr.,blocks,under,0.5,hardrockbet,+125,+125,0.4928,0.4657,-2.71,0.0,0.0478,0
+2026-12-26T10:08:45+00:00,window,NBA,IND @ UTA,Kelly Oubre Jr.,blocks,no,,fliff,+120,+120,0.4928,0.4657,-2.71,0.0,0.0246,1
+2026-12-26T10:08:45+00:00,window,NBA,IND @ UTA,Kelly Oubre Jr.,blocks,no,,hardrockbet,+125,+125,0.4928,0.4657,-2.71,0.0,0.0478,0
+2026-12-26T10:08:45+00:00,window,NBA,POR @ WAS,Alexandre Sarr,blocks,over,1.5,fanatics,+160,+160,0.4429,0.4175,-2.54,0.0,0.0855,0
+2026-12-26T10:08:45+00:00,window,NBA,POR @ WAS,Alexandre Sarr,blocks,over,1.5,bet365,+150,+150,0.4429,0.4175,-2.54,0.0,0.0437,0
+2026-12-26T10:08:45+00:00,window,NBA,PHX @ DAL,Zaccharie Risacher,blocks,under,0.5,fliff,+115,+115,0.5,0.4771,-2.29,0.0,0.0257,1
+2026-12-26T10:08:45+00:00,window,NBA,PHX @ DAL,Zaccharie Risacher,blocks,under,0.5,hardrockbet,+120,+120,0.5,0.4771,-2.29,0.0,0.0495,0
+2026-12-26T10:08:45+00:00,window,NBA,PHX @ DAL,Zaccharie Risacher,blocks,no,,fliff,+115,+115,0.5,0.4771,-2.29,0.0,0.0257,1
+2026-12-26T10:08:45+00:00,window,NBA,PHX @ DAL,Zaccharie Risacher,blocks,no,,hardrockbet,+120,+120,0.5,0.4771,-2.29,0.0,0.0495,0
+2026-12-26T10:08:45+00:00,window,NBA,TOR @ ORL,Jamal Shead,points+rebounds+assists,under,16.5,fanduel,-106,-106,0.5123,0.5293,1.7,0.0,0.0287,0
+2026-12-26T10:08:45+00:00,window,NBA,MEM @ LAC,Kris Murray,rebounds,under,3.5,caesars,+114,+114,0.4628,0.4783,1.55,0.0,0.0236,0
+2026-12-26T10:10:00+00:00,opener,NFL,CIN @ IND,Jonathan Taylor,rushing_yards,over,69.5,polymarket,,+155,,0.50211,,,0.28037,1
+2026-12-26T10:10:00+00:00,opener,NFL,CAR @ PIT,Jonathon Brooks,rushing_yards,over,29.5,polymarket,,+233,,0.49595,,,0.65153,1
+2026-12-26T10:10:00+00:00,opener,NFL,SF @ KC,Xavier Worthy,receiving_receptions,over,2.5,polymarket,,+319,,0.39105,,,0.63848,1
+2026-12-26T10:10:00+00:00,window,NBA,IND @ UTA,Keyonte George,steals,no,,hardrockbet,+155,+155,0.4574,0.4051,-5.24,0.0,0.0329,0
+2026-12-26T10:10:00+00:00,window,NBA,POR @ WAS,Ja Morant,steals,no,,fliff,+155,+155,0.3702,0.4048,3.45,0.0,0.0322,1
+2026-12-26T10:10:00+00:00,window,NBA,IND @ UTA,Jaren Jackson Jr.,rebounds,under,3.5,kalshi,+129,+129,0.4304,0.4628,3.24,0.0,0.0597,1
+2026-12-26T10:10:00+00:00,window,NFL,TEN @ LV,Ashton Jeanty,receiving_longestReception,over,18.5,caesars,+106,+106,0.4644,0.4967,3.23,0.0,0.0232,0
+2026-12-26T10:11:15+00:00,opener,NFL,NE @ NYJ,Braelon Allen,receiving_yards,over,9.5,kalshi,,+105,,0.5,,,0.025,1
+2026-12-26T10:11:15+00:00,opener,NFL,ARI @ NO,Travis Etienne Jr.,receiving_receptions,over,3.5,polymarket,,+245,,0.4542,,,0.56699,1
+2026-12-26T10:11:15+00:00,opener,NBA,MEM @ LAC,Brandon Ingram,points+rebounds,over,24.5,bet365,,+122,,0.4795,,,0.0645,0
+2026-12-26T10:11:15+00:00,opener,NBA,MEM @ LAC,Cameron Boozer,rebounds+assists,over,9.5,novig,,+115,,0.47755,,,0.02672,1
+2026-12-26T10:11:15+00:00,window,NBA,POR @ WAS,Alexandre Sarr,blocks,over,1.5,espnbet,+105,+105,0.4323,0.5,6.77,0.0,0.025,0
+2026-12-26T10:11:15+00:00,window,NBA,NOP @ BKN,Mikel Brown Jr.,points+rebounds,under,19.5,fanduel,-104,-104,0.5,0.5524,5.24,0.0,0.0836,0
+2026-12-26T10:11:15+00:00,window,NBA,CHA @ ATL,Dennis Schröder,rebounds+assists,over,8.5,hardrockbet,+110,+110,0.4628,0.5,3.72,0.0,0.05,0
+2026-12-26T10:11:15+00:00,window,NBA,MEM @ LAC,Kris Murray,rebounds,under,3.5,fliff,+115,+115,0.4783,0.5,2.17,0.0,0.075,1
+2026-12-26T10:11:15+00:00,window,NBA,MEM @ LAC,Kris Murray,rebounds,under,3.5,caesars,+114,+114,0.4783,0.5,2.17,0.0,0.07,0
+2026-12-26T10:11:15+00:00,window,NBA,CHA @ ATL,Onyeka Okongwu,rebounds+assists,under,9.5,hardrockbet,+110,+110,0.4732,0.4901,1.69,0.0,0.0292,0
+2026-12-26T10:12:30+00:00,opener,NFL,ARI @ NO,Chris Olave,receiving_receptions,over,7.5,polymarket,,+337,,0.4542,,,0.98486,1
+2026-12-26T10:12:30+00:00,opener,NFL,SF @ KC,Kenneth Walker III,rushing_yards,over,89.5,polymarket,,+143,,0.46898,,,0.13962,1
+2026-12-26T10:12:30+00:00,opener,NBA,PHX @ DAL,Khaman Maluach,rebounds,over,7.5,prophetexchange,,+122,,0.46921,,,0.04165,1
+2026-12-26T10:13:45+00:00,opener,NFL,TB @ ATL,Jalen McMillan,receiving_yards,over,39.5,polymarket,,+177,,0.5,,,0.385,1
+2026-12-26T10:13:45+00:00,opener,NFL,CLE @ BAL,Zay Flowers,receiving_receptions,over,6.5,polymarket,,+143,,0.55037,,,0.33739,1
+2026-12-26T10:13:45+00:00,opener,NFL,NE @ NYJ,Eli Raridon,receiving_receptions,over,3.5,polymarket,,+245,,0.4542,,,0.56699,1
+2026-12-26T10:13:45+00:00,opener,NFL,NE @ NYJ,Garrett Wilson,receiving_receptions,over,5.5,polymarket,,+169,,0.50607,,,0.36133,1
+2026-12-26T10:13:45+00:00,opener,NFL,NE @ NYJ,Eli Raridon,receiving_yards,over,29.5,polymarket,,+137,,0.50202,,,0.18979,1
+2026-12-26T10:13:45+00:00,opener,NFL,NE @ NYJ,Hunter Henry,receiving_yards,over,39.5,polymarket,,+137,,0.5,,,0.185,1
+2026-12-26T10:13:45+00:00,opener,NFL,SF @ KC,Kaelon Black,rushing_yards,over,39.5,polymarket,,+193,,0.5,,,0.465,1
+2026-12-26T10:13:45+00:00,opener,NBA,DET @ CHI,Norman Powell,points+assists,over,24.5,novig,,+104,,0.50747,,,0.03524,1
+2026-12-26T10:13:45+00:00,window,NFL,CAR @ PIT,Darnell Washington,receiving_receptions,under,1.5,prophetexchange,-109,-109,0.5372,0.5674,3.02,0.0,0.088,1
+2026-12-26T10:13:45+00:00,window,NFL,CAR @ PIT,Darnell Washington,receiving_receptions,under,1.5,kalshi,-107,-107,0.5372,0.5674,3.02,0.0,0.0978,1
+2026-12-26T10:13:45+00:00,window,NBA,CHA @ ATL,Onyeka Okongwu,rebounds+assists,under,9.5,fanduel,+108,+108,0.4804,0.5,1.96,0.0,0.04,0
+2026-12-26T10:13:45+00:00,window,NBA,CHA @ ATL,Onyeka Okongwu,rebounds+assists,under,9.5,hardrockbet,+110,+110,0.4804,0.5,1.96,0.0,0.05,0
+2026-12-26T10:13:45+00:00,window,NBA,CHA @ ATL,Onyeka Okongwu,rebounds+assists,under,9.5,bovada,+105,+105,0.4804,0.5,1.96,0.0,0.025,0
+2026-12-26T10:15:00+00:00,opener,NFL,ARI @ NO,Trey McBride,receiving_yards,over,89.5,polymarket,,+257,,0.5,,,0.785,1
+2026-12-26T10:15:00+00:00,opener,NFL,TEN @ LV,Tony Pollard,rushing_yards,over,99.5,polymarket,,+116,,0.52119,,,0.12576,1
+2026-12-26T10:15:00+00:00,opener,NFL,SF @ KC,Noah Gray,receiving_yards,over,19.5,polymarket,,+131,,0.5,,,0.155,1
+2026-12-26T10:15:00+00:00,opener,NFL,SF @ KC,Kenneth Walker III,receiving_yards,over,19.5,polymarket,,+107,,0.5,,,0.035,1
+2026-12-26T10:15:00+00:00,opener,NBA,DET @ CHI,Isaac Okoro,rebounds,over,2.5,draftkings,,-113,,0.57397,,,0.0819,0
+2026-12-26T10:15:00+00:00,window,NBA,DET @ CHI,Nic Claxton,rebounds,over,6.5,fanduel,+124,+124,0.4397,0.457,1.73,0.0,0.0236,0
+2026-12-26T10:16:15+00:00,opener,NFL,CIN @ IND,Jonathan Taylor,rushing_yards,over,69.5,polymarket,,+155,,0.50211,,,0.28037,1
+2026-12-26T10:16:15+00:00,opener,NFL,TB @ ATL,Ted Hurst,receiving_receptions,over,4.5,polymarket,,+245,,0.42826,,,0.47749,1
+2026-12-26T10:16:15+00:00,opener,NFL,CLE @ BAL,Zay Flowers,receiving_receptions,over,7.5,polymarket,,+233,,0.55037,,,0.83272,1
+2026-12-26T10:16:15+00:00,opener,NFL,ARI @ NO,Spencer Rattler,passing_touchdowns,over,2.5,polymarket,,+271,,0.52408,,,0.94435,1
+2026-12-26T10:16:15+00:00,opener,NFL,TEN @ LV,Mike Washington,rushing_yards,over,49.5,polymarket,,+162,,0.5,,,0.31,1
+2026-12-26T10:16:15+00:00,window,NBA,NOP @ BKN,Jalen Green,points+rebounds,under,21.5,fanduel,-130,-130,0.5673,0.5824,1.5,0.0,0.0303,0
