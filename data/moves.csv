@@ -13358,3 +13358,18 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-26T03:35:12+00:00,window,NBA,CHA @ ATL,Naz Reid,assists,under,2.5,fanduel,+130,+130,0.4216,0.5,7.84,0.0,0.15,0
 2026-12-26T03:35:12+00:00,window,NBA,CHA @ ATL,Brandon Miller,threePointersMade,under,2.5,novig,+138,+138,0.4628,0.4381,-2.47,0.0,0.0427,1
 2026-12-26T03:35:12+00:00,window,NBA,CHA @ ATL,Dennis Schröder,assists,over,4.5,bet365,+120,+120,0.5217,0.5,-2.17,0.0,0.1,0
+2026-12-26T08:33:57+00:00,window,NBA,NOP @ BKN,Jalen Green,threePointersMade,over,1.5,bet365,-125,-125,0.5,0.575,7.5,0.0,0.0351,0
+2026-12-26T08:33:57+00:00,window,NFL,TEN @ LV,Tre Tucker,receiving_yards,over,33.5,bovada,-114,-114,0.5,0.5659,6.59,0.0,0.0623,0
+2026-12-26T08:33:57+00:00,window,NFL,TEN @ LV,Tre Tucker,receiving_yards,over,33.5,betonline,-114,-114,0.5,0.5659,6.59,0.0,0.0623,0
+2026-12-26T08:33:57+00:00,window,NFL,SF @ KC,Jordan Watkins,touchdowns,yes,,ballybet,+500,+500,0.1411,0.1912,5.01,0.0,0.147,0
+2026-12-26T08:33:57+00:00,window,NFL,SF @ KC,Jordan Watkins,touchdowns,yes,,betparx,+500,+500,0.1411,0.1912,5.01,0.0,0.147,0
+2026-12-26T08:33:57+00:00,window,NFL,SF @ KC,Jordan Watkins,touchdowns,yes,,betrivers,+500,+500,0.1411,0.1912,5.01,0.0,0.147,0
+2026-12-26T08:33:57+00:00,window,NFL,CAR @ PIT,Will Howard,passing_yards,under,176.5,fanduel,-114,-114,0.5101,0.5435,3.35,0.0,0.0203,0
+2026-12-26T08:33:57+00:00,window,NFL,TB @ ATL,Sean Tucker,touchdowns,no,,kalshi,+114,+114,0.48,0.5,2.0,0.0,0.07,1
+2026-12-26T08:33:57+00:00,window,NFL,TB @ ATL,Sean Tucker,touchdowns,no,,novig,+122,+123,0.48,0.5,2.0,-0.2,0.115,1
+2026-12-26T08:33:57+00:00,window,NFL,CIN @ IND,AJ Haulcy,defense_assistedTackles,over,2.5,fliff,+110,+110,0.4716,0.4903,1.87,0.0,0.0296,1
+2026-12-26T08:33:57+00:00,window,NBA,CHA @ ATL,Dyson Daniels,rebounds,over,8.5,novig,+120,+122,0.4422,0.4603,1.81,-0.41,0.0218,1
+2026-12-26T08:33:57+00:00,window,NFL,CIN @ IND,Jordan Battle,defense_assistedTackles,over,2.5,bet365,+110,+110,0.5311,0.5153,-1.58,0.0,0.0821,0
+2026-12-26T08:33:57+00:00,window,NFL,CAR @ PIT,John Metchie III,touchdowns,yes,,betrivers,+750,+750,0.1458,0.1305,-1.53,0.0,0.1092,0
+2026-12-26T08:33:57+00:00,window,NFL,CAR @ PIT,John Metchie III,touchdowns,yes,,ballybet,+750,+750,0.1458,0.1305,-1.53,0.0,0.1092,0
+2026-12-26T08:33:57+00:00,window,NFL,CAR @ PIT,John Metchie III,touchdowns,yes,,betparx,+750,+750,0.1458,0.1305,-1.53,0.0,0.1092,0
