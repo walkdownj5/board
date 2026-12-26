@@ -12877,3 +12877,24 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-25T23:18:23+00:00,window,NBA,OKC @ MIN,Alex Caruso,blocks+steals,over,2.5,betparx,+148,+148,0.3977,0.4373,3.97,0.0,0.0846,0
 2026-12-25T23:18:23+00:00,window,NBA,OKC @ MIN,Alex Caruso,blocks+steals,over,2.5,betrivers,+148,+148,0.3977,0.4373,3.97,0.0,0.0846,0
 2026-12-25T23:18:23+00:00,window,NBA,OKC @ MIN,Alex Caruso,blocks+steals,over,2.5,bet365,+170,+172,0.3655,0.3977,3.21,-0.27,0.0816,0
+2026-12-26T01:44:25+00:00,window,NBA,DEN @ GSW,Brandin Podziemski,assists,over,4.5,bet365,+155,+155,0.5636,0.4196,-14.4,0.0,0.0699,0
+2026-12-26T01:44:25+00:00,window,NFL,TEN @ LV,Tre Tucker,receiving_yards,over,32.5,fliff,-120,-120,0.5,0.5659,6.59,0.0,0.0375,1
+2026-12-26T01:44:25+00:00,window,NFL,ARI @ NO,Carson Beck,passing_touchdowns,no,,novig,+229,+225,0.2854,0.3478,6.24,0.37,0.1304,1
+2026-12-26T01:44:25+00:00,window,NFL,ARI @ NO,Carson Beck,passing_touchdowns,no,,hardrockbet,+220,+220,0.2871,0.3478,6.07,0.0,0.113,0
+2026-12-26T01:44:25+00:00,window,NFL,TEN @ LV,Ashton Jeanty,receiving_yards,over,39.5,kalshi,+109,+109,0.496,0.5411,4.52,0.0,0.131,1
+2026-12-26T01:44:25+00:00,window,NFL,WAS @ MIN,Jaden Bradley,receiving_receptions,no,,bet365,+172,+175,0.4147,0.3727,-4.19,-0.4,0.0249,0
+2026-12-26T01:44:25+00:00,window,NFL,TEN @ LV,Tre Tucker,receiving_yards,over,32.5,draftkings,-115,-114,0.525,0.5659,4.09,-0.22,0.0623,0
+2026-12-26T01:44:25+00:00,window,NBA,DEN @ GSW,Nikola Jokić,rebounds,over,11.5,prophetexchange,+121,+120,0.4283,0.4692,4.09,0.21,0.0323,1
+2026-12-26T01:44:25+00:00,window,NBA,DEN @ GSW,Draymond Green,blocks,over,0.5,bet365,+132,+132,0.4159,0.4541,3.81,0.0,0.0535,0
+2026-12-26T01:44:25+00:00,window,NBA,DEN @ GSW,Draymond Green,blocks,yes,,bet365,+132,+132,0.4159,0.4541,3.81,0.0,0.0535,0
+2026-12-26T01:44:25+00:00,window,NFL,TB @ ATL,Sean Tucker,touchdowns,no,,novig,+122,+123,0.5,0.4656,-3.44,-0.2,0.0382,1
+2026-12-26T01:44:25+00:00,window,NFL,TEN @ LV,Brock Bowers,receiving_receptions,over,6.5,bet365,+130,+130,0.4239,0.4479,2.39,0.0,0.0301,0
+2026-12-26T01:44:25+00:00,window,NFL,CAR @ PIT,Germie Bernard,receiving_longestReception,under,14.5,hardrockbet,-110,-110,0.5586,0.5351,-2.35,0.0,0.0216,0
+2026-12-26T01:44:25+00:00,window,NBA,DEN @ GSW,Derrick Jones Jr.,rebounds,under,4.5,betparx,+108,+107,0.4783,0.5,2.17,0.23,0.035,0
+2026-12-26T01:44:25+00:00,window,NBA,DEN @ GSW,Derrick Jones Jr.,rebounds,under,4.5,betrivers,+108,+107,0.4783,0.5,2.17,0.23,0.035,0
+2026-12-26T01:44:25+00:00,window,NBA,DEN @ GSW,Derrick Jones Jr.,rebounds,under,4.5,sugarhouse,+108,+107,0.4783,0.5,2.17,0.23,0.035,0
+2026-12-26T01:44:25+00:00,window,NFL,NE @ NYJ,Geno Smith,passing_touchdowns,no,,hardrockbet,+275,+275,0.2813,0.3015,2.02,0.0,0.1305,0
+2026-12-26T01:44:25+00:00,window,NFL,NE @ NYJ,Geno Smith,passing_touchdowns,no,,novig,+245,+245,0.2813,0.3015,2.02,0.0,0.04,1
+2026-12-26T01:44:25+00:00,window,NFL,CAR @ PIT,Darnell Washington,receiving_receptions,under,1.5,kalshi,-103,-103,0.5561,0.5372,-1.89,0.0,0.0588,1
+2026-12-26T01:44:25+00:00,window,NFL,CIN @ IND,AJ Haulcy,defense_assistedTackles,over,2.5,draftkings,+119,+119,0.4903,0.4716,-1.87,0.0,0.0328,0
+2026-12-26T01:44:25+00:00,window,NFL,TB @ ATL,Sean Tucker,rushing_longestRush,over,14.5,prophetexchange,-104,-104,0.5044,0.5207,1.63,0.0,0.0214,1
