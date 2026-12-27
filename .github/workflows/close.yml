@@ -72,9 +72,22 @@ jobs:
           git config user.email "scanner@users.noreply.github.com"
           git add -A data/closing.csv || true
           if git diff --staged --quiet; then
-            echo "nothing in the window this hour"
+            echo "nothing to commit"
           else
-            git pull --rebase -q || true
-            git commit -m "closing prices $(date -u '+%Y-%m-%d %H:%M UTC')"
-            git push
+            git commit -q -m "closing prices $(date -u '+%Y-%m-%d %H:%M UTC')"
+            pushed=0
+            for attempt in 1 2 3 4 5; do
+              # --autostash as a belt: anything a job left unstaged is set
+              # aside for the rebase instead of blocking it.
+              if git pull --rebase --autostash -q && git push -q; then
+                pushed=1; break
+              fi
+              echo "push race, attempt $attempt lost; retrying"
+              sleep $((attempt * 5))
+            done
+            if [ "$pushed" != "1" ]; then
+              echo "::error title=commit::lost the push race five times; \
+                this run's data was NOT saved"
+              exit 1
+            fi
           fi
