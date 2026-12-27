@@ -15846,3 +15846,49 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-27T01:11:46+00:00,window,NFL,NE @ NYJ,Geno Smith,passing_touchdowns,no,,hardrockbet,+275,+275,0.2862,0.3019,1.57,0.0,0.1321,0
 2026-12-27T01:11:46+00:00,window,NFL,NE @ NYJ,Geno Smith,passing_touchdowns,no,,kalshi,+252,+252,0.2862,0.3019,1.57,0.0,0.0627,1
 2026-12-27T01:11:46+00:00,window,NFL,NE @ NYJ,Geno Smith,passing_touchdowns,no,,novig,+245,+245,0.2862,0.3019,1.57,0.0,0.0415,1
+2026-12-27T02:52:06+00:00,window,NFL,CAR @ PIT,Darnell Washington,receiving_receptions,under,1.5,betparx,+205,+205,0.5,0.3662,-13.38,0.0,0.1168,0
+2026-12-27T02:52:06+00:00,window,NFL,CAR @ PIT,Darnell Washington,receiving_receptions,under,1.5,betrivers,+205,+205,0.5,0.3662,-13.38,0.0,0.1168,0
+2026-12-27T02:52:06+00:00,window,NFL,CAR @ PIT,Darnell Washington,receiving_receptions,under,1.5,sugarhouse,+205,+205,0.5,0.3662,-13.38,0.0,0.1168,0
+2026-12-27T02:52:06+00:00,window,NBA,MEM @ LAC,Brook Lopez,rebounds,under,4.5,betonline,-179,-179,0.5729,0.6841,11.12,0.0,0.0663,0
+2026-12-27T02:52:06+00:00,window,NFL,TB @ ATL,Daniel Jones,passing_completions,over,19.5,betmgm,+105,+105,0.4579,0.5142,5.63,0.0,0.0541,0
+2026-12-27T02:52:06+00:00,window,NFL,LAC @ MIA,Justin Herbert,passing_yards,over,224.5,kalshi,-112,-112,0.4892,0.5399,5.07,0.0,0.022,1
+2026-12-27T02:52:06+00:00,window,NFL,ARI @ NO,Spencer Rattler,rushing_yards,over,19.5,kalshi,+105,+105,0.4567,0.5,4.33,0.0,0.025,1
+2026-12-27T02:52:06+00:00,window,NFL,LAC @ MIA,Justin Herbert,passing_yards,over,224.5,espnbet,-110,-110,0.5,0.5399,3.99,0.0,0.0307,0
+2026-12-27T02:52:06+00:00,window,NFL,TB @ ATL,ATL,points,home,3.0,mybookie,+100,+100,0.4784,0.5171,3.87,0.0,0.0342,0
+2026-12-27T02:52:06+00:00,window,NFL,ARI @ NO,Spencer Rattler,rushing_yards,over,19.5,espnbet,+105,+105,0.4651,0.5,3.49,0.0,0.025,0
+2026-12-27T02:52:06+00:00,window,NBA,OKC @ HOU,Bennett Stirtz,assists,under,2.5,fanduel,+124,+124,0.5,0.4652,-3.48,0.0,0.042,0
+2026-12-27T02:52:06+00:00,window,NBA,OKC @ HOU,Bennett Stirtz,assists,under,2.5,espnbet,+130,+130,0.5,0.4652,-3.48,0.0,0.0699,0
+2026-12-27T02:52:06+00:00,window,NBA,OKC @ HOU,Bennett Stirtz,assists,under,2.5,fliff,+120,+120,0.5,0.4652,-3.48,0.0,0.0234,1
+2026-12-27T02:52:06+00:00,window,NFL,ARI @ NO,NO,points,home,-7.0,caesars,-107,-107,0.4977,0.5325,3.47,0.0,0.0301,0
+2026-12-27T02:52:06+00:00,window,NFL,ARI @ NO,NO,points,home,-7.0,draftkings,-107,-108,0.4977,0.5325,3.47,0.23,0.0255,0
+2026-12-27T02:52:06+00:00,window,NFL,ARI @ NO,NO,points,home,-7.0,gtbets,-109,-109,0.4977,0.5325,3.47,0.0,0.0209,0
+2026-12-27T02:52:06+00:00,window,NFL,ARI @ NO,NO,points,home,-6.5,bet365,-107,-108,0.4977,0.5325,3.47,0.23,0.0255,0
+2026-12-27T02:52:06+00:00,window,NFL,ARI @ NO,NO,points,home,-6.5,1xbet,-107,-107,0.4977,0.5325,3.47,0.0,0.0301,0
+2026-12-27T02:52:06+00:00,window,NFL,CLE @ BAL,Dylan Sampson,rushing_yards,yes,,fanduel,+110,+110,0.4674,0.5,3.26,0.0,0.05,0
+2026-12-27T02:52:06+00:00,window,NBA,OKC @ HOU,Aday Mara,rebounds,over,10.5,fanduel,+116,+116,0.4413,0.4723,3.1,0.0,0.0202,0
+2026-12-27T02:52:06+00:00,window,NBA,MEM @ LAC,Aaron Gordon,steals,no,,hardrockbet,+125,+125,0.4518,0.4818,3.01,0.0,0.0841,0
+2026-12-27T02:52:06+00:00,window,NBA,MEM @ LAC,Aaron Gordon,steals,no,,betparx,+118,+118,0.4518,0.4818,3.01,0.0,0.0504,0
+2026-12-27T02:52:06+00:00,window,NBA,MEM @ LAC,Aaron Gordon,steals,no,,betrivers,+118,+118,0.4518,0.4818,3.01,0.0,0.0504,0
+2026-12-27T02:52:06+00:00,window,NBA,MEM @ LAC,MEM,points,under,114.5,polymarket,+112,+112,0.5164,0.4866,-2.98,0.0,0.0316,1
+2026-12-27T02:52:06+00:00,window,NFL,LAC @ MIA,Josh Uche,defense_sacks,over,0.5,betonline,+275,+275,0.2626,0.2917,2.9,0.0,0.0937,0
+2026-12-27T02:52:06+00:00,window,NFL,LAC @ MIA,Josh Uche,defense_sacks,over,0.5,bovada,+275,+275,0.2626,0.2917,2.9,0.0,0.0937,0
+2026-12-27T02:52:06+00:00,window,NFL,LAC @ MIA,Josh Uche,defense_sacks,yes,,betonline,+275,+275,0.2626,0.2917,2.9,0.0,0.0937,0
+2026-12-27T02:52:06+00:00,window,NFL,LAC @ MIA,Josh Uche,defense_sacks,yes,,bovada,+275,+275,0.2626,0.2917,2.9,0.0,0.0937,0
+2026-12-27T02:52:06+00:00,window,NBA,MEM @ LAC,Brook Lopez,assists,under,1.5,betparx,-139,-137,0.5668,0.5951,2.83,-0.35,0.0294,0
+2026-12-27T02:52:06+00:00,window,NBA,MEM @ LAC,Brook Lopez,assists,under,1.5,betrivers,-139,-137,0.5668,0.5951,2.83,-0.35,0.0294,0
+2026-12-27T02:52:06+00:00,window,NBA,MEM @ LAC,Brook Lopez,assists,under,1.5,sugarhouse,-139,-137,0.5668,0.5951,2.83,-0.35,0.0294,0
+2026-12-27T02:52:06+00:00,window,NFL,TB @ ATL,YaYa Diaby,defense_sacks,over,0.5,betonline,+225,+225,0.2917,0.3188,2.71,0.0,0.0361,0
+2026-12-27T02:52:06+00:00,window,NFL,TB @ ATL,YaYa Diaby,defense_sacks,over,0.5,bovada,+225,+225,0.2917,0.3188,2.71,0.0,0.0361,0
+2026-12-27T02:52:06+00:00,window,NFL,TB @ ATL,YaYa Diaby,defense_sacks,yes,,betonline,+225,+225,0.2917,0.3188,2.71,0.0,0.0361,0
+2026-12-27T02:52:06+00:00,window,NFL,TB @ ATL,YaYa Diaby,defense_sacks,yes,,bovada,+225,+225,0.2917,0.3188,2.71,0.0,0.0361,0
+2026-12-27T02:52:06+00:00,window,NBA,MEM @ LAC,Aaron Gordon,steals,under,0.5,hardrockbet,+125,+125,0.4446,0.47,2.54,0.0,0.0575,0
+2026-12-27T02:52:06+00:00,window,NBA,MEM @ LAC,Aaron Gordon,steals,under,0.5,betparx,+118,+118,0.4446,0.47,2.54,0.0,0.0246,0
+2026-12-27T02:52:06+00:00,window,NBA,MEM @ LAC,Aaron Gordon,steals,under,0.5,betrivers,+118,+118,0.4446,0.47,2.54,0.0,0.0246,0
+2026-12-27T02:52:06+00:00,window,NFL,SF @ KC,George Kittle,touchdowns,no,,novig,-156,-156,0.6051,0.6293,2.42,0.0,0.0326,1
+2026-12-27T02:52:06+00:00,window,NFL,CAR @ PIT,Michael Pittman Jr.,receiving_receptions,no,,hardrockbet,+210,+210,0.3399,0.3631,2.33,0.0,0.1257,0
+2026-12-27T02:52:06+00:00,window,NFL,CLE @ BAL,Dylan Sampson,rushing_yards,over,0.5,fanduel,+110,+110,0.4674,0.4892,2.18,0.0,0.0273,0
+2026-12-27T02:52:06+00:00,window,NFL,CAR @ PIT,Rico Dowdle,receiving_yards,over,9.5,kalshi,+105,+105,0.487,0.5043,1.73,0.0,0.0339,1
+2026-12-27T02:52:06+00:00,window,NFL,JAX @ DAL,CeeDee Lamb,receiving_receptions,under,6.5,fanduel,+124,+124,0.4403,0.457,1.67,0.0,0.0236,0
+2026-12-27T02:52:06+00:00,window,NFL,CLE @ BAL,Harold Fannin Jr.,receiving_receptions,over,5.5,espnbet,+120,+120,0.449,0.4655,1.65,0.0,0.0241,0
+2026-12-27T02:52:06+00:00,window,NFL,SF @ KC,Xavier Worthy,receiving_yards,over,14.5,kalshi,+109,+109,0.4877,0.504,1.64,0.0,0.0535,1
+2026-12-27T02:52:06+00:00,window,NFL,NE @ NYJ,Geno Smith,passing_touchdowns,no,,hardrockbet,+275,+275,0.3019,0.2862,-1.57,0.0,0.0733,0
