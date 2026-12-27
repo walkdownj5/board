@@ -80,6 +80,18 @@ jobs:
           if git diff --staged --quiet; then
             echo "no change"
           else
-            git commit -m "plays + paper log $(date -u '+%Y-%m-%d %H:%M UTC')"
-            git push
+            git commit -q -m "plays + paper log $(date -u '+%Y-%m-%d %H:%M UTC')"
+            pushed=0
+            for attempt in 1 2 3 4 5; do
+              if git pull --rebase --autostash -q && git push -q; then
+                pushed=1; break
+              fi
+              echo "push race, attempt $attempt lost; retrying"
+              sleep $((attempt * 5))
+            done
+            if [ "$pushed" != "1" ]; then
+              echo "::error title=commit::lost the push race five times; \
+                this scan's plays and paper log were NOT saved"
+              exit 1
+            fi
           fi
