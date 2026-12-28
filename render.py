@@ -676,7 +676,7 @@ def ladder(offers, fair):
     return "".join(out)
 
 
-def render(rows, unit, leagues):
+def render(rows, unit, leagues, feed_errors=None):
     now=datetime.now()
     groups=group(rows)
     allbooks=sorted({r["venue"] for r in rows})
@@ -762,7 +762,21 @@ def render(rows, unit, leagues):
         p.append(f'<button aria-pressed="false" onclick="filt(\'{b}\',this)">{html.escape(b)}</button>')
     p.append("</div></div>")
 
-    if not groups:
+    if not groups and feed_errors:
+        # An empty board because the feed broke looks identical to an empty
+        # board because nothing qualified, and for two days in December it
+        # was the first one while the page cheerfully said the second. Say
+        # which it is.
+        p.append(f"""<div class="wrap"><div style="border:1px solid var(--rose);
+        border-radius:5px;padding:50px 24px;text-align:center;color:var(--slate);
+        line-height:1.8"><b style="display:block;color:var(--rose);
+        font:600 20px Barlow Condensed,sans-serif;margin-bottom:8px">
+        The odds feed did not answer</b>This board is empty because the data
+        did not arrive, not because nothing qualified.<br>
+        Failed: {html.escape(', '.join(feed_errors))}.<br>
+        Check the API key before reading anything into the blank page.
+        </div></div>""")
+    elif not groups:
         p.append("""<div class="wrap"><div style="border:1px solid var(--rule);
         border-radius:5px;padding:50px 24px;text-align:center;color:var(--slate);
         line-height:1.8"><b style="display:block;color:var(--bone);
@@ -1063,6 +1077,7 @@ def main():
                and l.strip().upper() not in skip]
 
     payloads = []
+    feed_errors = []
     if args.from_raw:
         import glob, json
         for f in sorted(glob.glob(os.path.join(os.path.expanduser(args.from_raw), "*.json"))):
@@ -1097,6 +1112,7 @@ def main():
                     skipped.append(lg)
             except RuntimeError as e:
                 skipped.append(f"{lg}(err)")
+                feed_errors.append(lg)
             time.sleep(args.sleep)
         if skipped:
             print(f"  no games today: {', '.join(skipped)}")
@@ -1120,7 +1136,8 @@ def main():
 
     rows = sorted(seen.values(), key=lambda r: -r["ev"])[:args.top]
     out = Path(os.path.expanduser(args.out))
-    out.write_text(render(rows, args.unit, ",".join(leagues)), encoding="utf-8")
+    out.write_text(render(rows, args.unit, ",".join(leagues),
+                          feed_errors=feed_errors), encoding="utf-8")
     print(f"\nwrote {len(rows)} plays to {out}")
     print(f"open it with:  xdg-open {out}")
     return 0
