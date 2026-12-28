@@ -18341,3 +18341,18 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-28T05:41:10+00:00,opener,NBA,GSW @ PHX,Yaxel Lendeborg,assists,over,4.5,prophetexchange,,+107,,0.5,,,0.035,1
 2026-12-28T05:42:25+00:00,opener,NFL,BAL @ CIN,Justice Hill,rushing_attempts,over,8.5,fanduel,,+106,,0.50882,,,0.04817,0
 2026-12-28T05:42:25+00:00,opener,NBA,GSW @ PHX,Gui Santos,assists,under,2.5,hardrockbet,,+130,,0.5,,,0.15,0
+2026-12-28T09:41:53+00:00,window,NFL,BAL @ CIN,Joe Burrow,passing_yards,under,277.5,fanduel,-114,-114,0.5,0.573,7.3,0.0,0.0757,0
+2026-12-28T09:41:53+00:00,window,NFL,BAL @ CIN,BAL,points,over,21.5,fanduel,-104,-104,0.4825,0.5328,5.03,0.0,0.0451,0
+2026-12-28T09:41:53+00:00,window,NFL,BAL @ CIN,Justice Hill,rushing_attempts,under,8.5,draftkings,-109,-108,0.5,0.5489,4.89,-0.23,0.0572,0
+2026-12-28T09:41:53+00:00,window,NFL,BAL @ CIN,Justice Hill,rushing_attempts,under,8.5,hardrockbet,-110,-110,0.5,0.5489,4.89,0.0,0.048,0
+2026-12-28T09:41:53+00:00,window,NBA,NOP @ TOR,Collin Murray-Boyles,threePointersMade,over,0.5,novig,+100,-102,0.5,0.5217,2.17,0.5,0.0331,1
+2026-12-28T09:41:53+00:00,window,NBA,NOP @ TOR,Collin Murray-Boyles,threePointersMade,yes,,novig,+100,-102,0.5,0.5217,2.17,0.5,0.0331,1
+2026-12-28T09:41:53+00:00,window,NBA,NOP @ TOR,Immanuel Quickley,points+rebounds+assists,over,31.5,novig,+104,+104,0.4897,0.5086,1.89,0.0,0.0375,1
+2026-12-28T09:41:53+00:00,window,NFL,NYG @ DET,Jevon Holland,defense_assistedTackles,over,2.5,bet365,+125,+125,0.505,0.4897,-1.54,0.0,0.1017,0
+2026-12-28T09:41:53+00:00,window,NFL,NYG @ DET,Jared Goff,passing_completions,under,22.5,betmgm,-105,-105,0.512,0.5273,1.53,0.0,0.0294,0
+2026-12-28T09:41:53+00:00,window,NFL,WAS @ JAX,WAS,points,away,,unibet,+325,+325,0.2313,0.2465,1.52,0.0,0.0474,0
+2026-12-28T09:41:53+00:00,window,NFL,WAS @ JAX,WAS,points,away,,betparx,+325,+325,0.2313,0.2465,1.52,0.0,0.0474,0
+2026-12-28T09:41:53+00:00,window,NFL,WAS @ JAX,WAS,points,away,,ballybet,+325,+325,0.2313,0.2465,1.52,0.0,0.0474,0
+2026-12-28T09:41:53+00:00,window,NFL,WAS @ JAX,WAS,points,away,,betrivers,+325,+325,0.2313,0.2465,1.52,0.0,0.0474,0
+2026-12-28T09:41:53+00:00,window,NFL,WAS @ JAX,WAS,points,away,,sugarhouse,+325,+325,0.2313,0.2465,1.52,0.0,0.0474,0
+2026-12-28T09:41:53+00:00,window,NFL,WAS @ JAX,WAS,points,away,,marathonbet,+325,+325,0.2313,0.2465,1.52,0.0,0.0474,0
