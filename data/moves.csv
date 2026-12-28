@@ -18495,3 +18495,29 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-28T14:44:42+00:00,window,NBA,GSW @ PHX,Khaman Maluach,rebounds,over,7.5,betparx,+110,+110,0.4381,0.5192,8.11,0.0,0.0902,0
 2026-12-28T14:44:42+00:00,window,NBA,GSW @ PHX,Khaman Maluach,rebounds,over,7.5,sugarhouse,+110,+110,0.4381,0.5192,8.11,0.0,0.0902,0
 2026-12-28T14:44:42+00:00,window,NBA,GSW @ PHX,Khaman Maluach,rebounds,over,7.5,betrivers,+110,+110,0.4397,0.5192,7.94,0.0,0.0902,0
+2026-12-28T20:46:19+00:00,window,NFL,SEA @ CAR,Sam Darnold,passing_yards,under,222.5,fanduel,-114,-114,0.5,0.5945,9.45,0.0,0.116,0
+2026-12-28T20:46:19+00:00,window,NFL,SEA @ CAR,Sam Darnold,passing_yards,under,222.5,fliff,-120,-120,0.5,0.5945,9.45,0.0,0.0899,1
+2026-12-28T20:46:19+00:00,window,NFL,KC @ LAC,Rashee Rice,receiving_yards,under,43.5,fanduel,-114,-114,0.5,0.5882,8.82,0.0,0.1041,0
+2026-12-28T20:46:19+00:00,window,NFL,KC @ LAC,Rashee Rice,receiving_yards,under,43.5,hardrockbet,-115,-115,0.5,0.5882,8.82,0.0,0.0996,0
+2026-12-28T20:46:19+00:00,window,NFL,KC @ LAC,Rashee Rice,receiving_yards,under,43.5,caesars,-114,-114,0.5,0.5882,8.82,0.0,0.1041,0
+2026-12-28T20:46:19+00:00,window,NFL,KC @ LAC,Josh Downs,receiving_yards,under,39.5,fanduel,-114,-114,0.5,0.5859,8.59,0.0,0.0999,0
+2026-12-28T20:46:19+00:00,window,NFL,KC @ LAC,Omarion Hampton,rushing_yards,under,59.5,fanduel,-114,-114,0.512,0.5859,7.39,0.0,0.0999,0
+2026-12-28T20:46:19+00:00,window,NFL,BAL @ CIN,Chase Brown,rushing+receiving_yards,under,68.5,hardrockbet,-115,-115,0.5108,0.5814,7.05,0.0,0.0869,0
+2026-12-28T20:46:19+00:00,window,NFL,NYG @ DET,J.J. McCarthy,passing_yards,over,227.5,betparx,-114,-114,0.498,0.5491,5.11,0.0,0.0307,0
+2026-12-28T20:46:19+00:00,window,NFL,NYG @ DET,J.J. McCarthy,passing_yards,over,227.5,betrivers,-115,-115,0.498,0.5491,5.11,0.0,0.0265,0
+2026-12-28T20:46:19+00:00,window,NFL,NYG @ DET,J.J. McCarthy,passing_yards,over,227.5,sugarhouse,-114,-114,0.498,0.5491,5.11,0.0,0.0307,0
+2026-12-28T20:46:19+00:00,window,NFL,NYG @ DET,J.J. McCarthy,passing_yards,over,220.5,fanatics,-115,-115,0.498,0.5491,5.11,0.0,0.0265,0
+2026-12-28T20:46:19+00:00,window,NFL,NYG @ DET,J.J. McCarthy,passing_yards,over,225.5,hardrockbet,-115,-115,0.5,0.5491,4.91,0.0,0.0265,0
+2026-12-28T20:46:19+00:00,window,NFL,NYG @ DET,J.J. McCarthy,passing_yards,over,225.5,caesars,-114,-114,0.5,0.5491,4.91,0.0,0.0307,0
+2026-12-28T20:46:19+00:00,window,NFL,NYG @ DET,Jared Goff,passing_attempts,under,32.5,betparx,-113,-114,0.5103,0.5554,4.5,0.22,0.0426,0
+2026-12-28T20:46:19+00:00,window,NFL,NYG @ DET,Jared Goff,passing_attempts,under,32.5,betrivers,-114,-115,0.5103,0.5554,4.5,0.22,0.0383,0
+2026-12-28T20:46:19+00:00,window,NFL,NYG @ DET,Jared Goff,passing_attempts,under,32.5,sugarhouse,-113,-114,0.5103,0.5554,4.5,0.22,0.0426,0
+2026-12-28T20:46:19+00:00,window,NBA,MIN @ DEN,Christian Braun,threePointersMade,over,1.5,prophetexchange,+150,+148,0.3753,0.4146,3.93,0.32,0.0283,1
+2026-12-28T20:46:19+00:00,window,NBA,MIN @ DEN,Cameron Johnson,points,over,12.5,betonline,-101,+100,0.4807,0.5142,3.35,-0.25,0.0284,0
+2026-12-28T20:46:19+00:00,window,NBA,GSW @ PHX,Brandon Williams,points,over,12.5,draftkings,+100,+101,0.4818,0.5151,3.33,-0.25,0.0354,0
+2026-12-28T20:46:19+00:00,window,NBA,GSW @ PHX,Collin Gillespie,rebounds,over,3.5,novig,+135,+138,0.4502,0.4297,-2.05,-0.54,0.0227,1
+2026-12-28T20:46:19+00:00,window,NFL,BAL @ CIN,Chase Brown,rushing_attempts,under,11.5,fanduel,-102,-102,0.5,0.5197,1.97,0.0,0.0292,0
+2026-12-28T20:46:19+00:00,window,NBA,GSW @ PHX,Brandon Williams,steals,no,,hardrockbet,+150,+150,0.3898,0.4082,1.84,0.0,0.0204,0
+2026-12-28T20:46:19+00:00,window,NBA,CLE @ BOS,Meleek Thomas,points+rebounds+assists,over,12.5,novig,+108,+108,0.4783,0.4946,1.63,0.0,0.0288,1
+2026-12-28T20:46:19+00:00,window,NFL,WAS @ JAX,WAS,points,away,6.5,fliff,+100,+100,0.5,0.5161,1.61,0.0,0.0321,1
+2026-12-28T20:46:19+00:00,window,NFL,WAS @ JAX,JAX,points,home,-7.5,novig,+115,+115,0.5,0.4839,-1.61,0.0,0.0405,1
