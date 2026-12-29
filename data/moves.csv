@@ -19427,3 +19427,24 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-29T06:48:36+00:00,window,NBA,SAS @ MEM,Victor Wembanyama,rebounds+assists,under,14.5,betrivers,-124,-124,0.6055,0.5801,-2.54,0.0,0.0479,0
 2026-12-29T06:48:36+00:00,window,NBA,HOU @ LAL,Luka Dončić,assists,under,6.5,prophetexchange,+126,+126,0.5,0.4753,-2.47,0.0,0.0743,1
 2026-12-29T06:48:36+00:00,window,NBA,HOU @ LAL,Luka Dončić,assists,under,6.5,hardrockbet,+115,+115,0.5,0.4753,-2.47,0.0,0.022,0
+2026-12-29T12:22:30+00:00,window,NFL,SEA @ CAR,Chuba Hubbard,receiving_yards,under,19.5,fanduel,-114,-114,0.5108,0.5889,7.8,0.0,0.1054,0
+2026-12-29T12:22:30+00:00,window,NFL,KC @ LAC,Charlie Kolar,receiving_yards,under,22.5,fanduel,-114,-114,0.5108,0.5779,6.71,0.0,0.0848,0
+2026-12-29T12:22:30+00:00,window,NFL,KC @ LAC,Charlie Kolar,receiving_yards,under,22.5,espnbet,-120,-120,0.5108,0.5779,6.71,0.0,0.0594,0
+2026-12-29T12:22:30+00:00,window,NBA,PHI @ SAC,Joel Embiid,assists,under,3.5,betrivers,+110,+110,0.4234,0.4892,6.58,0.0,0.0273,0
+2026-12-29T12:22:30+00:00,window,NBA,PHI @ SAC,Joel Embiid,assists,under,3.5,betparx,+110,+110,0.4234,0.4892,6.58,0.0,0.0273,0
+2026-12-29T12:22:30+00:00,window,NBA,PHI @ SAC,Joel Embiid,assists,under,3.5,sugarhouse,+110,+110,0.4234,0.4892,6.58,0.0,0.0273,0
+2026-12-29T12:22:30+00:00,window,NBA,BKN @ POR,Toumani Camara,rebounds+assists,under,6.5,espnbet,+110,+110,0.4441,0.5,5.58,0.0,0.05,0
+2026-12-29T12:22:30+00:00,window,NBA,PHI @ SAC,LeBron James,rebounds,under,6.5,betrivers,-110,-109,0.4897,0.5433,5.37,-0.23,0.0418,0
+2026-12-29T12:22:30+00:00,window,NBA,PHI @ SAC,LeBron James,rebounds,under,6.5,betparx,-109,-109,0.4897,0.5433,5.37,0.0,0.0418,0
+2026-12-29T12:22:30+00:00,window,NBA,PHI @ SAC,LeBron James,rebounds,under,6.5,sugarhouse,-109,-109,0.4897,0.5433,5.37,0.0,0.0418,0
+2026-12-29T12:22:30+00:00,window,NBA,MIA @ DAL,Ryan Conwell,rebounds,over,2.5,bet365,+190,+195,0.4115,0.3724,-3.91,-0.58,0.0987,0
+2026-12-29T12:22:30+00:00,window,NFL,KC @ LAC,Kenneth Walker III,rushing+receiving_yards,under,103.5,fanduel,-114,-114,0.5501,0.5859,3.58,0.0,0.0999,0
+2026-12-29T12:22:30+00:00,window,NFL,KC @ LAC,Kenneth Walker III,rushing+receiving_yards,under,103.5,fliff,-120,-120,0.5501,0.5859,3.58,0.0,0.0742,1
+2026-12-29T12:22:30+00:00,window,NFL,KC @ LAC,Emmett Johnson,rushing+receiving_yards,under,32.5,fanduel,-114,-114,0.5553,0.5859,3.06,0.0,0.0999,0
+2026-12-29T12:22:30+00:00,window,NBA,MIA @ DAL,Cooper Flagg,points,over,30.5,novig,+113,+113,0.4699,0.5,3.01,0.0,0.065,1
+2026-12-29T12:22:30+00:00,window,NBA,HOU @ LAL,LAL,points,home,2.5,novig,+106,+108,0.4931,0.5193,2.62,-0.47,0.0802,1
+2026-12-29T12:22:30+00:00,window,NBA,HOU @ LAL,LAL,points,home,2.5,prophetexchange,+101,+103,0.4931,0.5193,2.62,-0.49,0.0543,1
+2026-12-29T12:22:30+00:00,window,NBA,CHI @ ATL,Norman Powell,points+assists,over,22.5,novig,+102,+102,0.4848,0.5108,2.6,0.0,0.0319,1
+2026-12-29T12:22:30+00:00,window,NFL,WAS @ JAX,Jayden Daniels,passing_touchdowns,no,,hardrockbet,+200,+195,0.3357,0.3605,2.48,0.56,0.0634,0
+2026-12-29T12:22:30+00:00,window,NBA,BKN @ POR,Deni Avdija,points,over,24.5,bet365,+122,+122,0.4858,0.4629,-2.29,0.0,0.0276,0
+2026-12-29T12:22:30+00:00,window,NBA,MIA @ DAL,Pelle Larsson,rebounds,over,3.5,novig,+160,+163,0.3976,0.4181,2.05,-0.44,0.0996,1
