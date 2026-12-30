@@ -21449,3 +21449,41 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-30T19:04:43+00:00,opener,NBA,NYK @ UTA,Lauri Markkanen,rebounds,over,7.5,kalshi,,+146,,0.52816,,,0.29927,1
 2026-12-30T19:04:43+00:00,window,NBA,PHI @ PHX,VJ Edgecombe,points,over,15.5,novig,+104,+104,0.4594,0.5,4.06,0.0,0.02,1
 2026-12-30T19:04:43+00:00,window,NBA,WAS @ TOR,Jamal Shead,assists,over,6.5,bet365,+122,+122,0.4477,0.4628,1.5,0.0,0.0273,0
+2026-12-30T22:44:45+00:00,window,NBA,HOU @ GSW,Jabari Smith Jr.,threePointersMade,over,2.5,bet365,+175,+175,0.6141,0.3824,-23.17,0.0,0.0517,0
+2026-12-30T22:44:45+00:00,window,NBA,NYK @ UTA,Josh Hart,rebounds,under,6.5,fanatics,+105,+105,0.4366,0.5511,11.44,0.0,0.1297,0
+2026-12-30T22:44:45+00:00,window,NBA,HOU @ GSW,Reed Sheppard,points,over,9.5,bet365,-116,-116,0.5,0.5915,9.15,0.0,0.1014,0
+2026-12-30T22:44:45+00:00,window,NBA,HOU @ GSW,Reed Sheppard,steals,over,1.5,bet365,+110,+110,0.4202,0.4948,7.46,0.0,0.0391,0
+2026-12-30T22:44:45+00:00,window,NFL,BAL @ CIN,Samaje Perine,rushing_attempts,over,8.5,bet365,-111,-111,0.4783,0.5459,6.76,0.0,0.0377,0
+2026-12-30T22:44:45+00:00,window,NFL,NO @ ATL,Juwan Johnson,receiving_receptions,under,2.5,fliff,+125,+125,0.4026,0.4699,6.73,0.0,0.0573,1
+2026-12-30T22:44:45+00:00,window,NFL,KC @ LAC,Omarion Hampton,rushing_yards,under,57.5,hardrockbet,-115,-115,0.4989,0.5653,6.63,0.0,0.0568,0
+2026-12-30T22:44:45+00:00,window,NFL,KC @ LAC,Omarion Hampton,rushing_yards,under,57.5,caesars,-118,-118,0.4989,0.5653,6.63,0.0,0.0443,0
+2026-12-30T22:44:45+00:00,window,NBA,HOU @ GSW,Reed Sheppard,points+rebounds,under,13.5,fanatics,-105,-105,0.4848,0.5498,6.5,0.0,0.0734,0
+2026-12-30T22:44:45+00:00,window,NFL,BAL @ CIN,Samaje Perine,rushing_longestRush,under,12.5,draftkings,-124,-123,0.5217,0.5843,6.26,-0.2,0.0593,0
+2026-12-30T22:44:45+00:00,window,NFL,LA @ TB,Chris Godwin,touchdowns,yes,,betmgm,+650,+650,0.0905,0.1405,5.01,0.0,0.0541,0
+2026-12-30T22:44:45+00:00,window,NBA,NOP @ DET,Ausar Thompson,rebounds,over,8.5,caesars,+109,+109,0.4505,0.4957,4.52,0.0,0.036,0
+2026-12-30T22:44:45+00:00,window,NFL,KC @ LAC,Kenneth Walker III,rushing_yards,under,89.5,betparx,-114,-114,0.5,0.5446,4.46,0.0,0.0224,0
+2026-12-30T22:44:45+00:00,window,NFL,KC @ LAC,Kenneth Walker III,rushing_yards,under,89.5,betrivers,-114,-114,0.5,0.5446,4.46,0.0,0.0224,0
+2026-12-30T22:44:45+00:00,window,NFL,KC @ LAC,Kenneth Walker III,rushing_yards,under,89.5,sugarhouse,-114,-114,0.5,0.5446,4.46,0.0,0.0224,0
+2026-12-30T22:44:45+00:00,window,NBA,PHI @ PHX,Jaylen Brown,threePointersMade,over,1.5,bet365,+145,+145,0.3838,0.4196,3.58,0.0,0.028,0
+2026-12-30T22:44:45+00:00,window,NBA,NYK @ UTA,Svi Mykhailiuk,rebounds,over,2.5,bet365,+120,+120,0.4561,0.4915,3.54,0.0,0.0812,0
+2026-12-30T22:44:45+00:00,window,NBA,HOU @ GSW,Georges Niang,rebounds,over,2.5,bet365,+105,+105,0.4655,0.5,3.45,0.0,0.025,0
+2026-12-30T22:44:45+00:00,window,NFL,KC @ LAC,Kenneth Walker III,rushing_yards,over,85.5,fanatics,-110,-110,0.5,0.5343,3.43,0.0,0.02,0
+2026-12-30T22:44:45+00:00,window,NFL,KC @ LAC,Kenneth Walker III,rushing_yards,over,84.5,espnbet,-110,-110,0.5,0.5343,3.43,0.0,0.02,0
+2026-12-30T22:44:45+00:00,window,NFL,BAL @ CIN,Jacoby Brissett,passing_yards,under,224.5,kalshi,+119,+119,0.5343,0.504,-3.03,0.0,0.1039,1
+2026-12-30T22:44:45+00:00,window,NBA,HOU @ GSW,Gui Santos,assists,over,2.5,bet365,-125,-125,0.5561,0.5858,2.97,0.0,0.0544,0
+2026-12-30T22:44:45+00:00,window,NBA,HOU @ GSW,Gui Santos,rebounds+assists,over,7.5,bet365,+115,+115,0.4594,0.487,2.76,0.0,0.0471,0
+2026-12-30T22:44:45+00:00,window,NBA,WAS @ TOR,RJ Barrett,steals,under,0.5,betparx,+130,+128,0.4268,0.4516,2.48,0.38,0.0296,0
+2026-12-30T22:44:45+00:00,window,NBA,WAS @ TOR,Jakob Poeltl,steals,under,1.5,betparx,-200,-200,0.685,0.7071,2.21,0.0,0.0607,0
+2026-12-30T22:44:45+00:00,window,NBA,WAS @ TOR,Jakob Poeltl,steals,under,1.5,betrivers,-200,-200,0.685,0.7071,2.21,0.0,0.0607,0
+2026-12-30T22:44:45+00:00,window,NFL,LA @ TB,Sean Tucker,receiving_receptions,over,1.5,bet365,+140,+140,0.4066,0.4273,2.07,0.0,0.0255,0
+2026-12-30T22:44:45+00:00,window,NFL,KC @ LAC,Omarion Hampton,rushing_yards,under,56.5,fanduel,-114,-114,0.5458,0.5653,1.95,0.0,0.0611,0
+2026-12-30T22:44:45+00:00,window,NFL,KC @ LAC,Omarion Hampton,rushing_yards,under,58.5,fliff,-120,-120,0.5458,0.5653,1.95,0.0,0.0363,1
+2026-12-30T22:44:45+00:00,window,NFL,KC @ LAC,Omarion Hampton,rushing_yards,under,54.5,espnbet,+100,+100,0.5458,0.5653,1.95,0.0,0.1305,0
+2026-12-30T22:44:45+00:00,window,NBA,BOS @ CHI,Derrick White,steals,over,1.5,hardrockbet,+175,+175,0.3548,0.3724,1.76,0.0,0.0242,0
+2026-12-30T22:44:45+00:00,window,NBA,WAS @ TOR,RJ Barrett,steals,no,,betparx,+130,+128,0.4353,0.4516,1.62,0.38,0.0296,0
+2026-12-30T22:44:45+00:00,window,NFL,BAL @ CIN,BAL,points,away,10.5,prophetexchange,+108,+109,0.5046,0.4885,-1.6,-0.23,0.021,1
+2026-12-30T22:44:45+00:00,window,NBA,PHI @ PHX,Jordan Goodwin,points,over,9.5,bet365,+120,+120,0.4858,0.4698,-1.6,0.0,0.0336,0
+2026-12-30T22:44:45+00:00,window,NBA,WAS @ TOR,Trae Young,doubleDouble,yes,,bet365,+190,+190,0.3807,0.3649,-1.59,0.0,0.0581,0
+2026-12-30T22:44:45+00:00,window,NBA,NYK @ UTA,Brice Sensabaugh,threePointersMade,over,1.5,betparx,+118,+117,0.463,0.4783,1.53,0.21,0.038,0
+2026-12-30T22:44:45+00:00,window,NBA,NYK @ UTA,Brice Sensabaugh,threePointersMade,over,1.5,sugarhouse,+118,+117,0.463,0.4783,1.53,0.21,0.038,0
+2026-12-30T22:44:45+00:00,window,NFL,KC @ LAC,Justin Herbert,passing_yards,over,224.5,kalshi,+109,+109,0.4808,0.496,1.51,0.0,0.0365,1
