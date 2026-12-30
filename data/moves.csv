@@ -20838,3 +20838,22 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-30T03:16:04+00:00,opener,NBA,HOU @ LAL,Ziaire Williams,points,over,6.5,hardrockbet,,+110,,0.5,,,0.05,0
 2026-12-30T03:16:04+00:00,opener,NBA,NOP @ DET,Derik Queen,points,under,8.5,prophetexchange,,+111,,0.5,,,0.055,1
 2026-12-30T03:16:04+00:00,opener,NBA,NOP @ DET,Ausar Thompson,blocks,over,1.5,prophetexchange,,+158,,0.5,,,0.29,1
+2026-12-30T08:38:28+00:00,window,NFL,KC @ LAC,Emmett Johnson,rushing+receiving_yards,under,32.5,betmgm,-120,-120,0.5078,0.5879,8.02,0.0,0.0779,0
+2026-12-30T08:38:28+00:00,window,NFL,KC @ LAC,Emmett Johnson,rushing+receiving_yards,under,32.5,fanduel,-115,-115,0.5097,0.5879,7.82,0.0,0.0992,0
+2026-12-30T08:38:28+00:00,window,NFL,NYG @ DAL,Cameron Skattebo,rushing+receiving_yards,under,62.5,fanduel,-115,-113,0.5,0.5735,7.35,-0.44,0.0809,0
+2026-12-30T08:38:28+00:00,window,NFL,IND @ CLE,Anthony Richardson,passing_yards,under,161.5,fliff,-120,-120,0.4979,0.5714,7.34,0.0,0.0475,1
+2026-12-30T08:38:28+00:00,window,NFL,IND @ CLE,Anthony Richardson,passing_yards,under,161.5,draftkings,-110,-110,0.5,0.5714,7.14,0.0,0.0908,0
+2026-12-30T08:38:28+00:00,window,NFL,NYG @ DAL,Javonte Williams,rushing+receiving_yards,under,71.5,fanduel,-114,-114,0.5,0.5704,7.04,0.0,0.0708,0
+2026-12-30T08:38:28+00:00,window,NFL,NYG @ DAL,Jameis Winston,passing_yards,under,226.5,fanduel,-114,-114,0.5,0.5627,6.27,0.0,0.0563,0
+2026-12-30T08:38:28+00:00,window,NFL,SEA @ CAR,Chuba Hubbard,rushing+receiving_yards,under,92.5,fanduel,-113,-113,0.5,0.5587,5.87,0.0,0.0531,0
+2026-12-30T08:38:28+00:00,window,NBA,NYK @ UTA,Mikal Bridges,points+rebounds,under,18.5,betparx,-127,-129,0.5217,0.58,5.83,0.38,0.0296,0
+2026-12-30T08:38:28+00:00,window,NBA,NYK @ UTA,Mikal Bridges,points+rebounds,under,18.5,betrivers,-127,-129,0.5217,0.58,5.83,0.38,0.0296,0
+2026-12-30T08:38:28+00:00,window,NBA,BOS @ CHI,Jayson Tatum,steals,under,0.5,fanduel,+154,+152,0.3563,0.4125,5.62,0.31,0.0394,0
+2026-12-30T08:38:28+00:00,window,NBA,BOS @ CHI,Jayson Tatum,steals,no,,fanduel,+154,+152,0.3563,0.4125,5.62,0.31,0.0394,0
+2026-12-30T08:38:28+00:00,window,NBA,BOS @ CHI,Jayson Tatum,steals,under,0.5,hardrockbet,+150,+150,0.3581,0.4125,5.43,0.0,0.0311,0
+2026-12-30T08:38:28+00:00,window,NBA,BOS @ CHI,Jayson Tatum,steals,no,,hardrockbet,+150,+150,0.3581,0.4125,5.43,0.0,0.0311,0
+2026-12-30T08:38:28+00:00,window,NFL,IND @ CLE,CLE,points,under,22.5,fanatics,+105,+105,0.4567,0.5067,5.0,0.0,0.0387,0
+2026-12-30T08:38:28+00:00,window,NFL,BAL @ CIN,Derrick Henry,receiving_receptions,over,1.5,bet365,+120,+120,0.4628,0.4995,3.67,0.0,0.0989,0
+2026-12-30T08:38:28+00:00,window,NFL,WAS @ JAX,Jayden Daniels,passing_yards,under,206.5,fanduel,-114,-114,0.5388,0.5703,3.15,0.0,0.0706,0
+2026-12-30T08:38:28+00:00,window,NFL,BUF @ MIA,Caleb Douglas,receiving_receptions,over,4.5,bet365,+120,+120,0.4823,0.4978,1.55,0.0,0.0952,0
+2026-12-30T08:38:28+00:00,window,NFL,MIN @ NYJ,Aaron Jones,receiving_receptions,over,2.5,novig,+102,+104,0.5154,0.5,-1.54,-0.49,0.02,1
