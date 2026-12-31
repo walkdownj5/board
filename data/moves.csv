@@ -21944,3 +21944,25 @@ found_at,league,matchup,player,market,side,line,book,price_then,price_now,fair_t
 2026-12-31T01:09:33+00:00,window,NBA,BOS @ CHI,Josh Giddey,points+rebounds,over,17.5,caesars,+105,+105,0.4747,0.5021,2.74,0.0,0.0294,0
 2026-12-31T01:09:33+00:00,window,NBA,BOS @ CHI,BOS,points,under,117.5,fanatics,+125,+125,0.5176,0.4911,-2.65,0.0,0.105,0
 2026-12-31T01:09:33+00:00,window,NBA,BOS @ CHI,Derrick White,steals,under,0.5,draftkings,+178,+178,0.3449,0.3674,2.26,0.0,0.0215,0
+2026-12-31T03:39:46+00:00,window,NBA,SAS @ CHA,Tobias Harris,threePointersMade,under,1.5,fliff,-240,-240,0.5,0.7235,22.35,0.0,0.025,1
+2026-12-31T03:39:46+00:00,window,NFL,WAS @ JAX,Cam Little,fieldGoals_made,under,1.5,draftkings,+140,+140,0.3823,0.4647,8.24,0.0,0.1153,0
+2026-12-31T03:39:46+00:00,window,NFL,WAS @ JAX,Cam Little,fieldGoals_made,under,1.5,fliff,+135,+135,0.3869,0.4647,7.78,0.0,0.0921,1
+2026-12-31T03:39:46+00:00,window,NFL,WAS @ JAX,Cam Little,fieldGoals_made,under,1.5,hardrockbet,+145,+145,0.3869,0.4647,7.78,0.0,0.1385,0
+2026-12-31T03:39:46+00:00,window,NFL,NYG @ DAL,Tyrone Tracy,rushing+receiving_yards,under,57.5,fanduel,-115,-115,0.5,0.5757,7.57,0.0,0.0763,0
+2026-12-31T03:39:46+00:00,window,NFL,NYG @ DAL,Tyrone Tracy,rushing+receiving_yards,under,57.5,fliff,-120,-120,0.5011,0.5757,7.46,0.0,0.0554,1
+2026-12-31T03:39:46+00:00,window,NFL,NO @ ATL,Spencer Rattler,passing_yards,under,238.5,fliff,-120,-120,0.5,0.569,6.9,0.0,0.0431,1
+2026-12-31T03:39:46+00:00,window,NFL,NO @ ATL,Spencer Rattler,passing_yards,under,238.5,fanduel,-114,-114,0.5,0.569,6.9,0.0,0.0681,0
+2026-12-31T03:39:46+00:00,window,NBA,SAS @ CHA,Moussa Diabate,points,under,9.5,fanduel,-132,-130,0.5478,0.6048,5.71,-0.37,0.0701,0
+2026-12-31T03:39:46+00:00,window,NBA,SAS @ CHA,Moussa Diabate,points,under,9.5,caesars,-134,-134,0.5478,0.6048,5.71,0.0,0.0562,0
+2026-12-31T03:39:46+00:00,window,NBA,SAS @ CHA,Victor Wembanyama,blocks,under,2.5,fanduel,+136,+136,0.5,0.4514,-4.86,0.0,0.0653,0
+2026-12-31T03:39:46+00:00,window,NFL,BAL @ CIN,Dexter Lawrence II,defense_sacks,over,0.5,betonline,+200,+200,0.326,0.3736,4.75,0.0,0.1207,0
+2026-12-31T03:39:46+00:00,window,NFL,BAL @ CIN,Dexter Lawrence II,defense_sacks,over,0.5,bovada,+200,+200,0.326,0.3736,4.75,0.0,0.1207,0
+2026-12-31T03:39:46+00:00,window,NFL,BAL @ CIN,Dexter Lawrence II,defense_sacks,yes,,betonline,+200,+200,0.326,0.3736,4.75,0.0,0.1207,0
+2026-12-31T03:39:46+00:00,window,NFL,BAL @ CIN,Dexter Lawrence II,defense_sacks,yes,,bovada,+200,+200,0.326,0.3736,4.75,0.0,0.1207,0
+2026-12-31T03:39:46+00:00,window,NFL,LA @ TB,LA @ TB,points,under,39.5,888sport,+100,+100,0.4732,0.5134,4.02,0.0,0.0268,0
+2026-12-31T03:39:46+00:00,window,NFL,NO @ ATL,Spencer Rattler,passing_touchdowns,no,,hardrockbet,+400,+400,0.2497,0.2123,-3.74,0.0,0.0617,0
+2026-12-31T03:39:46+00:00,window,NFL,KC @ LAC,David Njoku,receiving_longestReception,under,13.5,fanduel,-118,-118,0.5304,0.5647,3.43,0.0,0.0432,0
+2026-12-31T03:39:46+00:00,window,NBA,BKN @ SAC,SAC,points,home,,polymarket,+169,+169,0.3503,0.3828,3.25,0.0,0.0297,1
+2026-12-31T03:39:46+00:00,window,NFL,BAL @ CIN,Derrick Henry,rushing_yards,under,44.5,fanduel,-114,-113,0.5217,0.5417,2.0,-0.22,0.0211,0
+2026-12-31T03:39:46+00:00,window,NBA,ORL @ IND,Kelly Oubre Jr.,points+rebounds,under,17.5,fanduel,-104,-102,0.5,0.517,1.7,-0.49,0.0238,0
+2026-12-31T03:39:46+00:00,window,NBA,ORL @ IND,IND,points,under,109.5,draftkings,-103,-101,0.5,0.5156,1.56,-0.49,0.0261,0
